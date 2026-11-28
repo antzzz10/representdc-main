@@ -1,6 +1,6 @@
 {
-  "runId": "46161044783-1",
-  "lastUpdated": "2026-11-28T15:40:59.928Z",
+  "runId": "46203055765-1",
+  "lastUpdated": "2026-11-28T23:45:30.547Z",
   "summary": "Recent elections have energized D.C. statehood advocacy, with midterm results prompting candidates to build momentum around representation and home-rule concerns. Shadow Senator Ankit Jain is running for D.C. Council, and delegate-elect Robert White won his race amid discussions about whether he can advance statehood in Congress. Meanwhile, the Trump administration is pursuing redevelopment funding for southwest D.C. and facing legal challenges from D.C. and Virginia over a proposed monument. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
@@ -14,7 +14,7 @@
     "writtenByRun": "46161044783-1",
     "fingerprint": "c8dd2c93e8883155ddbfd148a314cde0e03cd16838b606bd7102c93a861e2d22"
   },
-  "summaryDecision": "judge-pass",
+  "summaryDecision": "judge-pass-kept",
   "articles": [
     {
       "title": "Trump Admin Wants $100 Million to Expedite Southwest D.C. Redevelopment",
