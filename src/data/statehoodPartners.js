@@ -95,7 +95,7 @@ export const DATA = {
     },
     {
       id: 'students-for-statehood', name: 'Students for DC Statehood', col: 'community',
-      scope: 'national', url: 'http://studentsfordcstatehood.com/',
+      scope: 'national', url: 'https://studentsfordcstatehood.org/',
       blurb: 'Students for DC Statehood',
       desc: 'A national student organization with eight active university chapters in D.C.',
     },
@@ -163,7 +163,7 @@ export const DATA = {
     },
     {
       id: 'anacostia-cc', name: 'Anacostia Coordinating Council', col: 'community',
-      scope: 'local', url: 'https://www.anacostiacc.org/',
+      scope: 'local', url: 'https://accdc.info/',
       blurb: 'Anacostia Coord. Council',
       desc: 'Since 1983, a consortium of 80+ partner organizations revitalizing Anacostia and the wider East-of-the-River community; ran an “East of the River Youth Voices for Statehood” student project.',
     },
@@ -242,7 +242,7 @@ export const SOURCES = [
   { name: 'New Columbia Statehood Commission', url: 'https://statehood.dc.gov/page/new-columbia-statehood-commission' },
   { name: 'DC Vote', url: 'https://www.dcvote.org/mission/' },
   { name: 'Neighbors United for DC Statehood', url: 'https://www.the51st.org/' },
-  { name: 'Students for DC Statehood', url: 'http://studentsfordcstatehood.com/' },
+  { name: 'Students for DC Statehood', url: 'https://studentsfordcstatehood.org/' },
   { name: 'DC Democratic Party', url: 'https://www.dcdemocraticparty.org/dcstatehood' },
   { name: 'DNC 2024 Party Platform', url: 'https://democrats.org/where-we-stand/party-platform/' },
   { name: 'DNC platform history (2016 addition)', url: 'https://dcist.com/story/16/06/27/dems-include-support-for-statehood/' },
@@ -262,6 +262,6 @@ export const SOURCES = [
   { name: 'Free DC', url: 'https://freedcproject.org/history' },
   { name: 'DC Appleseed', url: 'https://www.dcappleseed.org/mission' },
   { name: 'DC Fiscal Policy Institute', url: 'https://www.dcfpi.org/' },
-  { name: 'Anacostia Coordinating Council', url: 'https://www.anacostiacc.org/' },
+  { name: 'Anacostia Coordinating Council', url: 'https://accdc.info/' },
   { name: 'NAACP', url: 'https://naacp.org/resources/naacp-reaffirms-support-statehood-and-democratic-right-self-determination-people-district' },
 ]
