@@ -1,0 +1,215 @@
+/* Take action: two questions, then the groups that fit (TakeAction.jsx). */
+
+.ta-matcher {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.ta-question {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--s-5);
+  min-width: 0;
+}
+
+.ta-question legend {
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  color: var(--ink);
+  padding: 0;
+  margin-bottom: var(--s-3);
+}
+
+.ta-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-3);
+}
+
+.ta-options-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* The radio itself is kept for keyboard and screen reader use and drawn as the card. */
+.ta-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ta-option span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 56px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--white);
+  border: 2px solid var(--line-2);
+  border-radius: var(--r-md);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.ta-option span:hover {
+  border-color: var(--navy);
+}
+
+/* White on navy: 15.6:1. */
+.ta-option input:checked + span {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.ta-option input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ta-results h2 {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: var(--ls-tight);
+  color: var(--ink);
+  margin: var(--s-6) 0 var(--s-3);
+}
+
+.ta-count,
+.ta-checked {
+  font-size: var(--fs-sm);
+  color: var(--slate-500);
+  margin: 0 0 var(--s-3);
+}
+
+.ta-checked {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.ta-list,
+.ta-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ta-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-xs);
+}
+
+.ta-card-lead {
+  border: 2px solid var(--navy);
+  margin-bottom: var(--s-4);
+}
+
+.ta-card h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 var(--s-2);
+}
+
+.ta-card p {
+  font-size: var(--fs-sm);
+  color: var(--slate-700);
+  line-height: 1.6;
+  margin: 0 0 var(--s-3);
+}
+
+.ta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  background: var(--navy);
+  color: var(--white);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  transition: background var(--dur) var(--ease);
+}
+
+.ta-button:hover {
+  background: var(--navy-700);
+}
+
+/* White on the site's red: 5.9:1. Red is kept for the one lead action. */
+.ta-button-red {
+  background: var(--dc-red);
+}
+
+.ta-button-red:hover {
+  background: var(--dc-red-dark);
+}
+
+.ta-card p.ta-also {
+  margin: var(--s-3) 0 0;
+  color: var(--slate-500);
+}
+
+.ta-also a,
+.ta-links a {
+  color: var(--navy);
+  font-weight: 700;
+  margin-right: var(--s-3);
+}
+
+.ta-event {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.ta-event-date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--navy-tint);
+  border-radius: var(--r-sm);
+  padding: var(--s-2) var(--s-3);
+  white-space: nowrap;
+}
+
+.ta-subhead {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--ink);
+  margin: var(--s-5) 0 var(--s-2);
+}
+
+.ta-links a {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+  text-decoration: none;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .ta-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ta-option span {
+    padding: var(--s-3);
+    font-size: var(--fs-sm);
+  }
+  .ta-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
