@@ -1,7 +1,7 @@
 {
-  "runId": "46328867064-1",
-  "lastUpdated": "2026-11-30T00:27:09.265Z",
-  "summary": "Recent elections have energized D.C. statehood advocacy, with midterm results prompting candidates to build momentum around representation and home-rule concerns. Shadow Senator Ankit Jain is running for D.C. Council, and delegate-elect Robert White won his race amid discussions about whether he can advance statehood in Congress. Meanwhile, the Trump administration is pursuing redevelopment funding for southwest D.C. and facing legal challenges from D.C. and Virginia over a proposed monument. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "46495627104-1",
+  "lastUpdated": "2026-11-30T19:29:47.159Z",
+  "summary": "Recent midterm elections brought new leadership to D.C., with Robert White winning the delegate race, and advocates argue the results have revived momentum for statehood. Shadow Senator Ankit Jain is now seeking a D.C. Council seat, while the incoming delegate faces questions about whether he can build congressional support for the statehood push. Separately, the Trump administration has proposed funding for Southwest D.C. redevelopment, and D.C. and Virginia are contesting a Trump administration project. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,11 +10,11 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-11-25.1",
-    "writtenAt": "2026-11-28T15:40:59.927Z",
-    "writtenByRun": "46161044783-1",
-    "fingerprint": "c8dd2c93e8883155ddbfd148a314cde0e03cd16838b606bd7102c93a861e2d22"
+    "writtenAt": "2026-11-30T19:29:47.159Z",
+    "writtenByRun": "46495627104-1",
+    "fingerprint": "080faf6d133c67bbfbda6b58091bb6c1e6a99f9edba0d11f9d514633ed9c85d0"
   },
-  "summaryDecision": "judge-pass-kept",
+  "summaryDecision": "judge-pass",
   "articles": [
     {
       "title": "Trump Admin Wants $100 Million to Expedite Southwest D.C. Redevelopment",
@@ -101,13 +101,32 @@
       "source": "Washington Informer"
     },
     {
-      "title": "D.C., Virginia Sue Trump Adminstration Over Proposed Triumphal Arch",
-      "link": "https://www.washingtonsun.com/metro/dc-virginia-sue-trump-administration-triumphal-arch",
-      "pubDate": "2026-10-31T14:40:07.000Z",
-      "source": "The Washington Sun"
+      "title": "Three Things to Know When Voting in D.C.",
+      "link": "https://www.acludc.org/news/three-things-to-know-when-voting-in-d-c/",
+      "pubDate": "2026-10-27T12:18:55.000Z",
+      "source": "ACLU DC"
     }
   ],
-  "newsletters": [],
+  "newsletters": [
+    {
+      "title": "Full Rights Update (11/20/26): How to Talk to Friends & Family About Statehood This Holiday Season, National Guard Update, and What the LWVDC Team is Thankful For",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-112026-how-to",
+      "pubDate": "2026-11-21T00:54:42.000Z",
+      "source": "League of Women Voters DC"
+    },
+    {
+      "title": "Full Rights Update (11/13/26): D.C. Council Member Calls for End of Militarization in D.C., Mayor-Elect’s Transition Team Includes Statehood Committee, Recap of Veterans Day, and Positive News",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-111326-dc-council",
+      "pubDate": "2026-11-14T01:47:30.000Z",
+      "source": "League of Women Voters DC"
+    },
+    {
+      "title": "Full Rights Update (11/7/26): National Guard Patrols Ramped Up in D.C., Marking Veterans Day, Protect East Potomac Park Lobby Day, and Positive News of the Week",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-11726-national",
+      "pubDate": "2026-11-07T05:06:40.000Z",
+      "source": "League of Women Voters DC"
+    }
+  ],
   "summaryWithheldRuns": 0,
   "summaryWithheldScan": null,
   "archive": {
