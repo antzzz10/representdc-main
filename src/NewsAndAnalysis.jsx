@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Icon from './components/Icon'
@@ -7,7 +7,7 @@ import NewsList, { NewsletterSection } from './components/NewsList'
 import StayInTheLoop from './components/StayInTheLoop'
 import { validNewsItems } from './utils/newsItems'
 import { summaryState, CLOCK_SKEW_MS } from './utils/newsSummary'
-import { READING, readingRoute } from './data/reading'
+import SharedWriting from './components/SharedWriting'
 import { NEWS_PHOTO } from './data/newsPhoto'
 import { formatCheckedInstant } from './utils/formatCheckedInstant'
 import './App.css'
@@ -20,14 +20,6 @@ const NEWS_URL = '/api/news.json'
 // How far the page may sit from where a jump to a section left it and still count as
 // untouched by the reader (sub-pixel rounding, a late font).
 const HASH_SCROLL_TOLERANCE_PX = 8
-
-function formatArticleDate(iso) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
 
 // lastUpdated advances only when a run gets as far as publishing (withholding preserves
 // it), so during an outage it ages honestly rather than claiming a check that failed.
@@ -232,25 +224,12 @@ function NewsAndAnalysis() {
       </section>
 
       {/* Long-form work stays visually separate from the aggregated headlines: these are
-          credited pieces by named authors, not links with an AI digest on top. */}
+          credited pieces by named authors, not links with an AI digest on top. Each card
+          links out to the original; the text is not copied here (data/reading.js). */}
       <section className="impact-section impact-section--alt" id="analysis">
         <div className="container">
           <h2 className="section-heading">Analysis &amp; essays</h2>
-          <div className="preview-grid">
-            {READING.map((piece) => (
-              <Link
-                className="preview-card preview-card-live"
-                to={readingRoute(piece.slug)}
-                key={piece.slug}
-              >
-                <span className="reading-card-meta">
-                  By {piece.author} · {formatArticleDate(piece.date)}
-                </span>
-                <h3>{piece.title}</h3>
-                <p>{piece.dek}</p>
-              </Link>
-            ))}
-          </div>
+          <SharedWriting />
           <StayInTheLoop />
         </div>
       </section>

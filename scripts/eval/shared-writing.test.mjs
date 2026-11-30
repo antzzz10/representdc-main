@@ -1,0 +1,97 @@
+// Shared writing: other people's statehood pieces, shown as cards that link out
+// (src/data/reading.js). Run with `npm run test:news`.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import {
+  ALL_SHARED_WRITING,
+  READING,
+  RETIRED_READING,
+  SHARED_WRITING,
+  SHARED_WRITING_ROUTE,
+  longDate,
+  readingRoute,
+} from '../../src/data/reading.js'
+import { PENDING_WRITING } from '../../src/data/readingPending.js'
+import { ROUTE_META } from '../../src/data/routeMeta.js'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
+
+test('every entry has what a card needs, and a link to the original', () => {
+  const slugs = new Set()
+  for (const e of [...ALL_SHARED_WRITING, ...PENDING_WRITING]) {
+    for (const field of ['slug', 'title', 'dek', 'author', 'sourceName']) {
+      assert.ok(typeof e[field] === 'string' && e[field].trim(), `${e.slug}: ${field}`)
+    }
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/, `${e.slug}: date`)
+    assert.match(e.checked, /^\d{4}-\d{2}-\d{2}$/, `${e.slug}: checked`)
+    assert.ok(new URL(e.sourceUrl).protocol === 'https:', `${e.slug}: https link`)
+    assert.ok(!slugs.has(e.slug), `${e.slug} listed twice`)
+    slugs.add(e.slug)
+  }
+})
+
+test('only pieces marked published are shown', () => {
+  assert.deepEqual(
+    SHARED_WRITING.map((e) => e.slug).sort(),
+    ALL_SHARED_WRITING.filter((e) => e.published === true).map((e) => e.slug).sort(),
+  )
+})
+
+// Reviewed by hand: change this list only when an author has said yes.
+test('the pieces shown are the ones whose authors have agreed', () => {
+  assert.deepEqual(SHARED_WRITING.map((e) => e.slug), ['republicans-supported-dc-autonomy'])
+})
+
+test('a piece waiting for its author is in no page and no file a page loads', () => {
+  const shown = new Set(SHARED_WRITING.map((e) => e.slug))
+  const shownUrls = new Set(SHARED_WRITING.map((e) => e.sourceUrl))
+  for (const e of PENDING_WRITING) {
+    assert.equal(e.published, undefined, `${e.slug}: pending entries carry no published flag`)
+    assert.ok(!shown.has(e.slug) && !shownUrls.has(e.sourceUrl), `${e.slug} is shown`)
+  }
+  const walk = (dir) =>
+    readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((f) =>
+      f.isDirectory() ? walk(join(dir, f.name)) : [join(dir, f.name)],
+    )
+  for (const file of walk('src')) {
+    if (!/\.(jsx?|mjs)$/.test(file) || file.endsWith('readingPending.js')) continue
+    // An import or a dynamic import; a comment that names the file is fine.
+    assert.doesNotMatch(readFileSync(join(ROOT, file), 'utf8'), /(from|import)\s*\(?\s*['"`][^'"`]*readingPending/, `${file} loads readingPending.js`)
+  }
+})
+
+test('no text is copied here for a piece that links out', () => {
+  const hosted = new Set(READING.map((e) => e.slug))
+  const bodies = readdirSync(join(ROOT, 'src/reading')).filter((f) => f.endsWith('.md'))
+  for (const file of bodies) {
+    assert.ok(hosted.has(file.replace(/\.md$/, '')), `src/reading/${file} is a copied article with no READING entry`)
+  }
+  for (const e of ALL_SHARED_WRITING) {
+    if (hosted.has(e.slug)) continue
+    assert.ok(!existsSync(join(ROOT, 'public/reading-assets', e.slug)), `${e.slug}: copied images remain`)
+  }
+})
+
+test('a retired article address goes to the cards and has no page of its own', () => {
+  assert.equal(SHARED_WRITING_ROUTE, '/news#analysis')
+  for (const slug of RETIRED_READING) {
+    assert.ok(!READING.some((e) => e.slug === slug), `${slug} is both current and retired`)
+    assert.equal(ROUTE_META[readingRoute(slug)], undefined)
+  }
+  assert.ok(ROUTE_META['/news'])
+})
+
+test('the card opens the original in a new tab and names itself', () => {
+  const src = readFileSync(join(ROOT, 'src/components/SharedWriting.jsx'), 'utf8')
+  assert.match(src, /target="_blank"/)
+  assert.match(src, /rel="noopener"/)
+  assert.match(src, /aria-label=\{`Read on \$\{piece\.sourceName\}: \$\{piece\.title\} \(opens in a new tab\)`\}/)
+})
+
+test('dates read as the source shows them', () => {
+  assert.equal(longDate('2024-06-11'), 'June 11, 2024')
+  assert.equal(longDate('2026-11-13'), 'November 13, 2026')
+})

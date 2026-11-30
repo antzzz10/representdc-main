@@ -24,10 +24,11 @@
  * previews don't all show the home page's title. A route without an entry fails the build.
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { READING, readingRoute } from '../src/data/reading.js';
+import { READING, RETIRED_READING, SHARED_WRITING_ROUTE, readingRoute } from '../src/data/reading.js';
+import { PENDING_WRITING } from '../src/data/readingPending.js';
 import { ROUTE_META } from '../src/data/routeMeta.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -78,6 +79,19 @@ if (!appSrc.includes('path="/reading/:slug"')) {
   process.exit(1);
 }
 const articles = READING.map((a) => readingRoute(a.slug));
+// Article addresses that have been shared but no longer show a copy here. Each keeps a
+// file, so the address still answers and the app sends the visitor on to the cards; like
+// the other redirects it carries its target's title and stays out of the sitemap.
+const retiredTarget = SHARED_WRITING_ROUTE.split('#')[0];
+for (const slug of RETIRED_READING) {
+  const route = readingRoute(slug);
+  if (articles.includes(route)) {
+    console.error(`${route} is both a current article and a retired one in src/data/reading.js.`);
+    process.exit(1);
+  }
+  redirects.push(route);
+  redirectTarget[route] = retiredTarget;
+}
 
 // Per-route <title> + meta description. The source index.html carries exactly one
 // <title> and no description; both are replaced/inserted here.
@@ -134,5 +148,36 @@ const sitemap =
   '\n</urlset>\n';
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+
+// Shared writing, checked on the finished build, so a deploy cannot carry a mistake:
+// a retired article address must still have its files and stay out of the sitemap, and a
+// piece whose author has not agreed (src/data/readingPending.js) must be in no built file.
+for (const slug of RETIRED_READING) {
+  const rel = readingRoute(slug).replace(/^\//, '');
+  for (const file of [join(DIST, `${rel}.html`), join(DIST, rel, 'index.html')]) {
+    if (!existsSync(file)) {
+      console.error(`Retired article address ${readingRoute(slug)} has no file at ${file}.`);
+      process.exit(1);
+    }
+  }
+  if (sitemap.includes(readingRoute(slug))) {
+    console.error(`Retired article address ${readingRoute(slug)} is in the sitemap.`);
+    process.exit(1);
+  }
+}
+const builtFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((f) =>
+    f.isDirectory() ? builtFiles(join(dir, f.name)) : [join(dir, f.name)],
+  );
+const pendingMarks = PENDING_WRITING.flatMap((p) => [p.sourceUrl, p.title, p.slug]);
+for (const file of builtFiles(DIST)) {
+  if (!/\.(html|js|mjs|css|json|xml|txt|map|md|svg)$/.test(file)) continue;
+  const text = readFileSync(file, 'utf8');
+  const found = pendingMarks.find((mark) => text.includes(mark));
+  if (found) {
+    console.error(`${file} contains "${found}", from a piece that is not published (src/data/readingPending.js).`);
+    process.exit(1);
+  }
+}
 
 console.log(`Prerendered ${written.length} route files (${pages.length} pages, ${redirects.length} redirects, ${articles.length} articles); sitemap has ${sitemapUrls.length} URLs.`);

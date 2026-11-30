@@ -146,3 +146,57 @@
   color: var(--ink);
 }
 
+
+/* Shared writing: cards that link out to the original (components/SharedWriting.jsx). */
+.shared-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.shared-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.shared-card p {
+  margin-bottom: var(--s-4);
+}
+
+/* White on navy: 15.6:1. Pushed to the bottom so buttons line up across a row. */
+.shared-button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--s-2);
+  margin-top: auto;
+  background: var(--navy);
+  color: var(--white);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  transition: background var(--dur) var(--ease);
+}
+
+.shared-button:hover {
+  background: var(--navy-700);
+}
+
+.shared-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.shared-button svg {
+  color: inherit;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .shared-button {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 import Cite from '../components/Cite'
 import '../App.css'
 import '../Reading.css'
-import { READING } from '../data/reading'
+import { READING, SHARED_WRITING_ROUTE } from '../data/reading'
 
 // Every article body lives in its own src/reading/<slug>.md, loaded as raw
 // text here so this one component can render any of them — metadata (title,
@@ -59,9 +59,10 @@ function Article() {
   const body = piece && BODIES[`./${slug}.md`]
 
   if (!piece || !body) {
-    // Straight to /news: the Reading hub folded into it, and /reading is now itself a
-    // redirect, so pointing there would bounce an unknown slug twice.
-    return <Navigate to="/news" replace />
+    // Straight to the cards on /news: the Reading hub folded into it, and /reading is now
+    // itself a redirect, so pointing there would bounce twice. This is also where an
+    // address goes whose article is no longer copied here (RETIRED_READING).
+    return <Navigate to={SHARED_WRITING_ROUTE} replace />
   }
 
   const headings = extractHeadings(body)
