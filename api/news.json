@@ -107,7 +107,26 @@
       "source": "ACLU DC"
     }
   ],
-  "newsletters": [],
+  "newsletters": [
+    {
+      "title": "Full Rights Update (11/20/26): How to Talk to Friends & Family About Statehood This Holiday Season, National Guard Update, and What the LWVDC Team is Thankful For",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-112026-how-to",
+      "pubDate": "2026-11-21T00:54:42.000Z",
+      "source": "League of Women Voters DC"
+    },
+    {
+      "title": "Full Rights Update (11/13/26): D.C. Council Member Calls for End of Militarization in D.C., Mayor-Elect’s Transition Team Includes Statehood Committee, Recap of Veterans Day, and Positive News",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-111326-dc-council",
+      "pubDate": "2026-11-14T01:47:30.000Z",
+      "source": "League of Women Voters DC"
+    },
+    {
+      "title": "Full Rights Update (11/7/26): National Guard Patrols Ramped Up in D.C., Marking Veterans Day, Protect East Potomac Park Lobby Day, and Positive News of the Week",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-11726-national",
+      "pubDate": "2026-11-07T05:06:40.000Z",
+      "source": "League of Women Voters DC"
+    }
+  ],
   "summaryWithheldRuns": 0,
   "summaryWithheldScan": null,
   "archive": {
