@@ -17,7 +17,7 @@ import { readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
-import { selectNewsletters, MAX_NEWSLETTERS, NEWSLETTER_WINDOW_DAYS } from '../news/newsletters.mjs';
+import { selectNewsletters, failedNewsletters, MAX_NEWSLETTERS, NEWSLETTER_WINDOW_DAYS } from '../news/newsletters.mjs';
 import { fetchAllFeeds, FEEDS, NEWSLETTERS } from '../news/feeds.mjs';
 import { checkSourceHealth, checkArticles, isHttpsUrl } from '../news/gates.mjs';
 import { applyRun, composePublication, emptyArchive, updateFeedHealth, longFailingSources, failingSources, feedLabel, parseArchive, validateArchive, archivable } from '../news/archive.mjs';
@@ -129,6 +129,58 @@ test('newsletters: a failed newsletter feed gives an empty list on a healthy run
   assert.deepEqual(longFailingSources(day2, T0 + 2 * DAY).map((f) => f.source), [`${LWV} (newsletter)`]);
 });
 
+test('newsletters: a feed that fails one run keeps the items already on the page (2026-12-02)', async () => {
+  // The run that emptied the list: the Substack feed answered 403 on the runner, and the
+  // page went from three League newsletters to none.
+  const now = T0 + 11 * DAY;
+  const newsFeed = { url: 'https://example.org/feed', source: 'The 51st' };
+  const onPage = selectNewsletters([letter('nov-27', 1), letter('nov-13', 15), letter('nov-01', 27)], T0);
+  assert.equal(onPage.length, 3);
+  const routes = { [newsFeed.url]: rss([story('n')]), [NEWSLETTERS[0].url]: 403 };
+  const news = await withFetch(routes, () => fetchAllFeeds([newsFeed], now));
+  const letters = await withFetch(routes, () => fetchAllFeeds(NEWSLETTERS, now, 'newsletter'));
+  assert.deepEqual(failedNewsletters([...news.sourceResults, ...letters.sourceResults]), [LWV], 'only the newsletter, never a news feed');
+
+  const kept = selectNewsletters(letters.articles, now, { failedSources: failedNewsletters(letters.sourceResults), previous: onPage });
+  // Still held to the 30-day window: the one from 38 days ago is gone, the other two stay.
+  assert.deepEqual(kept.map((n) => n.link), [letter('nov-27').link, letter('nov-13').link]);
+  assert.deepEqual(kept, onPage.slice(0, 2), 'unchanged, in the articles shape');
+  assert.equal(checkArticles(kept, null, now).pass, true);
+
+  // A feed that answers and has nothing recent still clears the list.
+  const quiet = await withFetch({ [NEWSLETTERS[0].url]: rss([letter('old', 60)]) }, () => fetchAllFeeds(NEWSLETTERS, now, 'newsletter'));
+  assert.equal(quiet.sourceResults[0].status, 'ok');
+  assert.deepEqual(selectNewsletters(quiet.articles, now, { failedSources: failedNewsletters(quiet.sourceResults), previous: onPage }), []);
+
+  // A feed that answers with new items replaces the old list, with no carry-over.
+  const fresh = await withFetch({ [NEWSLETTERS[0].url]: rss([letter('dec-01', 10.5)]) }, () => fetchAllFeeds(NEWSLETTERS, now, 'newsletter'));
+  assert.deepEqual(selectNewsletters(fresh.articles, now, { failedSources: failedNewsletters(fresh.sourceResults), previous: onPage }).map((n) => n.link), [letter('dec-01').link]);
+});
+
+test('newsletters: carried-over items pass the same checks, and only a failed source is carried', () => {
+  const now = T0;
+  const good = selectNewsletters([letter('good')], now)[0];
+  const previous = [
+    good,
+    { ...good, link: 'javascript:alert(1)' },
+    { ...good, link: 'https://lwvdc.substack.com/p/future', pubDate: new Date(now + 3 * DAY).toISOString() },
+    { ...good, link: 'https://lwvdc.substack.com/p/old', pubDate: new Date(now - 31 * DAY).toISOString() },
+    { ...good, link: 'https://other.substack.com/p/x', source: 'Another Newsletter' },
+    null,
+    42,
+    // Fields that are not strings: the page would drop it, so it must not win the dedupe.
+    { ...good, title: { text: 'object title' } },
+    good,
+  ];
+  assert.deepEqual(selectNewsletters([], now, { failedSources: [LWV], previous }).map((n) => n.link), [good.link], 'checked, windowed, deduped, no throw');
+  assert.deepEqual(selectNewsletters([], now, { failedSources: [], previous }), [], 'nothing failed, nothing carried');
+  for (const bad of [undefined, null, 'oops', {}]) {
+    assert.deepEqual(selectNewsletters([], now, { failedSources: [LWV], previous: bad }), [], `previous ${JSON.stringify(bad)}`);
+  }
+  assert.deepEqual(failedNewsletters(undefined), []);
+  assert.deepEqual(failedNewsletters([{ source: LWV, kind: 'newsletter', status: 'ok' }, { source: 'X', kind: 'newsletter', status: 'bad-dates' }]), ['X']);
+});
+
 test('G5: a working newsletter feed does not count as a news source', () => {
   const newsDown = [
     { source: 'The 51st', kind: 'news', status: 'http-500' },
@@ -176,16 +228,22 @@ test('fetch-news.mjs: newsletter items go to the newsletters list and nowhere el
   const script = readFileSync(new URL('../fetch-news.mjs', import.meta.url), 'utf8');
   const code = script.split('\n').filter((line) => !line.trim().startsWith('//')).join('\n');
   assert.equal(code.match(/newsletterItems/g).length, 2, 'declared once, used once');
-  assert.match(code, /const newsletters = selectNewsletters\(newsletterItems, runNow\);/);
+  assert.match(code, /const failedNewsletterSources = failedNewsletters\(newsletterResults\);/);
+  assert.match(code, /selectNewsletters\(newsletterItems, runNow, \{ failedSources: failedNewsletterSources, previous: feed\?\.newsletters \}\)/);
+  assert.match(code, /const newsletters = newslettersOver\(publishedFeed\);/);
+  // Each push attempt carries over from the branch as it is then, not as it was read.
+  assert.match(code, /feed: \{ \.\.\.composed\.feed, newsletters: newslettersOver\(current\),/);
   assert.match(code, /fetchAllFeeds\(NEWSLETTERS, Date\.now\(\), 'newsletter'\)/);
   assert.match(code, /splitCandidates\(archive, candidates\)/);
   assert.match(code, /filterByRelevance\(client, toFilter\)/);
   assert.match(code, /summarizeArticles\(client, articles, Date\.now\(\), feedback\)/);
   assert.match(code, /judgeSummary\(client, result\.body, articles\)/);
   assert.match(code, /checkArticles\(articles, summary \? articles\.map/);
-  // `newsletters` itself appears only in the import path, where it is decided, where it
-  // is recorded (twice on that line) and where it is put in the payload.
-  assert.equal(code.match(/\bnewsletters\b/g).length, 5);
+  // `newsletters` itself appears only in the import path, where the published list is
+  // read for carry-over (once for the first read, once per push attempt), where it is
+  // decided, where it is recorded (before the push, twice on that line; after it, three
+  // times on that line) and where it is put in the payload.
+  assert.equal(code.match(/\bnewsletters\b/g).length, 10);
 });
 
 test('links: "https://" with no host is not a link, for G4, the archive and newsletters alike', () => {

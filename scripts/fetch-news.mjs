@@ -36,7 +36,7 @@ import { writeFileSync, appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { fetchAllFeeds, NEWSLETTERS } from './news/feeds.mjs';
 import { applyTopicRule, keepPendingByTopicRule } from './news/relevance-rules.mjs';
-import { selectNewsletters } from './news/newsletters.mjs';
+import { selectNewsletters, failedNewsletters } from './news/newsletters.mjs';
 import { getClient, filterByRelevance, isRoundup, summarizeArticles, MODEL, PROMPT_VERSION } from './news/summarize.mjs';
 import { judgeSummary, JUDGE_MODEL, JUDGE_VERSION } from './news/judge.mjs';
 import { closerFor } from './news/closers.mjs';
@@ -133,7 +133,7 @@ async function main() {
   // (newsletters.mjs): `newsletterItems` goes to the page's second list and nowhere
   // else. It is never merged into `candidates`, so no model reads it and the archive
   // never sees it. fetchFeed never throws, so a dead newsletter feed is just a failed
-  // status and an empty list.
+  // status, and its items on the page are carried over below.
   const { sourceResults: newsletterResults, articles: newsletterItems } = await fetchAllFeeds(NEWSLETTERS, Date.now(), 'newsletter');
   // Both kinds, for the run record and for feedHealth (the two-day alert covers
   // newsletter feeds too). G5 below ignores the newsletter ones.
@@ -185,8 +185,14 @@ async function main() {
   // changes after a rejected push gives the same answer as the first time.
   const runNow = startedAt.getTime();
   const windowDaysBySource = Object.fromEntries(newsResults.map((s) => [s.source, s.maxAgeDays]));
-  // Decided once, here, so every push attempt publishes the same list.
-  const newsletters = selectNewsletters(newsletterItems, runNow);
+  // A newsletter feed that failed this run keeps what the page already showed from it.
+  // That depends on the feed being replaced, so each push attempt recomputes the list
+  // against the branch as it is then (below). For a feed that answered, the result is
+  // the same every time.
+  const failedNewsletterSources = failedNewsletters(newsletterResults);
+  const newslettersOver = (feed) =>
+    selectNewsletters(newsletterItems, runNow, { failedSources: failedNewsletterSources, previous: feed?.newsletters });
+  const newsletters = newslettersOver(publishedFeed);
   record.newsletters = newsletters;
 
   // G5 only fails the run when EVERY source fails, so one dead feed was invisible: Roll
@@ -521,7 +527,7 @@ async function main() {
       if (composed.reason) record.reason = composed.reason;
       const streak = streakFor(current, composed.feed.summary);
       return {
-        feed: { ...composed.feed, summaryWithheldRuns: streak.runs, summaryWithheldScan: streak.scan },
+        feed: { ...composed.feed, newsletters: newslettersOver(current), summaryWithheldRuns: streak.runs, summaryWithheldScan: streak.scan },
         archive: composed.archive,
       };
     },
@@ -532,6 +538,7 @@ async function main() {
   const publishedSummary = result.payload?.summary ?? null;
   record.summaryPublished = publishedSummary;
   record.articles = result.payload?.articles ?? articles;
+  record.newsletters = result.payload?.newsletters ?? newsletters;
   record.archive = { confirmed: result.archive?.items.length ?? null, pending: result.archive?.pending.length ?? null };
   record.published = { pushed: Boolean(result.pushed), attempt: result.attempt ?? null };
   // The count as it was written to the branch, handed to the workflow: after
