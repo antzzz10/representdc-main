@@ -26,12 +26,33 @@ const ENTRIES = [
     checked: '2026-11-30',
     published: true,
   },
+  {
+    slug: 'home-rule-and-statehood',
+    title: 'Home Rule and Statehood',
+    dek: 'How limited home rule differs from statehood.',
+    author: 'Miriam Edelman',
+    date: '2026-06-30',
+    sourceName: 'WashingtonDCNow',
+    sourceUrl: 'https://www.dcnow.org/post/home-rule-and-statehood',
+    checked: '2026-12-02',
+    published: true,
+  },
+  {
+    slug: 'taxation-without-representation-in-dc',
+    title: 'Taxation Without Representation in D.C.',
+    dek: 'The history of the "taxation without representation" slogan in D.C.',
+    author: 'Miriam Edelman',
+    date: '2026-08-04',
+    sourceName: 'WashingtonDCNow',
+    sourceUrl: 'https://www.dcnow.org/post/taxation-without-representation-in-d-c',
+    checked: '2026-12-02',
+    published: true,
+  },
 ]
 
-/** The pieces shown on the site, newest first. */
-export const SHARED_WRITING = ENTRIES.filter((e) => e.published === true).sort((a, b) =>
-  b.date.localeCompare(a.date),
-)
+/** The pieces shown on the site, in the order listed above (Andria, 2026-12-02: the first
+ *  piece stays first when others are added). */
+export const SHARED_WRITING = ENTRIES.filter((e) => e.published === true)
 
 /** Every entry in this file, shown or not. For tests only: pages read SHARED_WRITING. */
 export const ALL_SHARED_WRITING = ENTRIES

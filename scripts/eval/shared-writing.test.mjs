@@ -40,9 +40,15 @@ test('only pieces marked published are shown', () => {
   )
 })
 
-// Reviewed by hand: change this list only when an author has said yes.
+// Reviewed by hand: add a piece only when its author has said yes, and reorder only on
+// Andria's say.
 test('the pieces shown are the ones whose authors have agreed', () => {
-  assert.deepEqual(SHARED_WRITING.map((e) => e.slug), ['republicans-supported-dc-autonomy'])
+  // In the order shown: the first piece stays first.
+  assert.deepEqual(SHARED_WRITING.map((e) => e.slug), [
+    'republicans-supported-dc-autonomy',
+    'home-rule-and-statehood',
+    'taxation-without-representation-in-dc',
+  ])
 })
 
 test('a piece waiting for its author is in no page and no file a page loads', () => {
