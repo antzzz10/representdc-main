@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T02:59:49.761Z",
-  "runId": "46799117570-1",
+  "updatedAt": "2026-12-03T07:47:47.531Z",
+  "runId": "47060657197-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -284,6 +284,14 @@
       "pubDate": "2026-11-19T22:27:55.000Z",
       "yes": 1,
       "firstSeen": "2026-11-28T01:29:33.103Z"
+    },
+    {
+      "link": "https://washingtoncitypaper.com/article/797458/trump-wants-to-buy-red-cross-building-congress-passes-bill-that-would-fast-track-projects-and-skip-preservation-review-pushed-out-doj-lawyers-are-applying-to-work-for-the-incoming-congress-and-more/",
+      "title": "Trump Wants to Buy Red Cross Building, Congress Passes Bill That Would Fast-Track Projects and Skip Preservation Review, Pushed-Out DOJ Lawyers Are Applying to Work for the Incoming Congress, and More",
+      "source": "Washington City Paper",
+      "pubDate": "2026-12-02T17:04:00.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-03T07:46:24.260Z"
     }
   ],
   "feedHealth": {
@@ -332,8 +340,8 @@
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-03T07:46:24.260Z",
+      "lastStatus": "not-a-feed"
     },
     "Howard University News Service": {
       "failingSince": null,

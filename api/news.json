@@ -1,7 +1,7 @@
 {
-  "runId": "46799117570-1",
-  "lastUpdated": "2026-12-02T02:59:49.761Z",
-  "summary": "Recent midterm elections brought new leadership to D.C., with Robert White winning the delegate race, and advocates argue the results have revived momentum for statehood. Shadow Senator Ankit Jain is now seeking a D.C. Council seat, while the incoming delegate faces questions about whether he can build congressional support for the statehood push. Separately, the Trump administration has proposed funding for Southwest D.C. redevelopment, and D.C. and Virginia are contesting a Trump administration project. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "47060657197-1",
+  "lastUpdated": "2026-12-03T07:47:47.531Z",
+  "summary": "Robert White won the D.C. delegate race in early November, and advocates say the election results have created new momentum for statehood efforts. The Trump administration is pursuing redevelopment in southwest D.C., requesting $100 million to expedite the work, while Congress has passed a bill that would fast-track projects and skip preservation review. Shadow Senator Ankit Jain is making a bid for D.C. Council. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,12 +10,18 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-11-25.1",
-    "writtenAt": "2026-11-30T19:29:47.159Z",
-    "writtenByRun": "46495627104-1",
-    "fingerprint": "080faf6d133c67bbfbda6b58091bb6c1e6a99f9edba0d11f9d514633ed9c85d0"
+    "writtenAt": "2026-12-03T07:47:47.530Z",
+    "writtenByRun": "47060657197-1",
+    "fingerprint": "2d375ab38db6ecb0d88937384cd690dc4ce59e5b6807929deefbbcddd4a4e61b"
   },
-  "summaryDecision": "judge-pass-kept",
+  "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Trump Wants to Buy Red Cross Building, Congress Passes Bill That Would Fast-Track Projects and Skip Preservation Review, Pushed-Out DOJ Lawyers Are Applying to Work for the Incoming Congress, and More",
+      "link": "https://washingtoncitypaper.com/article/797458/trump-wants-to-buy-red-cross-building-congress-passes-bill-that-would-fast-track-projects-and-skip-preservation-review-pushed-out-doj-lawyers-are-applying-to-work-for-the-incoming-congress-and-more/",
+      "pubDate": "2026-12-02T17:04:00.000Z",
+      "source": "Washington City Paper"
+    },
     {
       "title": "Trump Admin Wants $100 Million to Expedite Southwest D.C. Redevelopment",
       "link": "https://www.washingtonsun.com/metro/dc/trump-admin-100-million-southwest-federal-center",
@@ -65,46 +71,28 @@
       "source": "The Washington Sun"
     },
     {
-      "title": "Trump’s Power on Trial as D.C. Faces Political Upheaval",
-      "link": "https://www.washingtoninformer.com/trump-midterm-judgment-congress/",
-      "pubDate": "2026-11-02T17:15:00.000Z",
-      "source": "Washington Informer"
-    },
-    {
-      "title": "DC prepares for fresh leadership as candidates set sights on open mayoral, delegate seats",
-      "link": "https://gwhatchet.com/2026/11/02/dc-prepares-for-fresh-leadership-as-candidates-set-sights-on-open-mayoral-delegate-seats/",
-      "pubDate": "2026-11-02T12:00:00.000Z",
-      "source": "The GW Hatchet"
-    },
-    {
-      "title": "Alum, former DC shadow representative seeks to reclaim post with renewed push for statehood",
-      "link": "https://gwhatchet.com/2026/11/02/alum-former-dc-shadow-representative-seeks-to-reclaim-post-with-renewed-push-for-statehood/",
-      "pubDate": "2026-11-02T12:00:00.000Z",
-      "source": "The GW Hatchet"
-    },
-    {
-      "title": "Candidates hope to build momentum for DC statehood as Trump takeover exposes city’s vulnerability",
-      "link": "https://gwhatchet.com/2026/11/02/candidates-hope-to-build-momentum-for-dc-statehood-as-trump-takeover-exposes-citys-vulnerability/",
-      "pubDate": "2026-11-02T12:00:00.000Z",
-      "source": "The GW Hatchet"
-    },
-    {
-      "title": "Staff editorial: DC’s new mayor must strike a balance between defending home rule and tackling local issues",
-      "link": "https://gwhatchet.com/2026/11/02/staff-editorial-dcs-new-mayor-must-strike-a-balance-between-defending-home-rule-and-tackling-local-issues/",
-      "pubDate": "2026-11-02T12:00:00.000Z",
-      "source": "The GW Hatchet"
-    },
-    {
-      "title": "D.C., Virginia Fight Trump’s 250-Foot Arch",
-      "link": "https://www.washingtoninformer.com/trump-arch-lawsuit-dc/",
-      "pubDate": "2026-11-02T06:29:00.000Z",
-      "source": "Washington Informer"
-    },
-    {
       "title": "Three Things to Know When Voting in D.C.",
       "link": "https://www.acludc.org/news/three-things-to-know-when-voting-in-d-c/",
       "pubDate": "2026-10-27T12:18:55.000Z",
       "source": "ACLU DC"
+    },
+    {
+      "title": "DC Has More People Than Some States Already Have",
+      "link": "https://www.dcvote.org/dc-has-more-people-than-some-states-already-have/",
+      "pubDate": "2026-10-15T15:37:43.000Z",
+      "source": "DC Vote"
+    },
+    {
+      "title": "Nine Attacks on DC’s Local Authority, and How We Responded",
+      "link": "https://www.dcvote.org/nine-attacks-on-dcs-local-authority-and-how-we-responded/",
+      "pubDate": "2026-10-07T15:05:49.000Z",
+      "source": "DC Vote"
+    },
+    {
+      "title": "Where the Fight Stands – Amy Vruno, DC Vote Executive Director",
+      "link": "https://www.dcvote.org/where-the-fight-stands-amy-vruno-dc-vote-executive-director/",
+      "pubDate": "2026-10-06T19:40:49.000Z",
+      "source": "DC Vote"
     }
   ],
   "newsletters": [
