@@ -16,10 +16,18 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { closerMenu, CLOSER_KEYS } from './closers.mjs';
-import { checkFilterResponse } from './gates.mjs';
+import { checkFilterResponse, MAX_BODY_WORDS } from './gates.mjs';
 
 export const MODEL = 'claude-haiku-4-5-20251001';
-export const PROMPT_VERSION = '2026-11-25.1';
+export const PROMPT_VERSION = '2026-12-05.1';
+
+// The length the model is asked for. The G3 gate throws away anything over
+// MAX_BODY_WORDS, and until 2026-12-05 the prompt said "2-3 sentences" and never gave a
+// number: on a dense headline list the drafts crept from 69 words to 97, and a second
+// draft that had fixed the flagged claim was dropped for length without being checked.
+// Asked for well under the limit, so a slightly long draft still passes.
+export const TARGET_BODY_WORDS = 75;
+if (TARGET_BODY_WORDS >= MAX_BODY_WORDS) throw new Error('the length asked for must be under the length allowed');
 
 export function getClient(apiKey = process.env.ANTHROPIC_API_KEY) {
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY not set');
@@ -56,9 +64,14 @@ export function headlineBlock(articles, now = Date.now()) {
 // home rule, and then read as off-topic on /news (Andria, 2026-11-04). They are skipped
 // in code, before the model sees them, so the rule cannot drift with the prompt.
 const ROUNDUP_PREFIXES = /^\s*(the needle|weekend roundup)\s*:/i;
+// The same column without its label: several stories joined by commas, ending "and More"
+// (Washington City Paper, 2026-12-02). At least three commas and fifteen words, so a
+// short single-topic headline such as "Congress, Home Rule, and More" is not caught.
+const ROUNDUP_ENDING = /,\s+and more\s*$/i;
+const looksLikeList = (title) => (title.match(/,/g) || []).length >= 3 && title.trim().split(/\s+/).length >= 15;
 
 export function isRoundup(title = '') {
-  return ROUNDUP_PREFIXES.test(title);
+  return ROUNDUP_PREFIXES.test(title) || (ROUNDUP_ENDING.test(title) && looksLikeList(title));
 }
 
 export async function filterByRelevance(client, allArticles) {
@@ -150,7 +163,7 @@ Earlier draft: '${body}'
 What the checker flagged:
 ${lines.join('\n')}
 
-Write a new paragraph that does not make these mistakes. Leave out a flagged claim altogether rather than rewording it, unless a headline states it outright.`;
+Write a new paragraph that does not make these mistakes. Leave out a flagged claim altogether rather than rewording it, unless a headline states it outright. Stay within ${TARGET_BODY_WORDS} words: fixing a mistake should not make the paragraph longer.`;
 }
 
 export async function summarizeArticles(client, articles, now = Date.now(), feedback = null) {
@@ -177,6 +190,7 @@ Rules:
 - Write about the events, not about the coverage. Do not open with "Recent headlines...", "These stories...", "Coverage shows..." or any other reference to the list itself.
 - Do not characterise a pattern, trend, escalation or wider significance that no headline states. One vote is one vote; two stories are two stories. Phrases like "continuing a pattern of", "part of a broader effort", "demonstrating ongoing", "underscoring how" are the failure to avoid — report what happened instead.
 - Plain prose. One paragraph, no headers, no bullet points, no preamble like "Here is a summary."
+- No more than ${TARGET_BODY_WORDS} words. A longer paragraph is discarded. You do not need to mention every headline.
 - Do not use em-dashes or en-dashes. Use commas, periods or parentheses instead.
 - If the headlines are too thin to summarize substantively, write one shorter, more general sentence rather than guessing.
 

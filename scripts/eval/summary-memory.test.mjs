@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 import { reusableSummary, withheldStreak, isFlaggedDecision, summaryFingerprint, REUSE_MAX_AGE_DAYS, WITHHELD_ALERT_AFTER } from '../news/summary-memory.mjs';
 import { composePublication, emptyArchive } from '../news/archive.mjs';
-import { summarizeArticles, feedbackBlock, PROMPT_VERSION } from '../news/summarize.mjs';
+import { MAX_BODY_WORDS } from '../news/gates.mjs';
+import { summarizeArticles, feedbackBlock, PROMPT_VERSION, TARGET_BODY_WORDS } from '../news/summarize.mjs';
 import { JUDGE_VERSION } from '../news/judge.mjs';
 import { closerFor } from '../news/closers.mjs';
 
@@ -258,7 +259,19 @@ test('the writing rules name the mistakes that were flagged in November 2026', a
   assert.match(seen[0], /A "shadow representative" is not a "shadow senator"/);
   assert.match(seen[0], /lack of control over its National Guard/);
   assert.match(seen[0], /Say who did something only when the headline says who/);
-  assert.equal(PROMPT_VERSION, '2026-11-25.1');
+  assert.equal(PROMPT_VERSION, '2026-12-05.1');
+});
+
+test('the writer is told the length it is held to, on both drafts', async () => {
+  // 2026-12-05: a 97-word second draft was dropped by the 90-word gate. The prompt had
+  // never given a number.
+  assert.ok(TARGET_BODY_WORDS < MAX_BODY_WORDS);
+  const seen = [];
+  const feedback = { body: 'A draft.', problems: [{ quote: '', why: '97 words > 90' }] };
+  await summarizeArticles(fakeClient(seen), articles(), NOW);
+  await summarizeArticles(fakeClient(seen), articles(), NOW, feedback);
+  for (const prompt of seen) assert.match(prompt, new RegExp(`\\n- No more than ${TARGET_BODY_WORDS} words\\. A longer paragraph is discarded\\.`));
+  assert.match(seen[1], new RegExp(`Stay within ${TARGET_BODY_WORDS} words: fixing a mistake should not make the paragraph longer\\.$`));
 });
 
 test('fetch-news.mjs: the kept summary, the notes and the count are wired where they should be', () => {

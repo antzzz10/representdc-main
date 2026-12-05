@@ -234,6 +234,10 @@ test('roundups: City Paper digests are skipped, single stories are not', () => {
   assert.equal(isRoundup('Weekend Roundup: All Voters Eve'), true);
   assert.equal(isRoundup('Politics Party: D.C. Is Ready for a New Era Under Mayor-Elect Janeese Lewis George'), false);
   assert.equal(isRoundup('House Votes to Overturn D.C. Needle Exchange Law'), false);
+  assert.equal(isRoundup('Trump Wants to Buy Red Cross Building, Congress Passes Bill That Would Fast-Track Projects and Skip Preservation Review, Pushed-Out DOJ Lawyers Are Applying to Work for the Incoming Congress, and More'), true);
+  assert.equal(isRoundup('Council Passes Budget, and More Cuts Are Coming'), false);
+  assert.equal(isRoundup('DC Statehood: Congress, Home Rule, and More'), false);
+  assert.equal(isRoundup('D.C. Needs Housing, and More'), false);
   assert.equal(isRoundup(undefined), false);
 });
 

@@ -236,8 +236,12 @@ test('fetch-news.mjs: newsletter items go to the newsletters list and nowhere el
   assert.match(code, /fetchAllFeeds\(NEWSLETTERS, Date\.now\(\), 'newsletter'\)/);
   assert.match(code, /splitCandidates\(archive, candidates\)/);
   assert.match(code, /filterByRelevance\(client, toFilter\)/);
-  assert.match(code, /summarizeArticles\(client, articles, Date\.now\(\), feedback\)/);
-  assert.match(code, /judgeSummary\(client, result\.body, articles\)/);
+  // The writer and the checker get the news articles minus any roundup headline.
+  // With only roundups left there is no summary at all, rather than one written from them.
+  assert.match(code, /const summaryArticles = articles\.filter\(\(a\) => !isRoundup\(a\.title\)\);/);
+  assert.match(code, /\} else if \(!summaryArticles\.length\) \{\s*record\.reason = 'only roundup headlines to summarize';\s*\} else \{/);
+  assert.match(code, /summarizeArticles\(client, summaryArticles, Date\.now\(\), feedback\)/);
+  assert.match(code, /judgeSummary\(client, result\.body, summaryArticles\)/);
   assert.match(code, /checkArticles\(articles, summary \? articles\.map/);
   // `newsletters` itself appears only in the import path, where the published list is
   // read for carry-over (once for the first read, once per push attempt), where it is

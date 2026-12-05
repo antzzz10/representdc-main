@@ -332,13 +332,21 @@ async function main() {
   // and carried in the feed so a later scan can tell whether it may be kept.
   let summaryWrittenAt = null;
   let summaryWrittenBy = null;
+  // The writer and the checker are not shown a multi-story roundup headline, even one
+  // already on the page from an earlier scan: on 2026-12-05 one such headline was
+  // behind five of six flagged drafts, each blending its unrelated clauses. The list
+  // the page shows and the kept-summary check still use every article.
+  const summaryArticles = articles.filter((a) => !isRoundup(a.title));
   if (!articles.length) {
     record.reason = 'no relevant articles';
   } else if (!SUMMARIES_ENABLED) {
     decision = 'summaries-disabled';
     record.reason = 'NEWS_SUMMARY_ENABLED=false';
+  } else if (!summaryArticles.length) {
+    // Nothing but roundups to write from: no summary, and not a flagged scan.
+    record.reason = 'only roundup headlines to summarize';
   } else {
-    const headlines = articles.map((a) => a.title);
+    const headlines = summaryArticles.map((a) => a.title);
 
     // A summary that already passed the judge for exactly these headlines is kept, not
     // rewritten: writing a new one every scan threw away good text and gave the page a
@@ -371,7 +379,7 @@ async function main() {
     for (let attempt = 1; attempt <= 2 && summary === null; attempt += 1) {
       let result;
       try {
-        result = await summarizeArticles(client, articles, Date.now(), feedback);
+        result = await summarizeArticles(client, summaryArticles, Date.now(), feedback);
       } catch (err) {
         // Once the headlines are ready, no generation failure — including a retry after
         // the judge rejected the first attempt — may cost the reader the feed.
@@ -411,7 +419,7 @@ async function main() {
       // unattended, a flag that does not block is no protection at all.
       let verdict;
       try {
-        verdict = await judgeSummary(client, result.body, articles);
+        verdict = await judgeSummary(client, result.body, summaryArticles);
         usage.push({ call: 'judge', attempt, ...verdict.usage });
       } catch (err) {
         // Caught here, not at the top level: a judge outage must still publish fresh
