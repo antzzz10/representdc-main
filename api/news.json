@@ -1,21 +1,35 @@
 {
-  "runId": "47309262422-1",
-  "lastUpdated": "2026-12-04T09:45:29.981Z",
-  "summary": "The Trump administration is pursuing several development and policy initiatives affecting the District, including plans for East Potomac Park and Southwest redevelopment, immigration restrictions that advocates say threaten a source of D.C.'s growth, and a federal tax plan that could affect hiring costs. Meanwhile, statehood advocates say recent electoral results have created new momentum for the statehood movement, with a newly elected delegate and Shadow Senator Ankit Jain running for D.C. Council. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
-  "summarySource": {
-    "closerKey": "representation",
-    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
-  },
-  "summaryCheck": {
-    "judge": "pass",
-    "judgeVersion": "2026-09-12.1",
-    "promptVersion": "2026-11-25.1",
-    "writtenAt": "2026-12-04T09:45:29.980Z",
-    "writtenByRun": "47309262422-1",
-    "fingerprint": "da66673308d784fa8e8477dbff112964d6e0cb5261b2bee79767a29046acccd6"
-  },
-  "summaryDecision": "judge-pass",
+  "runId": "47458755811-1",
+  "lastUpdated": "2026-12-05T01:05:03.778Z",
+  "summary": null,
+  "summarySource": null,
+  "summaryCheck": null,
+  "summaryDecision": "judge-flag",
   "articles": [
+    {
+      "title": "Mayor Bowser Opts D.C. Into Federal Education Scholarship Tax Credit",
+      "link": "https://www.washingtonsun.com/metro/dc/bowser-dc-federal-education-scholarship-tax-credit",
+      "pubDate": "2026-12-04T22:13:58.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Bowser Keeps Children’s National Hospital in D.C. With a Federal Land Deal",
+      "link": "https://www.washingtonsun.com/metro/dc/childrens-national-hospital-dc-water-reed",
+      "pubDate": "2026-12-04T21:37:44.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Trump's East Potomac Park golf course plan approved despite overwhelming opposition",
+      "link": "https://www.nbcwashington.com/news/local/trumps-east-potomac-park-golf-course-plan-approved-despite-overwhelming-opposition/4191405/",
+      "pubDate": "2026-12-04T19:20:49.000Z",
+      "source": "NBC Washington"
+    },
+    {
+      "title": "Children's National Hospital to relocate after deal between White House and Bowser",
+      "link": "https://www.nbcwashington.com/news/local/trump-and-bowser-reach-deal-on-childrens-national-hospital-walter-reed-site/4191689/",
+      "pubDate": "2026-12-04T19:20:49.000Z",
+      "source": "NBC Washington"
+    },
     {
       "title": "D.C. Officials Scrutinize the Trump Administration’s East Potomac Park Plans",
       "link": "https://www.washingtonsun.com/metro/dc/capital-planning-east-potomac-park",
@@ -27,12 +41,6 @@
       "link": "https://washingtoncitypaper.com/article/797458/trump-wants-to-buy-red-cross-building-congress-passes-bill-that-would-fast-track-projects-and-skip-preservation-review-pushed-out-doj-lawyers-are-applying-to-work-for-the-incoming-congress-and-more/",
       "pubDate": "2026-12-02T17:04:00.000Z",
       "source": "Washington City Paper"
-    },
-    {
-      "title": "Trump’s  Immigration Restrictions Threaten a Source of D.C.’s Growth",
-      "link": "https://www.washingtoninformer.com/trump-immigration-slows-us-population/",
-      "pubDate": "2026-12-01T23:05:00.000Z",
-      "source": "Washington Informer"
     },
     {
       "title": "A Federal Tax Plan Would Cut the Cost of Hiring in D.C.",
@@ -65,22 +73,10 @@
       "source": "The GW Hatchet"
     },
     {
-      "title": "Election Shakeup Revives D.C.’s Fight for Statehood",
-      "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
-      "pubDate": "2026-11-04T21:40:00.000Z",
-      "source": "Washington Informer"
-    },
-    {
       "title": "DC Vote: Midterm Results Create New Momentum for DC Statehood",
       "link": "https://www.dcvote.org/dc-vote-midterm-results-create-new-momentum-for-dc-statehood/",
       "pubDate": "2026-11-04T16:30:09.000Z",
       "source": "DC Vote"
-    },
-    {
-      "title": "Can DC’s new delegate get Congress to care about statehood?",
-      "link": "https://rollcall.com/2026/11/04/robert-white-new-delegate-statehood/",
-      "pubDate": "2026-11-04T12:00:00.000Z",
-      "source": "Roll Call"
     },
     {
       "title": "Three Things to Know When Voting in D.C.",
@@ -98,12 +94,6 @@
       "title": "Nine Attacks on DC’s Local Authority, and How We Responded",
       "link": "https://www.dcvote.org/nine-attacks-on-dcs-local-authority-and-how-we-responded/",
       "pubDate": "2026-10-07T15:05:49.000Z",
-      "source": "DC Vote"
-    },
-    {
-      "title": "Where the Fight Stands – Amy Vruno, DC Vote Executive Director",
-      "link": "https://www.dcvote.org/where-the-fight-stands-amy-vruno-dc-vote-executive-director/",
-      "pubDate": "2026-10-06T19:40:49.000Z",
       "source": "DC Vote"
     }
   ],
@@ -127,10 +117,10 @@
       "source": "League of Women Voters DC"
     }
   ],
-  "summaryWithheldRuns": 0,
-  "summaryWithheldScan": null,
+  "summaryWithheldRuns": 1,
+  "summaryWithheldScan": "47458755811",
   "archive": {
     "initialized": true,
-    "items": 32
+    "items": 34
   }
 }
