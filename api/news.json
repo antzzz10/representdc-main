@@ -1,10 +1,20 @@
 {
-  "runId": "47561791575-1",
-  "lastUpdated": "2026-12-05T19:50:42.971Z",
-  "summary": null,
-  "summarySource": null,
-  "summaryCheck": null,
-  "summaryDecision": "judge-flag",
+  "runId": "47576521708-1",
+  "lastUpdated": "2026-12-05T22:23:44.472Z",
+  "summary": "A golf course project in East Potomac Park was approved despite local opposition, while Mayor Bowser pursued federal partnerships on education funding and hospital retention. Shadow Senator Ankit Jain is running for D.C. Council, and statehood advocates cite recent midterm results as momentum for their cause. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "summarySource": {
+    "closerKey": "representation",
+    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
+  },
+  "summaryCheck": {
+    "judge": "pass",
+    "judgeVersion": "2026-09-12.1",
+    "promptVersion": "2026-12-05.1",
+    "writtenAt": "2026-12-05T22:23:44.472Z",
+    "writtenByRun": "47576521708-1",
+    "fingerprint": "9bc01e2eaca53182f564c6c62def32dcbe5802d59e908055b7e44695582b0710"
+  },
+  "summaryDecision": "judge-pass",
   "articles": [
     {
       "title": "Trump's East Potomac Park golf course plan approved despite overwhelming opposition",
@@ -111,8 +121,8 @@
       "source": "League of Women Voters DC"
     }
   ],
-  "summaryWithheldRuns": 3,
-  "summaryWithheldScan": "47561791575",
+  "summaryWithheldRuns": 0,
+  "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
     "items": 37
