@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T01:05:03.778Z",
-  "runId": "47458755811-1",
+  "updatedAt": "2026-12-05T15:46:43.386Z",
+  "runId": "47538031856-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -282,6 +282,22 @@
       "pubDate": "2026-12-04T00:58:22.000Z",
       "firstSeen": "2026-12-04T09:44:26.101Z",
       "confirmedAt": "2026-12-05T01:03:26.713Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/childrens-national-hospital-dc-water-reed",
+      "title": "Bowser Keeps Children’s National Hospital in D.C. With a Federal Land Deal",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-04T21:37:44.000Z",
+      "firstSeen": "2026-12-05T01:03:26.713Z",
+      "confirmedAt": "2026-12-05T15:45:40.093Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/bowser-dc-federal-education-scholarship-tax-credit",
+      "title": "Mayor Bowser Opts D.C. Into Federal Education Scholarship Tax Credit",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-04T22:13:58.000Z",
+      "firstSeen": "2026-12-05T01:03:26.713Z",
+      "confirmedAt": "2026-12-05T15:45:40.093Z"
     }
   ],
   "pending": [
@@ -316,22 +332,6 @@
       "pubDate": "2026-12-01T23:05:00.000Z",
       "yes": 1,
       "firstSeen": "2026-12-04T09:44:26.101Z"
-    },
-    {
-      "link": "https://www.washingtonsun.com/metro/dc/childrens-national-hospital-dc-water-reed",
-      "title": "Bowser Keeps Children’s National Hospital in D.C. With a Federal Land Deal",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-04T21:37:44.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-05T01:03:26.713Z"
-    },
-    {
-      "link": "https://www.washingtonsun.com/metro/dc/bowser-dc-federal-education-scholarship-tax-credit",
-      "title": "Mayor Bowser Opts D.C. Into Federal Education Scholarship Tax Credit",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-04T22:13:58.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-05T01:03:26.713Z"
     },
     {
       "link": "https://www.nbcwashington.com/news/local/trumps-east-potomac-park-golf-course-plan-approved-despite-overwhelming-opposition/4191405/",
