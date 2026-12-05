@@ -2,7 +2,7 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Icon from './components/Icon'
 import StayInTheLoop from './components/StayInTheLoop'
-import { CATEGORIES, LAYERS, DATA, SOURCES } from './data/statehoodPartners'
+import { CATEGORIES, LAYERS, DATA, SOCIAL, SOURCES } from './data/statehoodPartners'
 import './App.css'
 import './StatehoodPartnerMap.css'
 
@@ -100,9 +100,26 @@ function StatehoodPartnerMap() {
                       <span className="spm-tag">{CATEGORIES.find((c) => c.key === org.col)?.label}</span>
                     </div>
                     <p>{org.desc}</p>
-                    <a className="spm-org-link" href={org.url} target="_blank" rel="noopener noreferrer">
-                      <span>Visit site</span> <Icon name="external-link" size={13} />
-                    </a>
+                    <div className="spm-org-foot">
+                      <a className="spm-org-link" href={org.url} target="_blank" rel="noopener noreferrer">
+                        <span>Visit site</span> <Icon name="external-link" size={13} />
+                      </a>
+                      {/* Always drawn, so "Visit site" lines up across a row whether or
+                          not a group has accounts listed. */}
+                      <p className="spm-org-social">
+                        {SOCIAL.filter((n) => org.social?.[n.key]).map((n) => (
+                          <a
+                            key={n.key}
+                            href={org.social[n.key]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${org.name} on ${n.label}`}
+                          >
+                            {n.label}
+                          </a>
+                        ))}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
