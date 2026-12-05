@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test:analytics": "node --test scripts/analytics.test.mjs",
+    "test:bluesky": "node --test scripts/bluesky-richtext.test.mjs",
     "import:article": "node scripts/import-article.mjs",
     "test:news": "node --test scripts/eval/*.test.mjs",
     "news:fetch": "node scripts/fetch-news.mjs",

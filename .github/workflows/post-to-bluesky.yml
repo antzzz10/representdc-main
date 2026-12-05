@@ -5,8 +5,8 @@ name: Post to Bluesky (bills account)
 # after her explicit yes to the exact text. Exists so posting doesn't mean logging out of
 # her own account on her phone (2026-11-10).
 #
-# Leave "dry_run" on to check the length and links first; the run log shows the post as
-# it would appear.
+# Leave "dry_run" on to check the length, links, hashtags and @mentions first; the run log
+# shows the post, and the record exactly as it would be sent.
 
 on:
   workflow_dispatch:
@@ -15,6 +15,11 @@ on:
         description: 'The post, exactly as approved (300 characters max)'
         type: string
         required: true
+      reply_to:
+        description: 'Optional: the bsky.app address of one of our own posts, to send this as a reply under it'
+        type: string
+        required: false
+        default: ''
       dry_run:
         description: 'Check only; do not post'
         type: boolean
@@ -46,6 +51,7 @@ jobs:
           # Passed through the environment, never interpolated into the script, so text
           # with quotes or $() can't run as shell.
           POST_TEXT: ${{ inputs.text }}
+          REPLY_TO: ${{ inputs.reply_to }}
           DRY_RUN: ${{ inputs.dry_run }}
           BLUESKY_SECRET: ${{ secrets.BLUESKY_BILLS_REPRESENTDC_ACCOUNT }}
         run: node scripts/post-to-bluesky.mjs

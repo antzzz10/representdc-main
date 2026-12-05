@@ -11,13 +11,26 @@
 //   BLUESKY_SECRET  an app password for the account (Bluesky → Settings → Privacy and
 //                   security → App passwords), never the account's main password.
 //                   "handle:app-password" is also accepted.
-//   DRY_RUN         anything but "false" checks length and links and prints the record;
-//                   nothing is sent. Live posting needs an explicit "false" (fails closed).
+//   REPLY_TO        optional: the bsky.app address of one of this account's own posts.
+//                   The new post is sent as a reply under it (used for the tagged
+//                   thank-you that follows a main post). Replies to anyone else's post
+//                   are refused.
+//   DRY_RUN         anything but "false" checks length, links, hashtags, @mentions and
+//                   the reply target, and prints the record exactly as it would be sent;
+//                   nothing is sent and no sign-in happens. Live posting needs an
+//                   explicit "false" (fails closed).
 //
-// No dependencies: two calls to Bluesky's public XRPC API.
+// Hashtags and @mentions are sent as real ones (scripts/lib/bluesky-richtext.mjs). Each
+// @handle is looked up first; if any handle does not resolve, nothing is posted, because
+// a mention that is silently plain text notifies no one.
+//
+// No dependencies: calls to Bluesky's public XRPC API.
+
+import { findTags, findMentions, outside, tagFacet, mentionFacet, ownPostKey } from './lib/bluesky-richtext.mjs';
 
 const HANDLE = 'bills.representdc.org';
 const SERVICE = 'https://bsky.social/xrpc';
+const PUBLIC_API = 'https://public.api.bsky.app/xrpc'; // no sign-in needed
 const MAX_GRAPHEMES = 300;
 const MAX_BYTES = 3000; // the post schema's separate UTF-8 limit
 
@@ -63,6 +76,7 @@ function trimUrl(raw) {
 // what it parses to (so Unicode or %-encoded dots, longer hostnames, ports, user@ parts and
 // look-alike prefixes stay plain text).
 const facets = [];
+const linkSpans = []; // character offsets, so a # or @ inside a link stays part of the link
 for (const word of text.matchAll(/\S+/g)) {
   const lead = word[0].match(/^[("'\[]*/)[0].length; // opening punctuation isn't part of a link
   const raw = trimUrl(word[0].slice(lead));
@@ -89,10 +103,56 @@ for (const word of text.matchAll(/\S+/g)) {
     if (parsed.hostname !== writtenHost || parsed.port || parsed.username) continue;
     uri = `https://${raw}`;
   }
+  linkSpans.push({ start, end: start + raw.length });
   facets.push({
     index: { byteStart: byteIndex(start), byteEnd: byteIndex(start + raw.length) },
     features: [{ $type: 'app.bsky.richtext.facet#link', uri }]
   });
+}
+
+const linkCount = facets.length;
+
+const tags = outside(findTags(text), linkSpans);
+for (const tag of tags) facets.push(tagFacet(text, tag));
+
+// Reading public data: used for handle lookups and the reply target, in a dry run too.
+async function publicGet(url, what) {
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+  } catch {
+    fail(`${what}: no answer from Bluesky. Nothing was posted.`);
+  }
+  if (!res.ok) fail(`${what}: HTTP ${res.status}. Nothing was posted.`);
+  return res.json().catch(() => ({}));
+}
+
+const mentions = outside(findMentions(text), linkSpans);
+const resolved = [];
+for (const mention of mentions) {
+  if (mention.invalid) fail(`"@${mention.handle}" looks like a mention but is not a valid handle. Nothing was posted.`);
+  const found = await publicGet(`${PUBLIC_API}/com.atproto.identity.resolveHandle?handle=${encodeURIComponent(mention.handle)}`, `@${mention.handle} did not resolve`);
+  try {
+    facets.push(mentionFacet(text, mention, found.did));
+  } catch {
+    fail(`@${mention.handle} did not resolve to an account. Nothing was posted.`);
+  }
+  resolved.push({ handle: mention.handle, did: found.did });
+}
+facets.sort((a, b) => a.index.byteStart - b.index.byteStart);
+
+// A reply names the post it answers and the first post of the thread, each by address
+// and content hash. Only this account's own posts can be replied to.
+let reply = null;
+const replyTo = (process.env.REPLY_TO || '').trim();
+if (replyTo) {
+  const rkey = ownPostKey(replyTo, HANDLE);
+  if (!rkey) fail(`REPLY_TO must be the bsky.app address of a post on @${HANDLE}. Nothing was posted.`);
+  const parent = await publicGet(`${SERVICE}/com.atproto.repo.getRecord?repo=${HANDLE}&collection=app.bsky.feed.post&rkey=${rkey}`, 'The post to reply to was not found');
+  if (!parent.uri || !parent.cid) fail('The post to reply to was not found. Nothing was posted.');
+  const self = { uri: parent.uri, cid: parent.cid };
+  const root = parent.value?.reply?.root;
+  reply = { root: root?.uri && root?.cid ? { uri: root.uri, cid: root.cid } : self, parent: self };
 }
 
 const record = {
@@ -100,16 +160,21 @@ const record = {
   text,
   createdAt: new Date().toISOString(),
   langs: ['en'],
+  ...(reply ? { reply } : {}),
   ...(facets.length ? { facets } : {})
 };
 
 // The post text is echoed between stop-commands markers, so a line in it that looks like
 // a GitHub workflow command ("::error::…") is printed, not obeyed.
 const stopToken = `post-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-console.log(`Post (${graphemes}/${MAX_GRAPHEMES} characters, ${bytes} bytes), ${facets.length} link(s):`);
+console.log(`Post (${graphemes}/${MAX_GRAPHEMES} characters, ${bytes} bytes), ${linkCount} link(s), ${tags.length} hashtag(s), ${resolved.length} mention(s)${reply ? ', as a reply' : ''}:`);
 if (process.env.GITHUB_ACTIONS) console.log(`::stop-commands::${stopToken}`);
 console.log(text);
-facets.forEach(f => console.log(`  link → ${f.features[0].uri}`));
+facets.filter(f => f.features[0].uri).forEach(f => console.log(`  link → ${f.features[0].uri}`));
+tags.forEach(t => console.log(`  hashtag → #${t.tag}`));
+resolved.forEach(m => console.log(`  mention → @${m.handle} (${m.did})`));
+if (reply) console.log(`  reply under → ${reply.parent.uri}`);
+if (dryRun) console.log(`\nThe record as it would be sent:\n${JSON.stringify(record, null, 2)}`);
 if (process.env.GITHUB_ACTIONS) console.log(`::${stopToken}::`);
 
 if (dryRun) {
@@ -171,3 +236,4 @@ const created = await xrpc('com.atproto.repo.createRecord', {
 
 const rkey = created.uri.split('/').pop();
 console.log(`\nPosted: https://bsky.app/profile/${HANDLE}/post/${rkey}`);
+console.log(`Address for a reply: https://bsky.app/profile/${HANDLE}/post/${rkey}`);
