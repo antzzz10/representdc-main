@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T22:23:44.472Z",
-  "runId": "47576521708-1",
+  "updatedAt": "2026-12-06T00:14:52.391Z",
+  "runId": "47586626069-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -400,8 +400,8 @@
       "lastStatus": "ok"
     },
     "Howard University News Service": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-06T00:14:01.552Z",
+      "lastStatus": "error-fetch failed"
     },
     "The Wash": {
       "failingSince": null,
