@@ -1,7 +1,7 @@
 {
-  "runId": "47721891095-1",
-  "lastUpdated": "2026-12-07T00:22:52.508Z",
-  "summary": "The Trump administration's East Potomac Park golf course plan was approved despite local opposition, while Mayor Bowser pursued federal agreements on education funding and a Children's National Hospital land deal. Shadow Senator Ankit Jain is running for D.C. Council, and advocacy groups continue promoting statehood messaging around representation and population comparisons. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "47904727042-1",
+  "lastUpdated": "2026-12-07T19:54:32.054Z",
+  "summary": "Congress is moving on aviation safety measures following a deadly collision near Reagan National Airport. The Trump administration's East Potomac Park golf course plan has been approved despite overwhelming opposition. Mayor Bowser has pursued federal deals on education funding and a children's hospital to address local needs. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,12 +10,24 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-06T15:48:41.846Z",
-    "writtenByRun": "47669063223-1",
-    "fingerprint": "1ff182fd116f323eb2798df958f4d3033d00f0de2fd3cb59285f08a0ae7e56d7"
+    "writtenAt": "2026-12-07T19:54:32.053Z",
+    "writtenByRun": "47904727042-1",
+    "fingerprint": "ece07368c2cf3e863220dab7341c74907f75b59e1833e9fb2a13eca54eb75f76"
   },
-  "summaryDecision": "judge-pass-kept",
+  "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Congress announces deal to require aircraft tracking systems after deadly DCA crash",
+      "link": "https://thehill.com/policy/transportation/6263766-congress-announces-aviation-safety-bill/",
+      "pubDate": "2026-12-07T19:00:07.000Z",
+      "source": "The Hill (House)"
+    },
+    {
+      "title": "Congress ready to vote on aviation safety reforms to prevent another D.C. midair collision",
+      "link": "https://www.nbcwashington.com/news/national-international/congress-aviation-safety-reforms-dc-midair-collision/4192765/",
+      "pubDate": "2026-12-07T14:48:27.000Z",
+      "source": "NBC Washington"
+    },
     {
       "title": "Trump's East Potomac Park golf course plan approved despite overwhelming opposition",
       "link": "https://www.nbcwashington.com/news/local/trumps-east-potomac-park-golf-course-plan-approved-despite-overwhelming-opposition/4191405/",
@@ -45,6 +57,12 @@
       "link": "https://washingtoncitypaper.com/article/797458/trump-wants-to-buy-red-cross-building-congress-passes-bill-that-would-fast-track-projects-and-skip-preservation-review-pushed-out-doj-lawyers-are-applying-to-work-for-the-incoming-congress-and-more/",
       "pubDate": "2026-12-02T17:04:00.000Z",
       "source": "Washington City Paper"
+    },
+    {
+      "title": "Trump’s  Immigration Restrictions Threaten a Source of D.C.’s Growth",
+      "link": "https://www.washingtoninformer.com/trump-immigration-slows-us-population/",
+      "pubDate": "2026-12-01T23:05:00.000Z",
+      "source": "Washington Informer"
     },
     {
       "title": "A Federal Tax Plan Would Cut the Cost of Hiring in D.C.",
@@ -87,12 +105,6 @@
       "link": "https://www.acludc.org/news/three-things-to-know-when-voting-in-d-c/",
       "pubDate": "2026-10-27T12:18:55.000Z",
       "source": "ACLU DC"
-    },
-    {
-      "title": "DC Has More People Than Some States Already Have",
-      "link": "https://www.dcvote.org/dc-has-more-people-than-some-states-already-have/",
-      "pubDate": "2026-10-15T15:37:43.000Z",
-      "source": "DC Vote"
     }
   ],
   "newsletters": [
@@ -107,18 +119,12 @@
       "link": "https://lwvdc.substack.com/p/full-rights-update-111326-dc-council",
       "pubDate": "2026-11-14T01:47:30.000Z",
       "source": "League of Women Voters DC"
-    },
-    {
-      "title": "Full Rights Update (11/7/26): National Guard Patrols Ramped Up in D.C., Marking Veterans Day, Protect East Potomac Park Lobby Day, and Positive News of the Week",
-      "link": "https://lwvdc.substack.com/p/full-rights-update-11726-national",
-      "pubDate": "2026-11-07T05:06:40.000Z",
-      "source": "League of Women Voters DC"
     }
   ],
   "summaryWithheldRuns": 0,
   "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 37
+    "items": 38
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T00:22:52.508Z",
-  "runId": "47721891095-1",
+  "updatedAt": "2026-12-07T19:54:32.054Z",
+  "runId": "47904727042-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -306,6 +306,14 @@
       "pubDate": "2026-12-05T11:35:56.000Z",
       "firstSeen": "2026-12-05T01:03:26.713Z",
       "confirmedAt": "2026-12-05T19:49:40.257Z"
+    },
+    {
+      "link": "https://www.washingtoninformer.com/trump-immigration-slows-us-population/",
+      "title": "Trump’s  Immigration Restrictions Threaten a Source of D.C.’s Growth",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-01T23:05:00.000Z",
+      "firstSeen": "2026-12-04T09:44:26.101Z",
+      "confirmedAt": "2026-12-07T19:53:20.045Z"
     }
   ],
   "pending": [
@@ -334,20 +342,28 @@
       "firstSeen": "2026-11-28T01:29:33.103Z"
     },
     {
-      "link": "https://www.washingtoninformer.com/trump-immigration-slows-us-population/",
-      "title": "Trump’s  Immigration Restrictions Threaten a Source of D.C.’s Growth",
-      "source": "Washington Informer",
-      "pubDate": "2026-12-01T23:05:00.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-04T09:44:26.101Z"
-    },
-    {
       "link": "https://www.nbcwashington.com/news/local/trump-and-bowser-reach-deal-on-childrens-national-hospital-walter-reed-site/4191689/",
       "title": "Children's National Hospital to relocate after deal between White House and Bowser",
       "source": "NBC Washington",
       "pubDate": "2026-12-04T19:20:49.000Z",
       "yes": 1,
       "firstSeen": "2026-12-05T01:03:26.713Z"
+    },
+    {
+      "link": "https://thehill.com/policy/transportation/6263766-congress-announces-aviation-safety-bill/",
+      "title": "Congress announces deal to require aircraft tracking systems after deadly DCA crash",
+      "source": "The Hill (House)",
+      "pubDate": "2026-12-07T19:00:07.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-07T19:53:20.045Z"
+    },
+    {
+      "link": "https://www.nbcwashington.com/news/national-international/congress-aviation-safety-reforms-dc-midair-collision/4192765/",
+      "title": "Congress ready to vote on aviation safety reforms to prevent another D.C. midair collision",
+      "source": "NBC Washington",
+      "pubDate": "2026-12-07T14:48:27.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-07T19:53:20.045Z"
     }
   ],
   "feedHealth": {
