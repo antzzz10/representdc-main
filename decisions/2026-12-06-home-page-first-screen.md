@@ -45,7 +45,10 @@ the same heading and labels as the home page.
 - The summary appears under the News page's own rules (written within 72 hours, with a
   dated headline to describe). Without one, the card shows the first headline and its
   outlet, and is not labelled automated.
-- "Last checked" is the oldest check among the figures on the card.
+- Each figure carries its own date. The card's "Last checked" is the tracker count's;
+  the statehood counts show their own date beside them when it differs (the older of
+  the two chambers' checks). One date for the whole card, the oldest, made a count
+  checked that night read as four days old (changed 2026-12-06).
 - A figure is left out once its last check is more than 30 days old or predates the
   sitting Congress (which began at noon on January 3 of the last odd year), and a date in
   another year is printed with its year. A date must be a full timestamp with an offset.

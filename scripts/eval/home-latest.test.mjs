@@ -48,7 +48,7 @@ test('a figure whose check is over a month old is left out, and an older year is
   const at = (ms) => new Date(ms).toISOString()
   assert.equal(congressCard({ stats: { ...stats, lastChecked: at(justInside) }, cosponsors: null }, NOW).threats.count, 90)
   assert.deepEqual(congressCard({ stats: { ...stats, lastChecked: at(justOutside) }, cosponsors: { house: bill(209, at(justOutside)), senate: bill(43, at(justOutside)) } }, NOW),
-    { threats: null, statehood: null, checked: '' })
+    { threats: null, statehood: null, checked: '', statehoodChecked: '' })
   // A stale cosponsor file does not take a fresh tracker count down with it.
   const mixed = congressCard({ stats, cosponsors: { house: bill(209, '2024-12-03T16:00:00Z'), senate: bill(43, '2026-12-03T16:23:04Z') } }, NOW)
   assert.deepEqual(mixed.statehood, { house: null, senate: 43 })
@@ -101,14 +101,24 @@ test('the Congress card shows the tracker count, both chambers and the oldest ch
     threats: { count: 90, label: 'threats to D.C. home rule in this Congress' },
     statehood: { house: 209, senate: 43 },
     checked: 'Dec. 3',
+    statehoodChecked: '',
   })
   assert.deepEqual(statehoodLine(card.statehood), [
     { count: 209, label: 'House cosponsors' },
     { count: 43, label: 'Senate cosponsors' },
   ])
-  // A staler cosponsor check sets the date for the whole card.
+  // A staler cosponsor check dates the statehood line, not the tracker count beside it.
   const older = congressCard({ stats, cosponsors: { ...cosponsors, senate: bill(43, '2026-11-30T16:00:00Z') } }, NOW)
-  assert.equal(older.checked, 'Nov. 30')
+  assert.deepEqual([older.checked, older.statehoodChecked], ['Dec. 3', 'Nov. 30'])
+  // The 2026-12-06 case: the count checked tonight, the cosponsor lists three days before.
+  const tonight = congressCard({ stats: { ...stats, lastChecked: '2026-12-06T14:00:00Z' }, cosponsors }, NOW)
+  assert.deepEqual([tonight.checked, tonight.statehoodChecked], ['Dec. 6', 'Dec. 3'])
+  // Checked the same day at different times: one date, said once.
+  const sameDay = congressCard({ stats, cosponsors: { house: bill(209, '2026-12-03T05:30:00Z'), senate: bill(43, '2026-12-03T23:00:00Z') } }, NOW)
+  assert.deepEqual([sameDay.checked, sameDay.statehoodChecked], ['Dec. 3', ''])
+  // The fresher of the two is the cosponsor lists: each still shows its own date.
+  const reverse = congressCard({ stats, cosponsors: { house: bill(209, '2026-12-05T16:00:00Z'), senate: bill(43, '2026-12-05T16:01:00Z') } }, NOW)
+  assert.deepEqual([reverse.checked, reverse.statehoodChecked], ['Dec. 3', 'Dec. 5'])
 })
 
 test('one threat and one cosponsor are singular', () => {
@@ -120,7 +130,8 @@ test('one threat and one cosponsor are singular', () => {
 test('a figure whose file is missing, unfinished or not current is left out', () => {
   const noStats = congressCard({ stats: { ...stats, loading: true }, cosponsors }, NOW)
   assert.equal(noStats.threats, null)
-  assert.equal(noStats.checked, 'Dec. 3')
+  // With no tracker count, the statehood counts are the card's figure and its date.
+  assert.deepEqual([noStats.checked, noStats.statehoodChecked], ['Dec. 3', ''])
   for (const bad of [{ ...stats, error: 'x' }, { ...stats, totalBills: null }, { ...stats, lastChecked: null }, { ...stats, lastChecked: '2026-12-07T16:00:00Z' }]) {
     assert.equal(congressCard({ stats: bad, cosponsors: null }, NOW).threats, null)
   }
@@ -133,7 +144,7 @@ test('a figure whose file is missing, unfinished or not current is left out', ()
   assert.deepEqual(houseOnly.statehood, { house: 209, senate: null })
   assert.deepEqual(statehoodLine(houseOnly.statehood), [{ count: 209, label: 'House cosponsors' }])
   const nothing = congressCard({ stats: null, cosponsors: null }, NOW)
-  assert.deepEqual(nothing, { threats: null, statehood: null, checked: '' })
+  assert.deepEqual(nothing, { threats: null, statehood: null, checked: '', statehoodChecked: '' })
   assert.deepEqual(statehoodLine(null), [])
 })
 
@@ -149,7 +160,7 @@ test('figures from the Congress before are not shown as this Congress', () => {
   const newCongress = Date.parse('2027-01-04T15:00:00Z')
   const oldCheck = '2027-01-02T16:00:00Z' // two days old, but the 119th Congress
   const old = congressCard({ stats: { ...stats, lastChecked: oldCheck }, cosponsors: { house: bill(209, oldCheck), senate: bill(43, oldCheck) } }, newCongress)
-  assert.deepEqual(old, { threats: null, statehood: null, checked: '' })
+  assert.deepEqual(old, { threats: null, statehood: null, checked: '', statehoodChecked: '' })
   // A fresh check in the new Congress shows, but a bill still numbered for the old one does not.
   const fresh = '2027-01-04T12:00:00Z'
   const next = congressCard({ stats: { ...stats, totalBills: 3, lastChecked: fresh }, cosponsors: { house: bill(40, fresh, { congress: 120 }), senate: bill(43, fresh) } }, newCongress)
@@ -168,6 +179,12 @@ test('a slow old request cannot overwrite a newer answer', () => {
   assert.match(hook, /const mine = \+\+sent/)
   assert.match(hook, /const current = \(\) => !cancelled && mine > applied/)
   assert.match(hook, /if \(!current\(\)\) return\s+applied = mine/)
+})
+
+test('the home page prints the statehood counts\' own date only when it differs', () => {
+  const home = readFileSync(new URL('../../src/Home.jsx', import.meta.url), 'utf8')
+  assert.match(home, /counts\.length > 0 && statehoodChecked && <span className="latest-row-date"> · checked \{statehoodChecked\}<\/span>/)
+  assert.match(home, /\{checked && <span className="latest-date">Last checked \{checked\}<\/span>\}/)
 })
 
 test('the statehood bill link is always there, with or without counts', () => {

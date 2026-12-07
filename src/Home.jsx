@@ -68,7 +68,7 @@ function NewsCard({ feed, status }) {
 }
 
 function CongressCard({ stats, cosponsors }) {
-  const { threats, statehood, checked } = congressCard({ stats, cosponsors: cosponsors.data })
+  const { threats, statehood, checked, statehoodChecked } = congressCard({ stats, cosponsors: cosponsors.data })
   const counts = statehoodLine(statehood)
   return (
     <div className="latest-card">
@@ -92,6 +92,8 @@ function CongressCard({ stats, cosponsors }) {
               <strong>{c.count}</strong> {c.label}
             </span>
           ))}
+          {/* Only when these counts were last checked on a different day from the card's date. */}
+          {counts.length > 0 && statehoodChecked && <span className="latest-row-date"> · checked {statehoodChecked}</span>}
         </span>
         <Icon name="arrow-right" size={15} />
       </Link>

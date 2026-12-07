@@ -111,8 +111,14 @@ function chamberCount(bill, congressNumber) {
  * The Congress card.
  *   threats    { count, label } or null: the tracker's headline count, in its own words
  *   statehood  { house, senate } with a count or null each, or null when neither is known
- *   checked    "Dec. 3": the oldest check among the figures shown, so the date never
- *              claims more than the stalest number on the card; '' when no figure shows
+ *   checked    "Dec. 6": when the card's headline figure was last checked. That is the
+ *              tracker count when it shows, otherwise the statehood counts; '' when no
+ *              figure shows
+ *   statehoodChecked  the statehood counts' own date, given only when it differs from
+ *              `checked`. The two come from different files and can be checked on
+ *              different days; each date is the older of the two chambers' checks, so
+ *              neither claims more than its stalest number. One date for the whole card
+ *              made a count checked that night read as four days old (2026-12-06)
  * A figure is left out when its check is stamped in the future beyond clock skew, is
  * older than FIGURE_MAX_AGE_MS, or was made before the sitting Congress began.
  */
@@ -130,8 +136,10 @@ export function congressCard({ stats, cosponsors }, now = Date.now()) {
   const house = keep(chamberCount(cosponsors?.house, congress.number))
   const senate = keep(chamberCount(cosponsors?.senate, congress.number))
   const statehood = house || senate ? { house: house?.count ?? null, senate: senate?.count ?? null } : null
-  const oldest = oldestInstant([threats && stats.lastChecked, house?.checkedAt, senate?.checkedAt].filter(Boolean))
-  return { threats, statehood, checked: oldest ? shortDateET(oldest, now) : '' }
+  const date = (instant) => (instant ? shortDateET(instant, now) : '')
+  const statehoodDate = date(oldestInstant([house?.checkedAt, senate?.checkedAt].filter(Boolean)))
+  const checked = threats ? date(stats.lastChecked) : statehoodDate
+  return { threats, statehood, checked, statehoodChecked: statehoodDate !== checked ? statehoodDate : '' }
 }
 
 /** "209 House cosponsors, 43 Senate cosponsors", with whichever chambers are known. */

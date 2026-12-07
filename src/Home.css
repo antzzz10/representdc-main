@@ -143,6 +143,11 @@ a.latest-card:hover {
   text-decoration: none;
 }
 
+.latest-row-date {
+  color: var(--slate-500);
+  white-space: nowrap;
+}
+
 .latest-row strong {
   color: var(--ink);
 }
