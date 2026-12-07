@@ -25,21 +25,21 @@ function Footer() {
                 </Link>
               </div>
             </div>
-            {/* The home page picker's four paths, under its own heading and labels. */}
+            {/* The home page's four paths, under the same heading and labels. */}
             <div className="footer-section">
-              <h3>Where do you want to start?</h3>
+              <h3>Pick a path for today</h3>
               <div className="footer-links">
                 <Link to="/how-congress-controls-dc">
-                  New to D.C. <Icon name="arrow-right" size={15} />
+                  Statehood 101 <Icon name="arrow-right" size={15} />
                 </Link>
                 <Link to="/statehood-curious">
-                  Statehood-curious <Icon name="arrow-right" size={15} />
+                  What&apos;s happening now <Icon name="arrow-right" size={15} />
                 </Link>
                 <Link to="/myths">
-                  Statehood-questioning <Icon name="arrow-right" size={15} />
+                  Objections, answered <Icon name="arrow-right" size={15} />
                 </Link>
                 <Link to="/take-action">
-                  Statehood activist <Icon name="arrow-right" size={15} />
+                  Tools for activists <Icon name="arrow-right" size={15} />
                 </Link>
               </div>
             </div>

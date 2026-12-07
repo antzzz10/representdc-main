@@ -1,0 +1,17 @@
+**4 MATERIAL findings and 1 NOTE.** The home page can crash on malformed feed data and can present unsupported or stale information.
+
+- **MATERIAL — Malformed news data can crash the home page.** [homeLatest.js](src/lib/homeLatest.js:50) passes `lastUpdated` to `summaryState` without checking its type. A JSON value such as `{"toString":null,"valueOf":null}`, alongside a nonempty summary and valid article, makes `new Date(lastUpdated)` throw during render. I reproduced the exception. The new home page therefore fails instead of falling back to a plain link.
+
+- **MATERIAL — A date-only news timestamp renders as the wrong day.** [homeLatest.js](src/lib/homeLatest.js:13) accepts any string JavaScript can parse as a date. With `lastUpdated: "2026-12-06"`, the card displays **Dec. 5** in Eastern Time, even though the source supplies no time or timezone. I reproduced this. The tests reject several malformed values but do not cover date-only or rolled-over calendar dates.
+
+- **MATERIAL — Old Congress data can be presented as belonging to the current Congress.** [homeLatest.js](src/lib/homeLatest.js:75) accepts an arbitrarily old check and labels the count “in this Congress”; the displayed check omits the year. For example, a valid 2024 stats file renders its count with “Last checked Dec. 3” in December 2026. A cached or stalled file across a Congress transition can therefore misstate both the period and apparent freshness. Old cosponsor counts have the same year-omission problem.
+
+- **MATERIAL — A left-open home page keeps an expired summary.** [useNewsFeed.js](src/hooks/useNewsFeed.js:12) fetches only on arrival, and nothing schedules a render when the summary reaches its 72-hour cutoff. A visitor who leaves the tab open can continue seeing the automated summary indefinitely, including after the publisher withholds it. The News page has a clock tick and polling specifically to handle this case.
+
+- **NOTE — The statehood-bill fallback link disappears with its figures.** [Home.jsx](src/Home.jsx:73) renders the link only when a count is available. If the cosponsor fetch fails, is malformed, or both lists are incomplete, visitors get no plain statehood-bill link in the Congress card. The tests check that figures disappear, but do not check the promised fallback link.
+
+I traced the allowlist and click handlers: the new `card` value is restricted to the four fixed labels, and the tracker click deliberately emits both a card event and the existing tracker event. No card text, count, or date is supplied by the new handler. The existing analytics properties, including sanitized page and campaign context, still accompany events. I found no nested links or block elements inside inline elements in the new card markup, and found no in-copy references to removed home sections other than the retained `#picker`.
+
+The focused tests produced **26 passes and one failure**: the analytics test needs `index.html`, which is absent from this code-only copy. I could not run a complete build or browser walkthrough, so responsive layout, keyboard focus, actual network delivery, and behavior in deployed browsers remain unverified. The copy is not a Git repository, so Git state and history could not be verified.
+
+**DO NOT SHIP**

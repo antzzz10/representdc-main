@@ -199,7 +199,7 @@ function NewsAndAnalysis() {
               <p>{data.summary}</p>
               <span className="news-ai-disclosure">
                 <Icon name="sparkles" size={13} />
-                AI summary of the headlines below.
+                Automated summary of the headlines below.
               </span>
             </div>
           )}

@@ -36,6 +36,19 @@ async function load(name, parse) {
 
 const LOADING = { data: null, status: 'loading' }
 
+/** The cosponsor file alone, for the home page's Congress card: one request, no rosters. */
+export function useStatehoodCosponsors() {
+  const [cosponsors, setCosponsors] = useState(LOADING)
+  useEffect(() => {
+    let cancelled = false
+    load('statehood-cosponsors', parseCosponsors).then((r) => !cancelled && setCosponsors(r))
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  return cosponsors
+}
+
 export function useStatehoodBillData() {
   const [cosponsors, setCosponsors] = useState(LOADING)
   const [history, setHistory] = useState(LOADING)

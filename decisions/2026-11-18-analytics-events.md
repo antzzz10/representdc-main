@@ -29,6 +29,12 @@ did on arrival.
 - **`picker_path_chosen`** on the home page (added 2026-11-22): which of the four picker
   cards was clicked, as one of four fixed labels (`new-to-dc`, `curious`, `questioning`,
   `activist`). Like the link clicks, it counts clicks, not arrivals.
+- **`home_card_opened`** on the home page (added 2026-12-06 with the new first screen,
+  `decisions/2026-12-06-home-page-first-screen.md`): which link in the "Latest" block was
+  clicked, as one of four fixed labels (`news`, `threats`, `statehood-bill`,
+  `partner-map`). Nothing from the card itself is sent: no headline, count or date. A
+  click on `threats` leaves for the bill tracker, so it is also counted as
+  `tracker_opened` by the link listener.
 - Every event carries `site: 'main'`, because all three sites share one PostHog project.
 
 **These are counts of clicks, not of arrivals, and they run low.** The click is recorded

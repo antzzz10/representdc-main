@@ -13,6 +13,7 @@
  *     campaign sent a visit;
  *   - clicks on a short list of links we care about (classifyLink below);
  *   - which of the four home page picker cards was clicked (one of four fixed labels);
+ *   - which of the home page's "Latest" links was clicked (one of four fixed labels);
  *   - the named events in EVENTS.
  *
  * The safety net is cleanEvent, PostHog's before_send hook. It is an allowlist: an event
@@ -41,10 +42,19 @@ export const EVENTS = {
   MEMBER_LOOKUP_USED: 'member_lookup_used',
   /** A visitor clicked a card in the home page picker. Which of the four cards only. */
   PICKER_PATH_CHOSEN: 'picker_path_chosen',
+  /** A visitor clicked a link in the home page's "Latest" block. Which link only. */
+  HOME_CARD_OPENED: 'home_card_opened',
 }
 
 /** The four picker cards, in page order. The only values the `path` property may hold. */
 export const PICKER_PATHS = ['new-to-dc', 'curious', 'questioning', 'activist']
+
+/**
+ * The links in the home page's "Latest" block, in page order. The only values the `card`
+ * property may hold. Added 2026-12-06 with the new first screen, to measure it against
+ * the old one (decisions/2026-11-18-analytics-events.md).
+ */
+export const HOME_CARDS = ['news', 'threats', 'statehood-bill', 'partner-map']
 
 const PAGEVIEW = '$pageview'
 const OUR_EVENTS = new Set([PAGEVIEW, ...Object.values(EVENTS)])
@@ -64,6 +74,7 @@ const OWN = {
   host: (v) => typeof v === 'string' && /^[a-z0-9.-]{1,100}$/.test(v),
   control: (v) => v === 'chamber' || v === 'filter' || v === 'state',
   path: (v) => typeof v === 'string' && PICKER_PATHS.includes(v),
+  card: (v) => typeof v === 'string' && HOME_CARDS.includes(v),
 }
 
 /** PostHog's own properties that are kept as they are: delivery plumbing and device type. */

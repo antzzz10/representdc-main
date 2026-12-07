@@ -1,242 +1,170 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './App.css'
+import './Home.css'
 import { useBillStats } from './hooks/useBillStats'
+import { useNewsFeed } from './hooks/useNewsFeed'
+import { useStatehoodCosponsors } from './hooks/useStatehoodBillData'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Icon from './components/Icon'
-import { formatCheckedInstant } from './utils/formatCheckedInstant'
-import { contextParts } from './lib/billProgress'
+import { newsCard, congressCard, statehoodLine } from './lib/homeLatest'
 import { track, EVENTS } from './lib/analytics'
 
-// Records which picker card was chosen: one of four fixed labels, nothing else. Handed to
-// the browser to send as the page changes, so the link itself is never held up. Covers a
-// plain click and a middle click that opens a new tab, like the site-wide link listener.
-const pickerClick = (path) => {
+// The home page is one screen and a bit: what is new, then four paths, then the partner
+// map (Andria, 2026-12-06: lead with what only this site has, and show it at once). The
+// explainer, the case for statehood and the tracker each have their own page.
+
+// Records which link was used: one fixed label, nothing else. Handed to the browser to
+// send as the page changes, so the link itself is never held up. Covers a plain click and
+// a middle click that opens a new tab, like the site-wide link listener.
+const recordClick = (event, properties) => {
   const record = (e) => {
     if (e.type === 'auxclick' && e.button !== 1) return
-    track(EVENTS.PICKER_PATH_CHOSEN, { path }, { leaving: true })
+    track(event, properties, { leaving: true })
   }
   return { onClick: record, onAuxClick: record }
 }
+const pickerClick = (path) => recordClick(EVENTS.PICKER_PATH_CHOSEN, { path })
+const cardClick = (card) => recordClick(EVENTS.HOME_CARD_OPENED, { card })
+
+// The cards judge freshness when they render: a summary drops off 72 hours after it was
+// written and a figure a month after its last check. Nothing else re-renders a tab left
+// open, so this does, every five minutes (the News page does the same).
+function useClockTick() {
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    const timer = setInterval(() => setTick((n) => n + 1), 5 * 60 * 1000)
+    return () => clearInterval(timer)
+  }, [])
+}
+
+function NewsCard({ feed, status }) {
+  const card = status === 'ready' ? newsCard(feed) : { kind: 'none', stories: 0 }
+  const stories = card.stories === 1 ? '1 story' : `${card.stories} stories`
+  return (
+    <Link className="latest-card" to="/news" {...cardClick('news')}>
+      <span className="latest-tag">
+        <span className="latest-kind">
+          {card.kind === 'summary' ? 'D.C. news · Automated summary' : 'D.C. news'}
+        </span>
+        {card.kind === 'summary' && card.date && <span className="latest-date">{card.date}</span>}
+      </span>
+      {card.kind === 'summary' && <span className="latest-text">{card.text}</span>}
+      {card.kind === 'headline' && (
+        <span className="latest-text">
+          {card.text}
+          {card.source && <span className="latest-source"> · {card.source}</span>}
+        </span>
+      )}
+      <span className="latest-more">
+        {card.kind === 'summary' && `Read it, with the ${stories} behind it`}
+        {card.kind === 'headline' && `See all ${stories}`}
+        {card.kind === 'none' && 'See the latest coverage'}
+        <Icon name="arrow-right" size={15} />
+      </span>
+    </Link>
+  )
+}
+
+function CongressCard({ stats, cosponsors }) {
+  const { threats, statehood, checked } = congressCard({ stats, cosponsors: cosponsors.data })
+  const counts = statehoodLine(statehood)
+  return (
+    <div className="latest-card">
+      <span className="latest-tag">
+        <span className="latest-kind">In Congress</span>
+        {checked && <span className="latest-date">Last checked {checked}</span>}
+      </span>
+      {threats && (
+        <p className="latest-count">
+          <span className="latest-number">{threats.count}</span>
+          <span className="latest-count-label">{threats.label}</span>
+        </p>
+      )}
+      {/* Always a link to the statehood bill page; the counts join it only when known. */}
+      <Link className="latest-row" to="/statehood-bill" {...cardClick('statehood-bill')}>
+        <span>
+          {counts.length > 0 ? 'Statehood bill: ' : 'The statehood bill and who has signed on'}
+          {counts.map((c, i) => (
+            <span key={c.label}>
+              {i > 0 && ', '}
+              <strong>{c.count}</strong> {c.label}
+            </span>
+          ))}
+        </span>
+        <Icon name="arrow-right" size={15} />
+      </Link>
+      <a className="latest-more" href="https://billtracker.representdc.org" {...cardClick('threats')}>
+        See what Congress is doing <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  )
+}
 
 function Home() {
-  const { totalBills, progress, lastChecked, loading, error } = useBillStats()
-
-  // Counts and the "last checked" date show only once live stats have loaded, so the page
-  // never states a placeholder or stale number as current.
-  const showBillCount = !loading && !error
-  // One headline number everywhere: every tracked anti-DC measure, with the split beneath
-  // it as context (Andria, 2026-11-15).
-  const context = showBillCount ? contextParts(progress) : []
+  const stats = useBillStats()
+  const news = useNewsFeed()
+  const cosponsors = useStatehoodCosponsors()
+  useClockTick()
 
   return (
     <div className="app">
       <Nav />
 
-      {/* Hero Section - Orientation for four distinct entry points, not one urgency-first funnel */}
-      <section className="hero" id="top">
+      <section className="home-hero" id="top">
         <div className="container">
-          <h1 className="hero-title">D.C. has no vote in Congress.</h1>
-          <a href="#picker" className="cta-primary">
-            <span>Find your starting point</span> <Icon name="arrow-down" />
-          </a>
-        </div>
-      </section>
-
-      {/* Problem Statement - Concrete Facts */}
-      <section className="facts-section" id="facts">
-        <div className="container">
-          <h2 className="section-title">The reality for nearly 700,000 Americans</h2>
-          <div className="facts-grid">
-            <div className="fact-card">
-              <div className="fact-number">0</div>
-              <div className="fact-label">Senators representing D.C. residents</div>
-            </div>
-            <div className="fact-card">
-              <div className="fact-number">0</div>
-              <div className="fact-label">Voting members of Congress</div>
-            </div>
-            <div className="fact-card highlight-card">
-              <div className="fact-number">{showBillCount ? totalBills : '\u00A0'}</div>
-              <div className="fact-label">{showBillCount && totalBills === 1 ? 'Threat' : 'Threats'} to D.C. home rule in this Congress</div>
-              <div className="fact-detail">
-                {context.length > 0 ? context.join(' · ') : 'Bills, resolutions and budget riders'}
-              </div>
-              {/* Stays mounted with a blank line until stats load, so the card doesn't grow. */}
-              <div className="fact-checked">
-                {showBillCount && lastChecked ? `Last checked ${formatCheckedInstant(lastChecked)}` : '\u00A0'}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Persona picker - segment-specific pathways */}
-      <section className="persona-sec" id="picker">
-        <div className="container">
-          <div className="persona-head">
-            <h2>Where do you want to start?</h2>
-          </div>
-          <div className="persona-grid">
-            <Link className="persona-card" to="/how-congress-controls-dc" {...pickerClick('new-to-dc')}>
-              <span className="picon"><Icon name="landmark" size={22} /></span>
-              <h3>New to D.C.</h3>
-              <p>What home rule means, and why Congress can overturn D.C.'s laws.</p>
-              <span className="plink">Start the explainer <Icon name="arrow-right" size={15} /></span>
-            </Link>
-            <Link className="persona-card" to="/statehood-curious" {...pickerClick('curious')}>
-              <span className="picon"><Icon name="rss" size={22} /></span>
-              <h3>Statehood-curious</h3>
-              <p>The latest coverage and who's organizing for statehood.</p>
-              <span className="plink">See what's happening <Icon name="arrow-right" size={15} /></span>
-            </Link>
-            <Link className="persona-card accent" to="/myths" {...pickerClick('questioning')}>
-              <span className="picon"><Icon name="help-circle" size={22} /></span>
-              <h3>Statehood-questioning</h3>
-              <p>Answers to the most common objections.</p>
-              <span className="plink">Read the myths <Icon name="arrow-right" size={15} /></span>
-            </Link>
-            <Link className="persona-card accent" to="/take-action" {...pickerClick('activist')}>
-              <span className="picon"><Icon name="megaphone" size={22} /></span>
-              <h3>Statehood activist</h3>
-              <p>Talking points, data and ways to organize.</p>
-              <span className="plink">Take action <Icon name="arrow-right" size={15} /></span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Explainer - the "New to D.C." landing point: what home rule means */}
-      <section className="explainer-section" id="explainer">
-        <div className="container">
-          <h2 className="section-title">How Congress controls D.C.</h2>
-          <div className="explainer-steps">
-            <div className="explainer-step">
-              <span className="step-num">1</span>
-              <div>
-                <h3>1973: D.C. gets limited home rule</h3>
-                <p>
-                  Congress passed the{' '}
-                  <a href="https://dccouncil.gov/dc-home-rule/" target="_blank" rel="noopener noreferrer">
-                    Home Rule Act
-                  </a>
-                  , ratified by District voters, letting D.C. elect its own mayor and council with the
-                  authority to pass local laws and approve the District's budget.
-                </p>
-              </div>
-            </div>
-            <div className="explainer-step">
-              <span className="step-num">2</span>
-              <div>
-                <h3>Congress keeps the final say</h3>
-                <p>
-                  Almost every law the D.C. Council passes goes to Congress for review before it can take
-                  effect, and Congress retains authority over the District's budget.
-                </p>
-              </div>
-            </div>
-            <div className="explainer-step">
-              <span className="step-num">3</span>
-              <div>
-                <h3>No vote in Congress</h3>
-                <p>
-                  D.C. residents have no senators and no voting House member, so they can't vote out
-                  the members of Congress who overturn their laws.
-                </p>
-              </div>
-            </div>
-          </div>
-          <p className="explainer-next">
-            <Link to="/the-case">See what Congress has done</Link>
+          <h1 className="home-hero-title">D.C. has no vote in Congress.</h1>
+          <p className="home-hero-sub">
+            The latest on D.C.&apos;s rights, anti-D.C. actions in Congress and the path to D.C. statehood.
           </p>
         </div>
       </section>
 
-      {/* American Values Framing */}
-      <section className="values-section">
+      <main className="home-main">
         <div className="container">
-          <div className="quote-block">
-            <Icon name="quote" size={56} className="quote-icon" />
-            <blockquote className="quote-text">
-              No taxation without representation
-            </blockquote>
-            <p className="quote-attribution">
-              The rallying cry of the American Revolution
-            </p>
-          </div>
+          <section aria-labelledby="latest-heading">
+            <h2 className="home-label" id="latest-heading">Latest</h2>
+            <div className="latest-grid">
+              <NewsCard feed={news.feed} status={news.status} />
+              <CongressCard stats={stats} cosponsors={cosponsors} />
+            </div>
+          </section>
 
-          <div className="values-grid">
-            <div className="value-card">
-              <h3>Self-governance</h3>
-              <p>Americans should govern their own communities</p>
+          {/* The four paths, named for what each one holds (Andria, 2026-12-06). The
+              recorded labels are the same four as before, so clicks compare across the change. */}
+          <section aria-labelledby="paths-heading" id="picker">
+            <h2 className="home-heading" id="paths-heading">Pick a path for today</h2>
+            <div className="path-grid">
+              <Link className="path-card" to="/how-congress-controls-dc" {...pickerClick('new-to-dc')}>
+                <span className="picon"><Icon name="landmark" size={19} /></span>
+                <h3>Statehood 101</h3>
+              </Link>
+              <Link className="path-card" to="/statehood-curious" {...pickerClick('curious')}>
+                <span className="picon"><Icon name="rss" size={19} /></span>
+                <h3>What&apos;s happening now</h3>
+              </Link>
+              <Link className="path-card accent" to="/myths" {...pickerClick('questioning')}>
+                <span className="picon"><Icon name="help-circle" size={19} /></span>
+                <h3>Objections, answered</h3>
+              </Link>
+              <Link className="path-card accent" to="/take-action" {...pickerClick('activist')}>
+                <span className="picon"><Icon name="megaphone" size={19} /></span>
+                <h3>Tools for activists</h3>
+              </Link>
             </div>
-            <div className="value-card">
-              <h3>Equal rights</h3>
-              <p>Every American citizen deserves the same democratic representation</p>
-            </div>
-          </div>
+          </section>
+
+          <Link className="map-link" to="/statehood-partner-map" {...cardClick('partner-map')}>
+            <span className="picon"><Icon name="map-pin" size={19} /></span>
+            <span className="map-link-text">
+              <strong>Who&apos;s organizing for statehood</strong>
+              <span>The organizations working on statehood</span>
+            </span>
+            <Icon name="arrow-right" size={16} />
+          </Link>
         </div>
-      </section>
-
-      {/* The Pattern - the headline count and how far the measures have got */}
-      <section className="trend-section">
-        <div className="container">
-          <h2 className="section-title">Threats to D.C. home rule in this Congress</h2>
-          <div className="trend-highlight">
-            <div className="trend-stat">
-              <span className="trend-number">{showBillCount ? totalBills : '\u00A0'}</span>
-              <span className="trend-label">
-                {showBillCount && totalBills === 1 ? 'bill, resolution or budget rider' : 'bills, resolutions and budget riders'}
-              </span>
-            </div>
-          </div>
-          <a href="https://billtracker.representdc.org" className="cta-secondary">
-            <span>Explore the bill tracker</span> <Icon name="arrow-right" />
-          </a>
-        </div>
-      </section>
-
-      {/* Solution Section - Soft Introduction */}
-      <section className="solution-section" id="solution">
-        <div className="container">
-          <h2 className="section-title">Full democracy for D.C.</h2>
-
-          <div className="solution-points">
-            <div className="solution-point">
-              <span className="solution-icon"><Icon name="check" /></span>
-              <div className="solution-content">
-                <h3>Two senators</h3>
-                <p>Like every other state, D.C. would elect two senators to represent nearly 700,000 residents</p>
-              </div>
-            </div>
-            <div className="solution-point">
-              <span className="solution-icon"><Icon name="check" /></span>
-              <div className="solution-content">
-                <h3>Voting House member</h3>
-                <p>D.C.'s representative could vote on the laws that affect their constituents</p>
-              </div>
-            </div>
-            <div className="solution-point">
-              <span className="solution-icon"><Icon name="check" /></span>
-              <div className="solution-content">
-                <h3>Local control</h3>
-                <p>Congress wouldn't be able to overturn laws passed by D.C. voters and their elected officials</p>
-              </div>
-            </div>
-            <div className="solution-point">
-              <span className="solution-icon"><Icon name="check" /></span>
-              <div className="solution-content">
-                <h3>Budget autonomy</h3>
-                <p>D.C. could spend its own tax revenue without congressional approval</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="precedent-note">
-            <p><strong>Precedent:</strong> The United States has admitted 37 states since the original 13. D.C. has more residents than Wyoming and Vermont.</p>
-          </div>
-        </div>
-      </section>
+      </main>
 
       <Footer />
     </div>

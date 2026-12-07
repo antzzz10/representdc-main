@@ -5,7 +5,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { classifyLink, cleanEvent, cleanPageUrl, referringHost, visitTags, EVENTS, PICKER_PATHS } from '../src/lib/analytics.js'
+import { classifyLink, cleanEvent, cleanPageUrl, referringHost, visitTags, EVENTS, PICKER_PATHS, HOME_CARDS } from '../src/lib/analytics.js'
 
 const HOST = 'www.representdc.org'
 const here = { host: HOST, pathname: '/the-page' }
@@ -160,7 +160,7 @@ test('a picker click carries one of four fixed labels and nothing else of ours',
 
 test('each picker card on the home page records its own label', () => {
   const home = readFileSync(new URL('../src/Home.jsx', import.meta.url), 'utf8')
-  const wired = [...home.matchAll(/<Link className="persona-card[^"]*" to="([^"]+)" \{\.\.\.pickerClick\('([^']+)'\)\}>/g)]
+  const wired = [...home.matchAll(/<Link className="path-card[^"]*" to="([^"]+)" \{\.\.\.pickerClick\('([^']+)'\)\}>/g)]
     .map((m) => [m[1], m[2]])
   assert.deepEqual(wired, [
     ['/how-congress-controls-dc', 'new-to-dc'],
@@ -169,8 +169,29 @@ test('each picker card on the home page records its own label', () => {
     ['/take-action', 'activist'],
   ])
   // No picker card is left unrecorded, and the label is the only property sent.
-  assert.equal(home.match(/className="persona-card/g).length, wired.length)
-  assert.equal(home.includes("track(EVENTS.PICKER_PATH_CHOSEN, { path }, { leaving: true })"), true)
+  assert.equal(home.match(/className="path-card/g).length, wired.length)
+  assert.equal(home.includes("const pickerClick = (path) => recordClick(EVENTS.PICKER_PATH_CHOSEN, { path })"), true)
+  assert.equal(home.includes("track(event, properties, { leaving: true })"), true)
+})
+
+test('a click in the home page "Latest" block carries one of four fixed labels', () => {
+  assert.deepEqual(HOME_CARDS, ['news', 'threats', 'statehood-bill', 'partner-map'])
+  for (const card of HOME_CARDS) {
+    const sent = cleanEvent({ event: EVENTS.HOME_CARD_OPENED, properties: { site: 'main', card } })
+    assert.deepEqual(sent.properties, { site: 'main', card })
+  }
+  // Anything else in that slot is dropped, and so is any text from the card itself.
+  for (const card of ['/news', 'News', 'news ', '', 90, null, ['news']]) {
+    const sent = cleanEvent({ event: EVENTS.HOME_CARD_OPENED, properties: { card, text: 'a headline', count: 90 } })
+    assert.deepEqual(sent.properties, {})
+  }
+})
+
+test('each "Latest" link on the home page records its own label', () => {
+  const home = readFileSync(new URL('../src/Home.jsx', import.meta.url), 'utf8')
+  const wired = [...home.matchAll(/cardClick\('([^']+)'\)/g)].map((m) => m[1])
+  assert.deepEqual([...wired].sort(), [...HOME_CARDS].sort())
+  assert.equal(home.includes("const cardClick = (card) => recordClick(EVENTS.HOME_CARD_OPENED, { card })"), true)
 })
 
 test('a link to the follow page from a page body is recorded with the existing properties only', () => {

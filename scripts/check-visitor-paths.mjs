@@ -151,14 +151,14 @@ try {
 
     await check(`${size} (d) each picker card opens its page`, async () => {
       const cards = [
-        ['New to D.C.', '/how-congress-controls-dc'],
-        ['Statehood-curious', '/statehood-curious'],
-        ['Statehood-questioning', '/myths'],
-        ['Statehood activist', '/take-action'],
+        ['Statehood 101', '/how-congress-controls-dc'],
+        ["What's happening now", '/statehood-curious'],
+        ['Objections, answered', '/myths'],
+        ['Tools for activists', '/take-action'],
       ]
       for (const [label, path] of cards) {
         await page.goto(`${BASE}/`)
-        await page.locator('a.persona-card', { has: page.locator('h3', { hasText: label }) }).click()
+        await page.locator('a.path-card', { has: page.locator('h3', { hasText: label }) }).click()
         await page.waitForURL(`${BASE}${path}`)
         await page.waitForSelector('.page-hero h1, .myth-hero h1')
       }
