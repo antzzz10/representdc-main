@@ -1,0 +1,8 @@
+**BLOCKER: 0. MATERIAL: 0.**
+
+- **NOTE — wide-layout spacing:** [Home.jsx](src/Home.jsx:332) places “Latest” immediately after the paths, and [Home.css](src/Home.css:31) gives its heading no top margin. Removing the fact row therefore leaves no intentional vertical gap between the path cards and that heading.
+- **NOTE — verification:** The complementary media queries cover the breakpoint, including fractional widths; [ScrollToTop.jsx](src/components/ScrollToTop.jsx:17) selects the displayed `picker` target. No source file imports the retained carousel, so it cannot render through the application. The retained `.facts` styles have no matching element on the home page.
+- **NOTE — data and claims:** The reviewed logic suppresses stale or invalid figures and inconsistent splits; conflicting stages are excluded from the moved-measures list. The page’s population and congressional-review claims are consistent with [Census estimates](https://www.census.gov/quickfacts/fact/table/DC/PST045219) and [Congressional Research Service guidance](https://www.congress.gov/crs_external_products/IN/PDF/IN12122/IN12122.3.pdf#page=1). I found no material correctness or accessibility issue across the supplied diff.
+- **NOTE — limits:** All 47 focused home and analytics tests passed. This snapshot has no installed dependencies or Git metadata, so I could not run the build or browser walkthrough, or independently verify the diff against the deployed commit. The spacing and anchor conclusions are from code inspection.
+
+SHIP

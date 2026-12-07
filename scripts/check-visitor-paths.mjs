@@ -149,6 +149,7 @@ try {
       assert.ok((await page.locator('.news-photo img').getAttribute('alt')).length > 30)
     })
 
+    // The paths are in the page once for each layout; only the one for this width shows.
     await check(`${size} (d) each picker card opens its page`, async () => {
       const cards = [
         ['Statehood 101', '/how-congress-controls-dc'],
@@ -158,7 +159,7 @@ try {
       ]
       for (const [label, path] of cards) {
         await page.goto(`${BASE}/`)
-        await page.locator('a.path-card', { has: page.locator('h3', { hasText: label }) }).click()
+        await page.locator('a.path-card:visible', { has: page.locator('h3', { hasText: label }) }).click()
         await page.waitForURL(`${BASE}${path}`)
         await page.waitForSelector('.page-hero h1, .myth-hero h1')
       }

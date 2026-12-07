@@ -9,6 +9,7 @@ import { formatDate, historyWithLive, ordinal, signedThisMonth } from './data/st
 import StatehoodBillSources from './StatehoodBillSources'
 import './App.css'
 import './StatehoodBill.css'
+import { STATEHOOD_BILL_IS } from './data/statehoodBillCopy'
 
 // /statehood-bill — who has cosponsored the Washington, D.C. Admission Act. Every number
 // comes from the tracker's files (useStatehoodBillData); nothing renders until they load.
@@ -21,8 +22,8 @@ import './StatehoodBill.css'
 // Its two sources (New States Clause overview, CRS R47101) are in StatehoodBillSources.
 // If this is ever set back to null, the dev server shows a marked placeholder and
 // production omits it.
-const WHAT_IT_IS =
-  'The Washington, D.C. Admission Act would admit the land outside a shrunken federal district as a state by legislation, the route used for all 37 states admitted after the original 13.'
+// The sentence lives in src/data/statehoodBillCopy.js, shared with the home page.
+const WHAT_IT_IS = STATEHOOD_BILL_IS
 
 const CHAMBER_NAME = { house: 'House', senate: 'Senate' }
 

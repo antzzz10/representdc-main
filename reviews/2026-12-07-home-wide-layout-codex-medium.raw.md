@@ -1,0 +1,19 @@
+**2 MATERIAL findings; 3 NOTE findings.**
+
+- **MATERIAL — Both layouts show at fractional widths between 899px and 900px.** [Home.css](src/Home.css:297) hides wide content only through `899px`, while the narrow content is hidden starting at `900px`. At a CSS viewport width of 899.5px, possible with zoom or display scaling, neither rule applies: both statehood presentations and their counts are visible and exposed to screen readers. The test at [home-wide.test.mjs:121](scripts/eval/home-wide.test.mjs:121) checks that the rules exist, not that they cover every width.
+
+- **MATERIAL — The January claims can become false without a data update.** [Home.jsx:175](src/Home.jsx:175) continues to ask what will happen in January and says a new Congress “opens” January 3 after that date has passed. Separately, [dayOneChart.js:54](src/lib/dayOneChart.js:54) tells screen readers the 2027 bill has not been introduced whenever the manually maintained count is null—even if the bill has been introduced and the file has not yet been updated. The test tripwire runs when the count is filled in; it cannot detect either passage of time or an introduction awaiting that update.
+
+- **NOTE — Chart labels become very small near the wide breakpoint.** [Home.css:486](src/Home.css:486) scales the entire 600-unit SVG to the card width. At 900–1023px, the 13px year and record labels scale to roughly 7–9 CSS pixels, depending on container padding. The SVG has an accessible name, but sighted readers may struggle with the chart. Visual verification is still needed.
+
+- **NOTE — A long unbroken headline can widen or overflow the grid.** [Home.css:313](src/Home.css:313) uses fractional grid tracks with automatic minimums, and the headline styles do not provide an emergency word break. A valid feed title containing a very long uninterrupted string can force the news column wider than intended, particularly near 900px. The supplied copy lacks the shared app CSS needed to rule out a global wrapping rule.
+
+- **NOTE — “Newest” relies on feed ordering.** [homeLatest.js:106](src/lib/homeLatest.js:106) takes the first four valid items without sorting by date. An out-of-order feed can therefore show older items while newer ones are omitted. Missing or malformed dates are safely omitted; their relative recency cannot be established.
+
+The requested test command passed **27/27**. I also checked the supplied chart data and geometry, including zero counts, a single row, ties, and a higher next count. With the supplied data, bars are proportional and the record is correct. The `202` sentence can disagree if the data changes, but the test catches a changed record and any non-null next count when run. The chart’s static data was accepted as given.
+
+The header and card use the same `congress.threats` object, so their counts agree. The split uses the same count trust conditions, checks that groups add up, and filters its segments and words in the same order. Headlines appear only with a displayed summary; the news link contains spans rather than nested links or block elements. The definition list’s `dt`/`dd` groups are valid, the heading hierarchy is sensible, and the chart has a text alternative. The statehood and path analytics labels remain as specified; I found no new outbound request in the diff.
+
+I did not run a browser or screen-reader walkthrough, verify live feeds, or independently recount Congress.gov data. The supplied directory is not a Git checkout and omits shared app CSS, so I could not verify repository state or the complete rendered cascade. No files were changed.
+
+DO NOT SHIP

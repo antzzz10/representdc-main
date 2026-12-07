@@ -5,7 +5,7 @@
 
 import { validNewsItems } from '../utils/newsItems.js'
 import { summaryState, CLOCK_SKEW_MS } from '../utils/newsSummary.js'
-import { headlineNoun, isHeadlineCount } from './billProgress.js'
+import { headlineNoun, isHeadlineCount, contextParts } from './billProgress.js'
 import { isInstant } from '../data/statehoodBill.js'
 
 // A figure from Congress is shown only while its last check is this recent. The tracker
@@ -95,6 +95,73 @@ export function newsCard(feed, now = Date.now()) {
   const [first] = articles
   const source = typeof first.source === 'string' && first.source.trim() !== '' ? first.source.trim() : ''
   return { kind: 'headline', text: first.title.trim(), source, stories }
+}
+
+/**
+ * Measures that have cleared a chamber and are not law, for the wide layout's bills card:
+ * the tracker's own `passed` list, with the number, the tracker's title and the stage.
+ * Only plain first-chamber passages of whole measures are listed (not laws, riders or
+ * anything whose stage the page has no words for), one per bill number, up to `count`.
+ * The tracker publishes no dates here, so this is the tracker's order, not "newest
+ * first". Returns [] for anything that is not the expected shape.
+ */
+export function movedMeasures(stats, count = 4) {
+  const list = Array.isArray(stats?.passed) ? stats.passed : []
+  // Every record for a bill number is read before any is shown. A number the tracker
+  // lists at more than one stage (once as passed, once as law, say) is left out: the
+  // heading says "not law", and one record cannot vouch for that against another.
+  const byNumber = new Map()
+  for (const item of list) {
+    if (!item || typeof item.number !== 'string' || item.number.trim() === '') continue
+    const number = item.number.trim()
+    // "H.R. 10" and "HR 10" are one bill.
+    const key = number.toUpperCase().replace(/[^A-Z0-9]/g, '')
+    if (!key) continue
+    const entry = byNumber.get(key) || { number, first: null, stages: new Set() }
+    entry.stages.add(item.stage)
+    if (!entry.first && item.kind === 'measure' && typeof item.title === 'string' && item.title.trim() !== '') {
+      entry.first = { number, title: item.title.trim(), stage: item.stage }
+    }
+    byNumber.set(key, entry)
+  }
+  // The list sits under the tracker's own count of measures that cleared a chamber and
+  // are not law. It never names more bills than that count allows.
+  const moving = stats?.progress?.moving
+  const limit = Number.isSafeInteger(moving) && moving > 0 ? Math.min(count, moving) : 0
+  const out = []
+  if (limit === 0) return out
+  for (const entry of byNumber.values()) {
+    if (!entry.first || entry.stages.size !== 1) continue
+    if (entry.first.stage !== 'passed-house' && entry.first.stage !== 'passed-senate') continue
+    out.push(entry.first)
+    if (out.length === limit) break
+  }
+  return out
+}
+
+/**
+ * The split of the tracker count for the wide layout: how many are law, have cleared a
+ * chamber, and have passed neither, as shares of a bar and in the tracker's own words.
+ * Null unless the count itself would show (the same trust rules as congressCard) and
+ * the published split adds up to it.
+ */
+export function threatSplit(stats, now = Date.now()) {
+  const ms = instantMs(stats?.lastChecked)
+  const trusted = Number.isFinite(ms) && ms <= now + CLOCK_SKEW_MS && now - ms <= FIGURE_MAX_AGE_MS && ms >= congressStart(now).ms
+  if (!stats || stats.loading || stats.error || !isHeadlineCount(stats.totalBills) || !trusted) return null
+  const p = stats.progress
+  if (!p || stats.totalBills === 0) return null
+  const counts = [p.law, p.moving, p.notPassed]
+  if (!counts.every((n) => Number.isSafeInteger(n) && n >= 0) || counts[0] + counts[1] + counts[2] !== stats.totalBills) return null
+  const share = (n) => (n / stats.totalBills) * 100
+  return {
+    segments: [
+      { key: 'law', count: p.law, share: share(p.law) },
+      { key: 'moving', count: p.moving, share: share(p.moving) },
+      { key: 'not-passed', count: p.notPassed, share: share(p.notPassed) },
+    ].filter((seg) => seg.count > 0),
+    parts: contextParts(p),
+  }
 }
 
 /**

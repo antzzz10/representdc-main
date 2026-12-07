@@ -9,7 +9,14 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (location.hash) {
-      const el = document.querySelector(location.hash)
+      // The target is the element with that id, or one marked data-anchor with the same
+      // name where a page keeps two copies of a section for two layouts (the home page's
+      // paths). Of those, the one that is displayed.
+      let id = location.hash.slice(1)
+      try { id = decodeURIComponent(id) } catch { /* keep the raw text */ }
+      const marked = [...document.querySelectorAll('[data-anchor]')].filter((node) => node.dataset.anchor === id)
+      const found = [document.getElementById(id), ...marked].filter(Boolean)
+      const el = found.find((node) => node.getClientRects().length > 0) || found[0]
       if (el) {
         // A reader who has asked for less motion gets an immediate jump.
         const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches

@@ -40,6 +40,7 @@ export function useBillStats() {
     // Law / cleared a chamber / not passed either chamber; null until stats arrive, or if
     // the published split doesn't add up to totalBills.
     progress: null,
+    passed: [],
     lastUpdated: '2026-01-20',
     // No fallback: a hardcoded "last checked" date would go stale silently. The
     // homepage hides the date until real stats arrive.
@@ -67,6 +68,9 @@ export function useBillStats() {
           pendingBills: data.pendingBills,
           passedBills: data.passedBills,
           progress: readProgress(data),
+          // Measures that have cleared a chamber or become law, as the tracker lists them.
+          // Read by movedMeasures (src/lib/homeLatest.js), which checks every entry's shape.
+          passed: Array.isArray(data.passed) ? data.passed : [],
           lastUpdated: data.lastUpdated,
           // Stamped on every successful daily Congress.gov sweep, even when no bill
           // changed; `lastUpdated` only moves when bill data changes. Older stats

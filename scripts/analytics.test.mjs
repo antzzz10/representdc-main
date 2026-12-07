@@ -190,7 +190,9 @@ test('a click in the home page "Latest" block carries one of four fixed labels',
 test('each "Latest" link on the home page records its own label', () => {
   const home = readFileSync(new URL('../src/Home.jsx', import.meta.url), 'utf8')
   const wired = [...home.matchAll(/cardClick\('([^']+)'\)/g)].map((m) => m[1])
-  assert.deepEqual([...wired].sort(), [...HOME_CARDS].sort())
+  // A label may sit on more than one link (the statehood bill has one in each layout);
+  // every label is used, and none is used that is not on the list.
+  assert.deepEqual([...new Set(wired)].sort(), [...HOME_CARDS].sort())
   assert.equal(home.includes("const cardClick = (card) => recordClick(EVENTS.HOME_CARD_OPENED, { card })"), true)
 })
 

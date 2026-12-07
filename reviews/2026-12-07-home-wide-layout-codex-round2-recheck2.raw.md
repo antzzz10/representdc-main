@@ -1,0 +1,7 @@
+**MATERIAL — Screen-reader focus does not reliably stop rotation.** In [Home.jsx](src/Home.jsx:301), stopping depends on the browser matching `:focus-visible`. That heuristic does not guarantee a match for focus moved programmatically by assistive technology after pointer interaction. A screen reader’s virtual cursor can also read the slide without moving DOM focus, so no `onFocus` event fires. In either case, the slide can change while it is being read.
+
+**NOTE — Mouse and Tab behavior is supported by the code, but was not browser-verified.** A typical mouse focus that does not match `:focus-visible` reaches the toggle unchanged, so Pause sets `playing` false and Play sets it true. Tab focus that matches `:focus-visible` stops rotation; moving between controls does not stop it again after Play. While the pointer remains over the row, hover continues to hold rotation even after Play is clicked. See [Home.jsx](src/Home.jsx:277).
+
+**NOTE — Layout and other controls were checked statically.** Previous and Next stop rotation, reduced motion prevents it, and the carousel is hidden below 900px. The 10 focused tests pass, but they inspect source patterns rather than exercising browser interactions or visual layouts. This supplied snapshot lacks the dependencies and runnable browser setup needed to verify the wide and phone layouts or actual input behavior.
+
+DO NOT SHIP
