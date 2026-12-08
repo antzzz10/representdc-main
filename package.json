@@ -14,7 +14,7 @@
     "test:news": "node --test scripts/eval/*.test.mjs",
     "news:fetch": "node scripts/fetch-news.mjs",
     "eval:news": "node scripts/eval/run-golden.mjs",
-    "predeploy": "npm run build",
+    "predeploy": "npm run test:analytics && npm run build",
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
