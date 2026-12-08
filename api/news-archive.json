@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T19:54:32.054Z",
-  "runId": "47904727042-1",
+  "updatedAt": "2026-12-08T18:45:47.041Z",
+  "runId": "48133779632-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -364,6 +364,54 @@
       "pubDate": "2026-12-07T14:48:27.000Z",
       "yes": 1,
       "firstSeen": "2026-12-07T19:53:20.045Z"
+    },
+    {
+      "link": "https://www.washingtoninformer.com/dc-federal-shutdown-risk/",
+      "title": "Shutdown Could Delay Pay for D.C.’s Federal Workers Before Christmas",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-07T17:00:00.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-08T18:44:36.736Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/trump-administration-settlements-dc-projects",
+      "title": "Trump Administration Is Using Settlements to Fund D.C. Makeover",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-07T19:54:42.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-08T18:44:36.736Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro-newsletter/trumps-next-dc-project",
+      "title": "The Washington Sun Metro: Trump’s Next D.C. Project",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-08T11:31:00.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-08T18:44:36.736Z"
+    },
+    {
+      "link": "https://www.twstar.com/p/trump-offers-rare-praise-for-schumer",
+      "title": "Trump Offers Rare Praise for Schumer After He Routs Van Hollen in Leadership Challenge",
+      "source": "The Washington Star",
+      "pubDate": "2026-12-01T20:37:15.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-08T18:44:36.736Z"
+    },
+    {
+      "link": "https://thehill.com/homenews/senate/6265171-murkowski-trump-tiktok-settlement-funds/",
+      "title": "Murkowski: 'Wrong' for Trump administration to use TikTok settlement money to fund DC projects",
+      "source": "The Hill (Senate)",
+      "pubDate": "2026-12-08T13:26:32.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-08T18:44:36.736Z"
+    },
+    {
+      "link": "https://www.nbcwashington.com/news/local/judge-considers-a-request-to-block-trumps-dc-golf-course-plans/4193083/",
+      "title": "Trump administration says DC golf course will close for 4 years as part of redevelopment",
+      "source": "NBC Washington",
+      "pubDate": "2026-12-08T10:39:34.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-08T18:44:36.736Z"
     }
   ],
   "feedHealth": {
@@ -388,8 +436,8 @@
       "lastStatus": "ok"
     },
     "The Hill (House)": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-08T18:44:36.736Z",
+      "lastStatus": "error-The operation was aborted due to timeout"
     },
     "The Hill (Senate)": {
       "failingSince": null,

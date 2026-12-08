@@ -1,32 +1,50 @@
 {
-  "runId": "47904727042-1",
-  "lastUpdated": "2026-12-07T19:54:32.054Z",
-  "summary": "Congress is moving on aviation safety measures following a deadly collision near Reagan National Airport. The Trump administration's East Potomac Park golf course plan has been approved despite overwhelming opposition. Mayor Bowser has pursued federal deals on education funding and a children's hospital to address local needs. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "48133779632-1",
+  "lastUpdated": "2026-12-08T18:45:47.041Z",
+  "summary": "The Trump administration is funding District projects using settlement money and pursuing redevelopment plans including an East Potomac Park golf course closure, though D.C. officials have scrutinized these proposals and Senator Murkowski questioned the use of settlement funds. Meanwhile, Mayor Bowser has pursued federal education and healthcare deals for the District. Without statehood, the District's budget must clear a congressional review period before it can be spent, and Congress can still attach conditions on how D.C. uses its own local tax revenue.",
   "summarySource": {
-    "closerKey": "representation",
-    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
+    "closerKey": "budget",
+    "closerSource": "https://code.dccouncil.gov/us/dc/council/code/sections/1-204.46"
   },
   "summaryCheck": {
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-07T19:54:32.053Z",
-    "writtenByRun": "47904727042-1",
-    "fingerprint": "ece07368c2cf3e863220dab7341c74907f75b59e1833e9fb2a13eca54eb75f76"
+    "writtenAt": "2026-12-08T18:45:47.040Z",
+    "writtenByRun": "48133779632-1",
+    "fingerprint": "81e3048a861097e10a579dcdb35ca4fc594a81ae84c07d2a70bf5e6e8f1ddae2"
   },
   "summaryDecision": "judge-pass",
   "articles": [
     {
-      "title": "Congress announces deal to require aircraft tracking systems after deadly DCA crash",
-      "link": "https://thehill.com/policy/transportation/6263766-congress-announces-aviation-safety-bill/",
-      "pubDate": "2026-12-07T19:00:07.000Z",
-      "source": "The Hill (House)"
+      "title": "Murkowski: 'Wrong' for Trump administration to use TikTok settlement money to fund DC projects",
+      "link": "https://thehill.com/homenews/senate/6265171-murkowski-trump-tiktok-settlement-funds/",
+      "pubDate": "2026-12-08T13:26:32.000Z",
+      "source": "The Hill (Senate)"
     },
     {
-      "title": "Congress ready to vote on aviation safety reforms to prevent another D.C. midair collision",
-      "link": "https://www.nbcwashington.com/news/national-international/congress-aviation-safety-reforms-dc-midair-collision/4192765/",
-      "pubDate": "2026-12-07T14:48:27.000Z",
+      "title": "The Washington Sun Metro: Trump’s Next D.C. Project",
+      "link": "https://www.washingtonsun.com/metro-newsletter/trumps-next-dc-project",
+      "pubDate": "2026-12-08T11:31:00.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Trump administration says DC golf course will close for 4 years as part of redevelopment",
+      "link": "https://www.nbcwashington.com/news/local/judge-considers-a-request-to-block-trumps-dc-golf-course-plans/4193083/",
+      "pubDate": "2026-12-08T10:39:34.000Z",
       "source": "NBC Washington"
+    },
+    {
+      "title": "Trump Administration Is Using Settlements to Fund D.C. Makeover",
+      "link": "https://www.washingtonsun.com/metro/trump-administration-settlements-dc-projects",
+      "pubDate": "2026-12-07T19:54:42.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Shutdown Could Delay Pay for D.C.’s Federal Workers Before Christmas",
+      "link": "https://www.washingtoninformer.com/dc-federal-shutdown-risk/",
+      "pubDate": "2026-12-07T17:00:00.000Z",
+      "source": "Washington Informer"
     },
     {
       "title": "Trump's East Potomac Park golf course plan approved despite overwhelming opposition",
@@ -65,6 +83,12 @@
       "source": "Washington Informer"
     },
     {
+      "title": "Trump Offers Rare Praise for Schumer After He Routs Van Hollen in Leadership Challenge",
+      "link": "https://www.twstar.com/p/trump-offers-rare-praise-for-schumer",
+      "pubDate": "2026-12-01T20:37:15.000Z",
+      "source": "The Washington Star"
+    },
+    {
       "title": "A Federal Tax Plan Would Cut the Cost of Hiring in D.C.",
       "link": "https://www.washingtoninformer.com/small-business-hiring-incentives-dc/",
       "pubDate": "2026-11-30T19:05:00.000Z",
@@ -80,30 +104,6 @@
       "title": "Three Things to Tell Your Family and Friends About D.C. Statehood",
       "link": "https://www.acludc.org/news/three-things-to-tell-your-family-and-friends-about-d-c-statehood/",
       "pubDate": "2026-11-24T16:00:41.000Z",
-      "source": "ACLU DC"
-    },
-    {
-      "title": "Shadow Senator Ankit Jain Makes a Bid for D.C. Council",
-      "link": "https://www.washingtonsun.com/metro/dc/ankit-jain-dc-council-candidacy",
-      "pubDate": "2026-11-20T12:00:00.000Z",
-      "source": "The Washington Sun"
-    },
-    {
-      "title": "Perspective: Trump’s DC takeover played a part in Republicans’ midterm losses",
-      "link": "https://gwhatchet.com/2026/11/16/perspective-trumps-dc-takeover-played-a-part-in-republicans-midterm-losses/",
-      "pubDate": "2026-11-16T05:30:51.000Z",
-      "source": "The GW Hatchet"
-    },
-    {
-      "title": "DC Vote: Midterm Results Create New Momentum for DC Statehood",
-      "link": "https://www.dcvote.org/dc-vote-midterm-results-create-new-momentum-for-dc-statehood/",
-      "pubDate": "2026-11-04T16:30:09.000Z",
-      "source": "DC Vote"
-    },
-    {
-      "title": "Three Things to Know When Voting in D.C.",
-      "link": "https://www.acludc.org/news/three-things-to-know-when-voting-in-d-c/",
-      "pubDate": "2026-10-27T12:18:55.000Z",
       "source": "ACLU DC"
     }
   ],
