@@ -435,21 +435,10 @@ a.latest-card:hover .latest-more {
   width: 100%;
   height: 220px;
   object-fit: cover;
-  object-position: center 40%;
+  /* Keeps the stars and the words of both front signs in the short frame. */
+  object-position: center 54%;
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-md);
-}
-
-.hero-photo figcaption {
-  margin-top: var(--s-1);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: #D7DDE8;
-}
-
-.hero-photo figcaption a {
-  color: inherit;
-  text-decoration: underline;
 }
 
 /* The rotating row of facts */

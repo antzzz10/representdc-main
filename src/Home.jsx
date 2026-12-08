@@ -8,7 +8,7 @@ import { useStatehoodCosponsors } from './hooks/useStatehoodBillData'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Icon from './components/Icon'
-import { NEWS_PHOTO } from './data/newsPhoto'
+import { HOME_PHOTO } from './data/homePhoto'
 import { STATEHOOD_BILL_IS } from './data/statehoodBillCopy'
 import { newsCard, congressCard, statehoodLine, threatSplit, movedMeasures } from './lib/homeLatest'
 import { track, EVENTS } from './lib/analytics'
@@ -308,22 +308,10 @@ function Home() {
               )}
             </dl>
           </div>
-          {/* The one licensed statehood photo the site has, also on the News page. Its
-              licence (CC BY-SA 2.0) asks for the title, the photographer, the licence and
-              the change made, so the credit travels with it. */}
-          <figure className="hero-photo wide-only">
-            <img src={NEWS_PHOTO.src} alt={NEWS_PHOTO.alt} width={NEWS_PHOTO.width} height={NEWS_PHOTO.height} />
-            <figcaption>
-              <a href={NEWS_PHOTO.credit.sourceUrl} target="_blank" rel="noopener noreferrer">
-                {NEWS_PHOTO.credit.title}<span className="news-photo-sr"> (opens in a new tab)</span>
-              </a>{' '}
-              by {NEWS_PHOTO.credit.name},{' '}
-              <a href={NEWS_PHOTO.credit.licenceUrl} target="_blank" rel="noopener noreferrer">
-                {NEWS_PHOTO.credit.licence}<span className="news-photo-sr"> (opens in a new tab)</span>
-              </a>,{' '}
-              {NEWS_PHOTO.credit.changes}.
-            </figcaption>
-          </figure>
+          {/* Andria's own photo, so it carries no credit or caption (data/homePhoto.js). */}
+          <div className="hero-photo wide-only">
+            <img src={HOME_PHOTO.src} alt={HOME_PHOTO.alt} width={HOME_PHOTO.width} height={HOME_PHOTO.height} />
+          </div>
         </div>
       </section>
 
