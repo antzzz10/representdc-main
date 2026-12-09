@@ -1,0 +1,26 @@
+# Runs the whole test suite and lint on every push and pull request, so a failing test
+# is seen when it starts failing and not at the next deploy. It publishes nothing and
+# uses no secrets.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build

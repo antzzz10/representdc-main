@@ -1,0 +1,7 @@
+- **MATERIAL — Preview builds send production analytics** ([analytics.js](src/lib/analytics.js:197)). `npm run build` produces a production-mode build, so `npm run preview` starts PostHog with the real key even in a checkout that previously had no `.env.local`. Preview page views and clicks will enter the live project. `npm run dev` remains excluded. Restrict initialization to the live site’s hostname if preview traffic should stay out.
+
+- **NOTE — The checks do not prove the key is valid** ([analytics.test.mjs](scripts/analytics.test.mjs:235)). The test checks its shape, not whether it belongs to the intended PostHog project. A mistaken but well-formed key could still ship with tracking off. This does not call for an elaborate deploy check; the practical remaining verification is a live event check after deployment.
+
+The deploy test uses a local bare Git repository and supplies commit identities, so it does not appear to need GitHub credentials or a network connection. The normal `npm run deploy` path invokes `predeploy`; directly running the script or deliberately disabling npm lifecycle scripts bypasses it, but neither is the stated deployment workflow. I could not execute the full suite or verify a clean Ubuntu run in this read-only environment.
+
+**Verdict: stop** until the preview analytics behavior is resolved.

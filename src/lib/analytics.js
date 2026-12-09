@@ -4,8 +4,8 @@
  * has the older version of this approach (dc-bills-tracker src/lib/analytics.js).
  *
  * Privacy posture, deliberate: no cookies, no autocapture, no session recording, nothing
- * typed by a visitor, and no link text. index.html holds only PostHog's loader stub, and
- * only when a project key was present at build time; everything else is here so it can
+ * typed by a visitor, and no link text. index.html holds only PostHog's loader stub;
+ * everything else, the project key included, is here so it can
  * be tested (scripts/analytics.test.mjs).
  *
  * What is recorded:
@@ -55,6 +55,13 @@ export const PICKER_PATHS = ['new-to-dc', 'curious', 'questioning', 'activist']
  * the old one (decisions/2026-11-18-analytics-events.md).
  */
 export const HOME_CARDS = ['news', 'threats', 'statehood-bill', 'partner-map']
+
+/**
+ * The PostHog project key. It is a publishable key: PostHog puts it in every page that
+ * reports to it, so anyone can read it in the page source. It is written here, like the
+ * Cloudflare token in index.html, so that no build can be made without it.
+ */
+export const POSTHOG_KEY = 'phc_kSCPDz38pSieRrTcSLBK76PCdjirQCnJusvytuivQ8Mh'
 
 const PAGEVIEW = '$pageview'
 const OUR_EVENTS = new Set([PAGEVIEW, ...Object.values(EVENTS)])
@@ -179,24 +186,33 @@ const CONFIG = {
 
 // ─── Sending ───────────────────────────────────────────────────────────────
 
-/** PostHog's loader stub, put on the page by index.html when a key was set at build time. */
+/** PostHog's loader stub, put on the page by index.html. */
 function client() {
   return typeof window !== 'undefined' ? window.posthog : undefined
 }
 
 let started = false
 
-/** Start PostHog, once. Does nothing without a project key. */
+/**
+ * A copy of the site opened on this computer (`npm run preview`, a screenshot run). Named
+ * as the local hosts, not as "anything but the live address", so a mistake here cannot
+ * switch tracking off on the live site.
+ */
+export function isLocalHost(hostname) {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]'
+}
+
+/** Start PostHog, once. */
 export function initAnalytics() {
   if (started) return
-  // Never in local development, even when .env.local holds the key for deploys.
+  // Never in local development, and never from a built copy opened on this computer.
   if (import.meta.env?.DEV) return
-  const key = import.meta.env?.VITE_POSTHOG_KEY
+  if (isLocalHost(globalThis.location?.hostname)) return
   const ph = client()
-  if (!key || !ph || typeof ph.init !== 'function') return
+  if (!ph || typeof ph.init !== 'function') return
   started = true
   try {
-    ph.init(key, CONFIG)
+    ph.init(POSTHOG_KEY, CONFIG)
   } catch {
     // Analytics is never worth surfacing an error to a visitor.
   }
@@ -237,7 +253,7 @@ export function visitTags(url) {
 
 /**
  * Record an event. Safe to call anywhere: it does nothing when analytics is absent
- * (local dev, or a build with no key) and never throws, because a broken tracker must
+ * (local dev) and never throws, because a broken tracker must
  * not break the page. `leaving` marks a click that may take the visitor off the page,
  * so the event is handed to the browser to send even if the page closes.
  */

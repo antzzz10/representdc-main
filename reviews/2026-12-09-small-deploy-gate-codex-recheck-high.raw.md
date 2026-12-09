@@ -1,0 +1,3 @@
+**NOTE — [analytics.js](src/lib/analytics.js:201):** The guard covers the normal Vite preview addresses and does not match `www.representdc.org`. I found no blocker or material issue in the diff. The new hostname test passes, but the full suite and build could not be verified in this partial scratch copy: site files and dependencies are absent. PostHog acceptance on the live site remains unverified.
+
+ship

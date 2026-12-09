@@ -5,7 +5,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { classifyLink, cleanEvent, cleanPageUrl, referringHost, visitTags, EVENTS, PICKER_PATHS, HOME_CARDS } from '../src/lib/analytics.js'
+import { classifyLink, cleanEvent, cleanPageUrl, referringHost, visitTags, EVENTS, PICKER_PATHS, HOME_CARDS, POSTHOG_KEY, isLocalHost } from '../src/lib/analytics.js'
 
 const HOST = 'www.representdc.org'
 const here = { host: HOST, pathname: '/the-page' }
@@ -224,18 +224,22 @@ test('the first campaign tags seen stay with the visit, and gaps are filled with
   assert.deepEqual(sent.properties, { utm_source: 'bluesky' })
 })
 
-test('index.html defines the PostHog stub only when a key was set at build time', () => {
+test('a copy of the site opened on this computer sends nothing; the live site does', () => {
+  for (const host of ['localhost', '127.0.0.1', '[::1]']) assert.equal(isLocalHost(host), true)
+  for (const host of ['www.representdc.org', 'representdc.org', '', undefined]) assert.equal(isLocalHost(host), false)
+})
+
+test('every build carries the PostHog stub and a project key, with no setting to leave out', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   const script = html.split('<!-- PostHog loader stub')[1].split('<script>')[1].split('</script>')[0]
-  const run = (key) => {
-    const window = { document: { createElement: () => ({}), getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }] } }
-    window.window = window
-    new Function('window', 'document', script.replace('%VITE_POSTHOG_KEY%', key))(window, window.document)
-    return window.posthog
-  }
-  assert.equal(run('%VITE_POSTHOG_KEY%'), undefined)
-  assert.equal(run(''), undefined)
-  assert.equal(typeof run('phc_test').init, 'function')
+  const window = { document: { createElement: () => ({}), getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }] } }
+  window.window = window
+  new Function('window', 'document', script)(window, window.document)
+  assert.equal(typeof window.posthog.init, 'function')
+  // The key is written in the source, so a build cannot be made without it.
+  assert.match(POSTHOG_KEY, /^phc_[A-Za-z0-9]{20,}$/)
+  const source = readFileSync(new URL('../src/lib/analytics.js', import.meta.url), 'utf8') + html
+  assert.equal(/import\.meta\.env\??\.VITE_POSTHOG|%VITE_/.test(source), false)
   // The settings and the filter live in src/lib/analytics.js, not in the page.
   assert.equal(html.includes('posthog.init('), false)
 })

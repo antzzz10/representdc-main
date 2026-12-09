@@ -162,16 +162,16 @@ test('one page, two layouts, and no width that shows both or neither', () => {
   assert.match(home, /<section className="latest-card wide-only" aria-labelledby="statehood-heading">/)
 })
 
-test('the wide page reprints no outlet\'s words, and credits its photo', () => {
+test('the wide page reprints no outlet\'s words, and its photo is our own', () => {
   const home = read('src/Home.jsx')
   // News on the wide page is a count, a date and a link: no summary text, no headline.
   const link = home.slice(home.indexOf('function NewsLink('), home.indexOf('const STAGE_WORDS'))
   assert.equal(/card\.text|\.title|headline/i.test(link.replace(/\/\/.*$/gm, '').replace(/card\.kind === 'headline'/g, '')), false)
   assert.equal(/newsHeadlines/.test(home), false)
-  // The photo's licence asks for its title, photographer, licence and the change made.
-  for (const part of ['NEWS_PHOTO.credit.title', 'NEWS_PHOTO.credit.name', 'NEWS_PHOTO.credit.licence', 'NEWS_PHOTO.credit.licenceUrl', 'NEWS_PHOTO.credit.sourceUrl', 'NEWS_PHOTO.credit.changes', 'NEWS_PHOTO.alt']) {
-    assert.ok(home.includes(part), `the banner shows ${part}`)
-  }
+  // The banner photo is Andria's own (data/homePhoto.js): it has alt text and needs no
+  // credit. A licensed photo, like the News page's, is not used here without its credit.
+  assert.ok(home.includes('alt={HOME_PHOTO.alt}'))
+  assert.equal(/NEWS_PHOTO/.test(home), false)
 })
 
 test('the statehood sentence is shared with the statehood bill page', () => {

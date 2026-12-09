@@ -88,14 +88,23 @@ further PostHog scripts.
 
 ## How it is switched on
 
-`index.html` holds PostHog's loader stub, and only when `%VITE_POSTHOG_KEY%` was filled
-in by Vite at build time. `initAnalytics()` in `src/lib/analytics.js` starts it with the
-same key (`import.meta.env.VITE_POSTHOG_KEY`). This site is built and deployed by hand
-(`npm run deploy`), so the key goes in `.env.local` in the checkout that runs the deploy
-(`VITE_POSTHOG_KEY=phc_...`; `.env.local` is gitignored). The key is a publishable
-project key, already visible in the tracker's page source. A deploy from a checkout
-without that file ships a site with tracking off, silently. `.env.example` names the
-variable.
+`index.html` holds PostHog's loader stub. `initAnalytics()` in `src/lib/analytics.js`
+starts it with the project key, which is written in that file (`POSTHOG_KEY`).
+
+**Changed 2026-12-09.** The key used to come from `.env.local` at build time, so a deploy
+from a checkout without that file shipped a site with tracking off, silently. It is a
+publishable key, readable in every visitor's page source, so keeping it out of the
+repository protected nothing. It is now in the source, like the Cloudflare token in
+`index.html`, and no build can be made without it. A 200-line deploy check written on
+2026-12-08 to catch the missing file was withdrawn before it was pushed: removing the
+failure was simpler than guarding against it. `.env.example` is gone.
+
+A built copy opened on this computer (`npm run preview`) sends nothing: `initAnalytics()`
+skips the local hosts by name. Whether PostHog accepts events is checked in a real
+browser on the live site after a deploy.
+
+Every deploy (`npm run deploy`) now runs the whole test suite and lint first, and
+`.github/workflows/test.yml` runs them on every push.
 
 ## Checks
 
