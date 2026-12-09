@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T18:45:47.041Z",
-  "runId": "48133779632-1",
+  "updatedAt": "2026-12-09T21:20:56.470Z",
+  "runId": "48407754497-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -314,6 +314,14 @@
       "pubDate": "2026-12-01T23:05:00.000Z",
       "firstSeen": "2026-12-04T09:44:26.101Z",
       "confirmedAt": "2026-12-07T19:53:20.045Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/trump-administration-settlements-dc-projects",
+      "title": "Trump Administration Is Using Settlements to Fund D.C. Makeover",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-07T19:54:42.000Z",
+      "firstSeen": "2026-12-08T18:44:36.736Z",
+      "confirmedAt": "2026-12-09T21:19:32.493Z"
     }
   ],
   "pending": [
@@ -374,14 +382,6 @@
       "firstSeen": "2026-12-08T18:44:36.736Z"
     },
     {
-      "link": "https://www.washingtonsun.com/metro/trump-administration-settlements-dc-projects",
-      "title": "Trump Administration Is Using Settlements to Fund D.C. Makeover",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-07T19:54:42.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-08T18:44:36.736Z"
-    },
-    {
       "link": "https://www.washingtonsun.com/metro-newsletter/trumps-next-dc-project",
       "title": "The Washington Sun Metro: Trump’s Next D.C. Project",
       "source": "The Washington Sun",
@@ -412,6 +412,14 @@
       "pubDate": "2026-12-08T10:39:34.000Z",
       "yes": 1,
       "firstSeen": "2026-12-08T18:44:36.736Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/east-potomac-park-renovation-timeline",
+      "title": "Trump’s East Potomac Overhaul Would Require a Four-Year Closure",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-09T00:14:26.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-09T21:19:32.493Z"
     }
   ],
   "feedHealth": {
@@ -436,8 +444,8 @@
       "lastStatus": "ok"
     },
     "The Hill (House)": {
-      "failingSince": "2026-12-08T18:44:36.736Z",
-      "lastStatus": "error-The operation was aborted due to timeout"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Hill (Senate)": {
       "failingSince": null,
