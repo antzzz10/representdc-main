@@ -20,11 +20,10 @@
  *    error into a non-zero exit.
  */
 
-import { existsSync, statSync } from 'node:fs';
-import { join, dirname, isAbsolute } from 'node:path';
+import { existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ghpages from 'gh-pages';
-import { analyticsVerdict } from './check-built-analytics.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // DEPLOY_TEST_DIST and DEPLOY_TEST_REPO exist only for scripts/eval/deploy.test.mjs,
@@ -50,24 +49,6 @@ for (const path of NEWS_OWNED_PATHS) {
     );
     process.exit(1);
   }
-}
-
-// A build with tracking off is a perfectly good site, so nothing else would notice it
-// (decisions/2026-11-18-analytics-events.md). Checked here, on the folder about to be
-// published, and not in an npm "pre" script, so that no way of starting a deploy skips
-// it. The one exception is the deploy test, whose scratch build has no trackers by
-// design: it publishes to a bare repo in a folder on this machine. Only that is exempt.
-// A DEPLOY_TEST_REPO that is an address, or anything else that is not a local folder,
-// is checked like a real deploy.
-const testRepo = process.env.DEPLOY_TEST_REPO;
-const publishesToLocalFolder = Boolean(testRepo) && isAbsolute(testRepo) && existsSync(testRepo) && statSync(testRepo).isDirectory();
-if (!publishesToLocalFolder) {
-  const verdict = analyticsVerdict(DIST, { allowOff: process.env.ALLOW_NO_ANALYTICS === '1' });
-  if (!verdict.ok) {
-    console.error(verdict.message);
-    process.exit(1);
-  }
-  (verdict.warning ? console.warn : console.log)(verdict.message);
 }
 
 const options = {

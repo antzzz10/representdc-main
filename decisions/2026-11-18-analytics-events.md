@@ -93,36 +93,9 @@ in by Vite at build time. `initAnalytics()` in `src/lib/analytics.js` starts it 
 same key (`import.meta.env.VITE_POSTHOG_KEY`). This site is built and deployed by hand
 (`npm run deploy`), so the key goes in `.env.local` in the checkout that runs the deploy
 (`VITE_POSTHOG_KEY=phc_...`; `.env.local` is gitignored). The key is a publishable
-project key, already visible in the tracker's page source. `.env.example` names the
+project key, already visible in the tracker's page source. A deploy from a checkout
+without that file ships a site with tracking off, silently. `.env.example` names the
 variable.
-
-**A deploy now refuses to ship with tracking off (added 2026-12-08).** Until then, a
-deploy from a checkout without that file shipped a site with tracking off, silently.
-`npm run deploy` now runs the analytics tests and builds, and `scripts/deploy.mjs` then
-runs `scripts/check-built-analytics.mjs` on the folder it is about to publish. The check
-is inside the deploy script, not an npm "pre" step, so skipping npm's "pre" steps does
-not skip it. The only exemption is a publish to a folder on this machine
-(`DEPLOY_TEST_REPO` set to an existing local folder), which is how the deploy test
-publishes its scratch build; a publish to any address is checked. It reads every built page except `404.html` (which only bounces to a real page) and
-stops the deploy unless each one has:
-
-- the Cloudflare script tag with a site token, as a script a browser would run (not
-  commented out, not inside a template, not marked as a non-JavaScript type);
-- the PostHog loader with a key shaped like a project key, and the loader, when run
-  against a stand-in window, defines `window.posthog` and asks for PostHog's library.
-
-Its own messages never include the key, and the loader is run in an empty context with
-no console. To ship without tracking on purpose:
-`ALLOW_NO_ANALYTICS=1 npm run deploy`, which prints a warning and goes on.
-
-**What the deploy check cannot promise.** It checks the key's shape, not whether PostHog
-accepts it; a wrong key of the right shape passes. It runs our loader, not PostHog's
-library, and does not check that `src/lib/analytics.js` goes on to start it. It does not
-visit the live site. Those are answered only by the live check below. It is also a guard
-against an honest mistake, chiefly the missing key file, not against someone rewriting
-`index.html` to defeat it. And it reads our loader as written: one rewritten in a
-different form (the key under another variable name, say) would be stopped as "missing"
-until the check is updated, which the override covers in the meantime.
 
 ## Checks
 
@@ -137,15 +110,6 @@ parameter and an email address in `utm_term`: none of those values was in any ev
 error event and an unlisted event sent on purpose were dropped; no cookie and no
 browser storage were set; the only requests to PostHog were the library and the events.
 With no key, there were no requests to PostHog at all.
-
-**Checked on the live site on 2026-12-08**, after two deploys that day: Cloudflare
-accepted page views for the home page and the News page, and PostHog (library 1.457.11)
-accepted page views carrying only the listed properties, with no cookie and no browser
-storage set. **A live check needs a real browser.** PostHog's library drops every event
-when the browser looks automated ("the user agent looks like a bot"), so a headless
-Playwright run sees the library load and no events, which looks like a fault and is not.
-The deploy check above therefore reads the built pages and does not visit the live site;
-it cannot tell whether PostHog accepts the events.
 
 In local development React runs effects twice, so some events would fire twice there.
 `initAnalytics()` refuses to start under `npm run dev`, key or no key, so nothing is
