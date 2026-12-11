@@ -1,25 +1,25 @@
 {
-  "runId": "48668661197-1",
-  "lastUpdated": "2026-12-10T23:04:58.625Z",
-  "summary": "The Trump administration is using federal settlements and other funding mechanisms to direct D.C. development projects, including an East Potomac Park golf course that faced local opposition, while a House funding bill passed amid ongoing shutdown concerns. Mayor Bowser has pursued federal deals on education tax credits and a children's hospital, and advocates dispute whether settlement money allocated to D.C. projects adequately protects national parks. Without statehood, the District's budget must clear a congressional review period before it can be spent, and Congress can still attach conditions on how D.C. uses its own local tax revenue.",
+  "runId": "48900101815-1",
+  "lastUpdated": "2026-12-11T23:43:46.363Z",
+  "summary": "Recent developments center on federal involvement in D.C. affairs, including Senate passage of an aviation safety bill following a midair crash, ongoing congressional budget negotiations that threaten a shutdown, and Trump administration initiatives affecting D.C. land use, development, and economic policy. Meanwhile, Shadow Senator Ankit Jain is running for D.C. Council. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
-    "closerKey": "budget",
-    "closerSource": "https://code.dccouncil.gov/us/dc/council/code/sections/1-204.46"
+    "closerKey": "representation",
+    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
   },
   "summaryCheck": {
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-10T23:04:58.625Z",
-    "writtenByRun": "48668661197-1",
-    "fingerprint": "f1a87a90ce872282bff2ccddb1ae01b74c34daefff780fbaa6f1a1318cf0aba2"
+    "writtenAt": "2026-12-11T23:43:46.363Z",
+    "writtenByRun": "48900101815-1",
+    "fingerprint": "ad45c05ed05ec899beaa8435733758fd43d017d38497b2a918411dc29bcef753"
   },
   "summaryDecision": "judge-pass",
   "articles": [
     {
-      "title": "Trump's plan to fund DC projects with TikTok settlement shortchanges national parks, advocates say",
-      "link": "https://www.nbcwashington.com/news/local/trumps-plan-to-fund-dc-projects-with-tiktok-settlement-shortchanges-national-parks-advocates-say/4194091/",
-      "pubDate": "2026-12-10T13:34:54.000Z",
+      "title": "Unanimous Senate vote passes aviation safety bill in response to DC midair crash",
+      "link": "https://www.nbcwashington.com/news/local/unanimous-senate-vote-passes-aviation-safety-bill-in-response-to-dc-midair-crash/4195142/",
+      "pubDate": "2026-12-11T08:31:05.000Z",
       "source": "NBC Washington"
     },
     {
@@ -125,6 +125,6 @@
   "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 39
+    "items": 40
   }
 }
