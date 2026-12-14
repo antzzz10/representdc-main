@@ -43,7 +43,7 @@ check, and asking WUSA9 for permission to read its feed.
 **Next after the goals:** the navigation review across all three sites (see
 "Exploratory" below).
 
-**Bluesky (@bills.representdc.org):** live 2026-11-10, with the `/follow` page and a manual posting workflow. Automatic posting is planned in `../dc-bills-tracker/docs/2026-11-10-bluesky-auto-posting-plan.md` and waits on Andria's ✏️ answers.
+**Bluesky (@bills.representdc.org):** live 2026-11-10, with the `/follow` page and a manual posting workflow. Automatic posting is planned in `../dc-bills-tracker/docs/2026-11-10-bluesky-auto-posting-plan.md`: shadow mode since 2026-11-13. The Dec 7 go-live date passed without a recorded yes, so posting stays manual until Andria says go (checked 2026-12-14).
 
 ## Proposed roadmap (July 2026)
 
