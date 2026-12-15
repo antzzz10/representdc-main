@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T21:55:42.190Z",
-  "runId": "49168990046-1",
+  "updatedAt": "2026-12-15T02:08:36.232Z",
+  "runId": "49444045539-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -330,6 +330,14 @@
       "pubDate": "2026-12-09T23:19:00.000Z",
       "firstSeen": "2026-12-10T23:03:56.557Z",
       "confirmedAt": "2026-12-11T23:42:54.926Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/resale-act-ticket-resellers-jan-1",
+      "title": "Ticket Resellers Hit Setback in Effort to Stop D.C. Law Capping Prices",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-13T18:37:10.000Z",
+      "firstSeen": "2026-12-13T21:54:45.753Z",
+      "confirmedAt": "2026-12-15T02:07:20.805Z"
     }
   ],
   "pending": [
@@ -446,12 +454,28 @@
       "firstSeen": "2026-12-11T23:42:54.926Z"
     },
     {
-      "link": "https://www.washingtonsun.com/metro/dc/resale-act-ticket-resellers-jan-1",
-      "title": "Ticket Resellers Hit Setback in Effort to Stop D.C. Law Capping Prices",
+      "link": "https://www.washingtonsun.com/metro/dc/judge-blocks-east-potomac-park-closure",
+      "title": "Judge Blocks the Trump Administration From Closing East Potomac Park",
       "source": "The Washington Sun",
-      "pubDate": "2026-12-13T18:37:10.000Z",
+      "pubDate": "2026-12-13T13:10:46.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-13T21:54:45.753Z"
+      "firstSeen": "2026-12-15T02:07:20.805Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/georgetown-students-anc-election-dc",
+      "title": "Georgetown Students Fight for Their Right to Local Representation",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-14T10:10:00.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-15T02:07:20.805Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/planning-commission-limit-public-comment-trump-projects",
+      "title": "Planning Commission Will Limit Public Comment on Controversial Trump Projects",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-14T16:50:52.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-15T02:07:20.805Z"
     }
   ],
   "feedHealth": {
