@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>If You Lived in Washington, D.C. | RepresentDC</title>
+    <meta name="description" content="For people who used to live in D.C.: what you remember, and what you can still do." />
+
+    <!-- Cloudflare Web Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a8263c3589e4039b8d78e68f2c722bc"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+
+    <!-- GitHub Pages SPA routing support -->
+    <script>
+      // Check if we were redirected from 404.html. Only restore on the root landing:
+      // since every route now has its own file, a leftover redirectPath must not hijack
+      // a direct load of another page. Also drop a stray ".html" from typed URLs
+      // (/about.html -> /about) so the router matches.
+      (function() {
+        var redirectPath = sessionStorage.getItem('redirectPath');
+        sessionStorage.removeItem('redirectPath');
+        if (redirectPath && location.pathname === '/') {
+          history.replaceState(null, null, redirectPath);
+        }
+        var p = location.pathname;
+        if (/\.html$/.test(p)) {
+          p = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+          history.replaceState(null, null, (p || '/') + location.search + location.hash);
+        }
+      })();
+    </script>
+    <!-- PostHog loader stub. It only defines window.posthog; nothing is fetched or
+         sent until src/lib/analytics.js starts it, and that file holds the settings
+         and the filter on what may leave the browser. Loaded this way, not from the
+         posthog-js package, to keep it off first paint. The project key is in that
+         file too, so there is no build-time setting that can be left out.
+         See decisions/2026-11-18-analytics-events.md. -->
+    <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    </script>
+    <!-- End PostHog -->
+    <script type="module" crossorigin src="/assets/index-CNtOvq8T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-HQUa5fgw.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
