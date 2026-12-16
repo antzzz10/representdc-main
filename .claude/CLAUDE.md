@@ -83,6 +83,12 @@ primary-source re-sourcing of the guest author's own argument. See
 on the first article (lightly copy-edited from the original, not a byte-for-byte
 transcript — flagged there for verification).
 
+Since 2026-12-16 `READING` holds one piece published in full with its author's yes:
+"If You Lived in Washington, D.C." by Miriam Edelman, a contributing writer (listed under
+"Contributing writers" on `/about`). Her words are not edited: paragraph breaks only. Its
+card sits second under "Analysis & essays" on `/news` (`ESSAY_CARDS`); her other three
+pieces stay as cards that link out.
+
 Byline treatment is a plain "By [Name]" line, not the `About` page's team-card format.
 Naming is "Reading" rather than "Articles" so it can later fold into a broader
 "Resources" section without a rename collision.

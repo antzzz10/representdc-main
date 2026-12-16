@@ -1,5 +1,6 @@
 // Statehood writing by other people, shown under "Analysis & essays" on /news as cards
-// that link out to the original. This site does not copy the text: each card carries the
+// that link out to the original. This site does not copy the text of these (the pieces it
+// publishes in full, with the author's yes, are in READING below): each card carries the
 // title, one line on what the piece is about, the author, where and when it was published,
 // and a button that opens the original in a new tab (Andria, 2026-11-30).
 //
@@ -58,8 +59,23 @@ export const SHARED_WRITING = ENTRIES.filter((e) => e.published === true)
 export const ALL_SHARED_WRITING = ENTRIES
 
 // Pieces whose full text this site shows at /reading/<slug>, with the author's agreement
-// (src/reading/Article.jsx, scripts/import-article.mjs). None at present.
-export const READING = []
+// (src/reading/Article.jsx). The text is in src/reading/<slug>.md, as the author wrote it:
+// we add paragraph breaks and change no words. `contributor: true` marks a contributing
+// writer (listed on /about); a piece written for this site has no `sourceUrl`.
+export const READING = [
+  {
+    slug: 'if-you-lived-in-washington-dc',
+    title: 'If You Lived in Washington, D.C.',
+    dek: 'For people who used to live in D.C.: what you remember, and what you can still do.',
+    author: 'Miriam Edelman',
+    date: '2026-12-16',
+    contributor: true,
+  },
+]
+
+/** The cards under "Analysis & essays", in the order shown: the first shared piece stays
+ *  first (Andria, 2026-12-02), then the pieces this site publishes, then the rest. */
+export const ESSAY_CARDS = [...SHARED_WRITING.slice(0, 1), ...READING, ...SHARED_WRITING.slice(1)]
 
 // Addresses that used to show a full article here and have been shared. Each still gets a
 // file in the build and sends its visitor to the cards (scripts/prerender-routes.mjs).

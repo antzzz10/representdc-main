@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   ALL_SHARED_WRITING,
+  ESSAY_CARDS,
   READING,
   RETIRED_READING,
   SHARED_WRITING,
@@ -49,6 +50,34 @@ test('the pieces shown are the ones whose authors have agreed', () => {
     'home-rule-and-statehood',
     'taxation-without-representation-in-dc',
   ])
+})
+
+test('a piece this site publishes has its text, a page title and no outside link', () => {
+  const shared = new Set(ALL_SHARED_WRITING.map((e) => e.slug))
+  for (const e of READING) {
+    for (const field of ['slug', 'title', 'dek', 'author']) {
+      assert.ok(typeof e[field] === 'string' && e[field].trim(), `${e.slug}: ${field}`)
+    }
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/, `${e.slug}: date`)
+    assert.ok(!shared.has(e.slug), `${e.slug} is both published here and linked out`)
+    const body = readFileSync(join(ROOT, 'src/reading', `${e.slug}.md`), 'utf8')
+    assert.ok(body.trim().length > 200, `${e.slug}: text is missing`)
+    assert.equal(ROUTE_META[readingRoute(e.slug)].description, e.dek)
+    assert.ok(ROUTE_META[readingRoute(e.slug)].title.startsWith(e.title), `${e.slug}: page title`)
+    // Written for this site, or credited to where it first ran: never half of each.
+    assert.equal(Boolean(e.sourceUrl), Boolean(e.sourceName), `${e.slug}: source`)
+  }
+})
+
+// Reviewed by hand, like the list above: reorder only on Andria's say.
+test('the cards show the first shared piece, then our own, then the rest', () => {
+  assert.deepEqual(ESSAY_CARDS.map((e) => e.slug), [
+    'republicans-supported-dc-autonomy',
+    'if-you-lived-in-washington-dc',
+    'home-rule-and-statehood',
+    'taxation-without-representation-in-dc',
+  ])
+  assert.equal(new Set(ESSAY_CARDS.map((e) => e.slug)).size, ESSAY_CARDS.length)
 })
 
 test('a piece waiting for its author is in no page and no file a page loads', () => {

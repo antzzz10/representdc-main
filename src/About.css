@@ -52,6 +52,18 @@
   margin: 0;
 }
 
+.team-heading {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--ink);
+  max-width: 760px;
+  margin: var(--s-7) auto var(--s-4);
+}
+
+.team-copy a {
+  color: var(--navy);
+}
+
 .team-note {
   text-align: center;
   font-size: var(--fs-sm);

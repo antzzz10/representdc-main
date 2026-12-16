@@ -1,4 +1,4 @@
-import { useParams, Navigate } from 'react-router-dom'
+import { useParams, Navigate, Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import Nav from '../components/Nav'
@@ -80,6 +80,11 @@ function Article() {
         <div className="container">
           <p className="article-byline">
             By {piece.author}
+            {piece.contributor && (
+              <>
+                , <Link to="/about">contributing writer</Link>
+              </>
+            )}
             {piece.sourceUrl && (
               <>
                 {' '}

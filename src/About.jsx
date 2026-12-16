@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Icon from './components/Icon'
@@ -14,10 +15,37 @@ const TEAM = [
   },
 ]
 
+// People whose writing this site publishes under their own name. `bio` is JSX so it can
+// link to the pieces. Nothing here says more about a writer than their published work
+// does, unless the writer supplied it.
+const CONTRIBUTORS = [
+  {
+    name: 'Miriam Edelman',
+    role: 'Contributing Writer',
+    bio: (
+      <>
+        Miriam writes about D.C. statehood and home rule. Her{' '}
+        <Link to="/news#analysis">essays for WashingtonDCNow</Link> cover how home rule
+        differs from statehood, the history of “taxation without representation” in D.C.,
+        and why people outside D.C. matter to the statehood campaign. Her first piece for
+        RepresentDC is{' '}
+        <Link to="/reading/if-you-lived-in-washington-dc">
+          “If You Lived in Washington, D.C.”
+        </Link>
+      </>
+    ),
+  },
+]
+
 function TeamCard({ member }) {
   return (
     <div className="team-card">
-      <div className="team-photo" role="img" aria-label={member.photoAlt}>
+      {/* A placeholder icon, not a photo: hidden from screen readers unless the entry
+          names it. */}
+      <div
+        className="team-photo"
+        {...(member.photoAlt ? { role: 'img', 'aria-label': member.photoAlt } : { 'aria-hidden': true })}
+      >
         <Icon name="user" size={40} />
       </div>
       <div className="team-copy">
@@ -50,9 +78,15 @@ function About() {
               <TeamCard member={member} key={member.name} />
             ))}
           </div>
+          <h2 className="team-heading">Contributing writers</h2>
+          <div className="team-list">
+            {CONTRIBUTORS.map((member) => (
+              <TeamCard member={member} key={member.name} />
+            ))}
+          </div>
           <p className="team-note">
             RepresentDC is open to other volunteers who want to help with
-            development, research, or outreach. Reach out through the{' '}
+            development, research, outreach, or writing. Reach out through the{' '}
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLScoQfgfU-vHBN0EXqGp51Vv79oT2iS-1_uPTzoPtpmFlQ58kQ/viewform"
               target="_blank"
