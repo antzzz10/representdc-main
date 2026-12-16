@@ -70,10 +70,10 @@ test('a piece this site publishes has its text, a page title and no outside link
 })
 
 // Reviewed by hand, like the list above: reorder only on Andria's say.
-test('the cards show the first shared piece, then our own, then the rest', () => {
+test('the cards show our own pieces first, then the shared ones', () => {
   assert.deepEqual(ESSAY_CARDS.map((e) => e.slug), [
-    'republicans-supported-dc-autonomy',
     'if-you-lived-in-washington-dc',
+    'republicans-supported-dc-autonomy',
     'home-rule-and-statehood',
     'taxation-without-representation-in-dc',
   ])

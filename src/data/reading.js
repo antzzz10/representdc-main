@@ -73,9 +73,10 @@ export const READING = [
   },
 ]
 
-/** The cards under "Analysis & essays", in the order shown: the first shared piece stays
- *  first (Andria, 2026-12-02), then the pieces this site publishes, then the rest. */
-export const ESSAY_CARDS = [...SHARED_WRITING.slice(0, 1), ...READING, ...SHARED_WRITING.slice(1)]
+/** The cards under "Analysis & essays", in the order shown: the pieces this site
+ *  publishes come first, newest at the top (Andria, 2026-12-16: "her most recent is
+ *  first"), then the shared pieces in their own order. */
+export const ESSAY_CARDS = [...READING, ...SHARED_WRITING]
 
 // Addresses that used to show a full article here and have been shared. Each still gets a
 // file in the build and sends its visitor to the cards (scripts/prerender-routes.mjs).

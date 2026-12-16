@@ -86,7 +86,7 @@ transcript — flagged there for verification).
 Since 2026-12-16 `READING` holds one piece published in full with its author's yes:
 "If You Lived in Washington, D.C." by Miriam Edelman, a contributing writer (listed under
 "Contributing writers" on `/about`). Her words are not edited: paragraph breaks only. Its
-card sits second under "Analysis & essays" on `/news` (`ESSAY_CARDS`); her other three
+card sits first under "Analysis & essays" on `/news` (`ESSAY_CARDS`); her other three
 pieces stay as cards that link out.
 
 Byline treatment is a plain "By [Name]" line, not the `About` page's team-card format.
