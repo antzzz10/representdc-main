@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T02:29:12.681Z",
-  "runId": "49701701918-1",
+  "updatedAt": "2026-12-16T17:24:50.818Z",
+  "runId": "49858414900-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -354,6 +354,22 @@
       "pubDate": "2026-12-14T16:50:52.000Z",
       "firstSeen": "2026-12-15T02:07:20.805Z",
       "confirmedAt": "2026-12-16T02:28:00.413Z"
+    },
+    {
+      "link": "https://www.washingtoninformer.com/data-centers-electricity-cost-protections/",
+      "title": "PARKER: Congress Took on Data Center Costs. What About Past-Due Electric Bills?",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-15T05:00:00.000Z",
+      "firstSeen": "2026-12-16T02:28:00.413Z",
+      "confirmedAt": "2026-12-16T17:23:27.416Z"
+    },
+    {
+      "link": "https://www.nbcwashington.com/news/local/ncpc-approval-trump-lincoln-memorial-promenade/4196602/",
+      "title": "NCPC to recommend exempting Trump's promenade from approval requirements",
+      "source": "NBC Washington",
+      "pubDate": "2026-12-15T20:24:57.000Z",
+      "firstSeen": "2026-12-16T02:28:00.413Z",
+      "confirmedAt": "2026-12-16T17:23:27.416Z"
     }
   ],
   "pending": [
@@ -478,14 +494,6 @@
       "firstSeen": "2026-12-15T02:07:20.805Z"
     },
     {
-      "link": "https://www.washingtoninformer.com/data-centers-electricity-cost-protections/",
-      "title": "PARKER: Congress Took on Data Center Costs. What About Past-Due Electric Bills?",
-      "source": "Washington Informer",
-      "pubDate": "2026-12-15T05:00:00.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-16T02:28:00.413Z"
-    },
-    {
       "link": "https://www.washingtonsun.com/us-news/trump-lake-ontario-renamed-lake-america",
       "title": "Local Officials Privately Trashed Trump’s ‘Lake America’ While Ignoring Federal Name Change",
       "source": "The Washington Sun",
@@ -498,14 +506,6 @@
       "title": "Federal Panel Moves to Exempt Trump’s Promenade Plan From Its Authority",
       "source": "The Washington Sun",
       "pubDate": "2026-12-15T22:04:26.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-16T02:28:00.413Z"
-    },
-    {
-      "link": "https://www.nbcwashington.com/news/local/ncpc-approval-trump-lincoln-memorial-promenade/4196602/",
-      "title": "NCPC to recommend exempting Trump's promenade from approval requirements",
-      "source": "NBC Washington",
-      "pubDate": "2026-12-15T20:24:57.000Z",
       "yes": 1,
       "firstSeen": "2026-12-16T02:28:00.413Z"
     }
@@ -556,12 +556,12 @@
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": "2026-12-16T02:28:00.413Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "Howard University News Service": {
-      "failingSince": "2026-12-16T02:28:00.413Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Wash": {
       "failingSince": null,
@@ -580,8 +580,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-16T17:23:27.416Z",
+      "lastStatus": "http-403"
     }
   }
 }
