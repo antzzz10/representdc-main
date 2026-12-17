@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T17:24:50.818Z",
-  "runId": "49858414900-1",
+  "updatedAt": "2026-12-17T00:19:43.533Z",
+  "runId": "49939998625-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -370,6 +370,14 @@
       "pubDate": "2026-12-15T20:24:57.000Z",
       "firstSeen": "2026-12-16T02:28:00.413Z",
       "confirmedAt": "2026-12-16T17:23:27.416Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/us-news/trump-lake-ontario-renamed-lake-america",
+      "title": "Local Officials Privately Trashed Trump’s ‘Lake America’ While Ignoring Federal Name Change",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-15T10:01:00.000Z",
+      "firstSeen": "2026-12-16T02:28:00.413Z",
+      "confirmedAt": "2026-12-17T00:18:26.449Z"
     }
   ],
   "pending": [
@@ -494,14 +502,6 @@
       "firstSeen": "2026-12-15T02:07:20.805Z"
     },
     {
-      "link": "https://www.washingtonsun.com/us-news/trump-lake-ontario-renamed-lake-america",
-      "title": "Local Officials Privately Trashed Trump’s ‘Lake America’ While Ignoring Federal Name Change",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-15T10:01:00.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-16T02:28:00.413Z"
-    },
-    {
       "link": "https://www.washingtonsun.com/metro/dc/lincoln-memorial-promenade-trump-ncpc",
       "title": "Federal Panel Moves to Exempt Trump’s Promenade Plan From Its Authority",
       "source": "The Washington Sun",
@@ -556,12 +556,12 @@
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-17T00:18:26.449Z",
+      "lastStatus": "not-a-feed"
     },
     "Howard University News Service": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-17T00:18:26.449Z",
+      "lastStatus": "not-a-feed"
     },
     "The Wash": {
       "failingSince": null,

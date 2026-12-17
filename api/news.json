@@ -1,26 +1,22 @@
 {
-  "runId": "49858414900-1",
-  "lastUpdated": "2026-12-16T17:24:50.818Z",
-  "summary": "Georgetown students are advocating for local representation. Ticket resellers are challenging a D.C. price-cap law in court. Meanwhile, federal projects are reshaping the city, including Trump administration plans for East Potomac Park and Southwest D.C. redevelopment, though some are proceeding despite local opposition and scrutiny from D.C. officials. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
-  "summarySource": {
-    "closerKey": "representation",
-    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
-  },
-  "summaryCheck": {
-    "judge": "pass",
-    "judgeVersion": "2026-09-12.1",
-    "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-16T17:24:50.817Z",
-    "writtenByRun": "49858414900-1",
-    "fingerprint": "df02e239e0bdb0a5232eb2f12913416665c0c90d08eda10af5cf2befe8f11798"
-  },
-  "summaryDecision": "judge-pass",
+  "runId": "49939998625-1",
+  "lastUpdated": "2026-12-17T00:19:43.533Z",
+  "summary": null,
+  "summarySource": null,
+  "summaryCheck": null,
+  "summaryDecision": "judge-flag",
   "articles": [
     {
       "title": "NCPC to recommend exempting Trump's promenade from approval requirements",
       "link": "https://www.nbcwashington.com/news/local/ncpc-approval-trump-lincoln-memorial-promenade/4196602/",
       "pubDate": "2026-12-15T20:24:57.000Z",
       "source": "NBC Washington"
+    },
+    {
+      "title": "Local Officials Privately Trashed Trump’s ‘Lake America’ While Ignoring Federal Name Change",
+      "link": "https://www.washingtonsun.com/us-news/trump-lake-ontario-renamed-lake-america",
+      "pubDate": "2026-12-15T10:01:00.000Z",
+      "source": "The Washington Sun"
     },
     {
       "title": "PARKER: Congress Took on Data Center Costs. What About Past-Due Electric Bills?",
@@ -99,12 +95,6 @@
       "link": "https://www.washingtoninformer.com/small-business-hiring-incentives-dc/",
       "pubDate": "2026-11-30T19:05:00.000Z",
       "source": "Washington Informer"
-    },
-    {
-      "title": "Trump Admin Wants $100 Million to Expedite Southwest D.C. Redevelopment",
-      "link": "https://www.washingtonsun.com/metro/dc/trump-admin-100-million-southwest-federal-center",
-      "pubDate": "2026-11-24T21:34:36.000Z",
-      "source": "The Washington Sun"
     }
   ],
   "newsletters": [
@@ -127,10 +117,10 @@
       "source": "League of Women Voters DC"
     }
   ],
-  "summaryWithheldRuns": 0,
-  "summaryWithheldScan": null,
+  "summaryWithheldRuns": 1,
+  "summaryWithheldScan": "49939998625",
   "archive": {
     "initialized": true,
-    "items": 45
+    "items": 46
   }
 }
