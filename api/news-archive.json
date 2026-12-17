@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T13:26:35.857Z",
-  "runId": "50063311185-1",
+  "updatedAt": "2026-12-17T22:14:54.554Z",
+  "runId": "50170466464-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -508,6 +508,14 @@
       "pubDate": "2026-12-15T22:04:26.000Z",
       "yes": 1,
       "firstSeen": "2026-12-16T02:28:00.413Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/congress/aviation-bill-dca-reagan-national-airport-rotor-act",
+      "title": "Congress Passes the Aviation Bill Prompted by DCA Midair Crash",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-17T03:43:24.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-17T22:13:59.493Z"
     }
   ],
   "feedHealth": {
@@ -552,12 +560,12 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
-      "failingSince": "2026-12-17T13:25:12.419Z",
-      "lastStatus": "error-The operation was aborted due to timeout"
-    },
-    "HillRag": {
       "failingSince": null,
       "lastStatus": "ok"
+    },
+    "HillRag": {
+      "failingSince": "2026-12-17T22:13:59.493Z",
+      "lastStatus": "not-a-feed"
     },
     "Howard University News Service": {
       "failingSince": null,

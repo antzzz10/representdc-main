@@ -1,7 +1,7 @@
 {
-  "runId": "50063311185-1",
-  "lastUpdated": "2026-12-17T13:26:35.857Z",
-  "summary": "Federal decisions are reshaping the District's landscape and budget. An East Potomac Park golf course project was approved despite local opposition, while a recommendation to exempt a Trump promenade from approval requirements is pending. The administration is funding a D.C. makeover using settlement money, and federal actions have supported local institutions and affected hiring costs. Local officials have expressed concerns about these initiatives, and ticket resellers faced setbacks challenging a D.C. price-cap law. Without statehood, Congress reviews the District's laws and can vote to repeal them.",
+  "runId": "50170466464-1",
+  "lastUpdated": "2026-12-17T22:14:54.554Z",
+  "summary": "Congress passed an aviation bill prompted by a DCA midair crash, while multiple development projects tied to the Trump Administration have moved forward despite local opposition, including an East Potomac Park golf course plan. Meanwhile, D.C. officials have navigated federal funding and land deals on education and hospital services, and ticket resellers faced a setback in challenging a local price-cap law. Without statehood, Congress reviews the District's laws and can vote to repeal them.",
   "summarySource": {
     "closerKey": "laws",
     "closerSource": "https://code.dccouncil.gov/us/dc/council/code/sections/1-206.02"
@@ -10,12 +10,18 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-17T13:26:35.856Z",
-    "writtenByRun": "50063311185-1",
-    "fingerprint": "352fc100eeb2b611b2ffdecd8547ca270726c35d1b195cb33bf6b2eead86088e"
+    "writtenAt": "2026-12-17T22:14:54.554Z",
+    "writtenByRun": "50170466464-1",
+    "fingerprint": "056c638a7ef85abae8084bb91d9aba0d68735102c8d29ed6e314ec8bd19e8fee"
   },
   "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Congress Passes the Aviation Bill Prompted by DCA Midair Crash",
+      "link": "https://www.washingtonsun.com/congress/aviation-bill-dca-reagan-national-airport-rotor-act",
+      "pubDate": "2026-12-17T03:43:24.000Z",
+      "source": "The Washington Sun"
+    },
     {
       "title": "NCPC to recommend exempting Trump's promenade from approval requirements",
       "link": "https://www.nbcwashington.com/news/local/ncpc-approval-trump-lincoln-memorial-promenade/4196602/",
@@ -98,12 +104,6 @@
       "title": "Trump’s  Immigration Restrictions Threaten a Source of D.C.’s Growth",
       "link": "https://www.washingtoninformer.com/trump-immigration-slows-us-population/",
       "pubDate": "2026-12-01T23:05:00.000Z",
-      "source": "Washington Informer"
-    },
-    {
-      "title": "A Federal Tax Plan Would Cut the Cost of Hiring in D.C.",
-      "link": "https://www.washingtoninformer.com/small-business-hiring-incentives-dc/",
-      "pubDate": "2026-11-30T19:05:00.000Z",
       "source": "Washington Informer"
     }
   ],
