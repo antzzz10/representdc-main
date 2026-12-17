@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T00:19:43.533Z",
-  "runId": "49939998625-1",
+  "updatedAt": "2026-12-17T13:26:35.857Z",
+  "runId": "50063311185-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -552,16 +552,16 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
+      "failingSince": "2026-12-17T13:25:12.419Z",
+      "lastStatus": "error-The operation was aborted due to timeout"
+    },
+    "HillRag": {
       "failingSince": null,
       "lastStatus": "ok"
     },
-    "HillRag": {
-      "failingSince": "2026-12-17T00:18:26.449Z",
-      "lastStatus": "not-a-feed"
-    },
     "Howard University News Service": {
-      "failingSince": "2026-12-17T00:18:26.449Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Wash": {
       "failingSince": null,
