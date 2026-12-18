@@ -1,11 +1,27 @@
 {
-  "runId": "50300122795-1",
-  "lastUpdated": "2026-12-18T12:59:47.774Z",
-  "summary": null,
-  "summarySource": null,
-  "summaryCheck": null,
-  "summaryDecision": "judge-flag",
+  "runId": "50398752748-1",
+  "lastUpdated": "2026-12-18T22:10:44.279Z",
+  "summary": "The D.C. Attorney General has sued to block a New Year's Eve vote on Trump administration waterfront projects, while a federal commission has recommended exempting some of those projects from normal approval requirements. Local officials have voiced concerns about the development plans, though one project in East Potomac Park has already been approved despite significant opposition. Without statehood, Congress reviews the District's laws and can vote to repeal them.",
+  "summarySource": {
+    "closerKey": "laws",
+    "closerSource": "https://code.dccouncil.gov/us/dc/council/code/sections/1-206.02"
+  },
+  "summaryCheck": {
+    "judge": "pass",
+    "judgeVersion": "2026-09-12.1",
+    "promptVersion": "2026-12-05.1",
+    "writtenAt": "2026-12-18T22:10:44.278Z",
+    "writtenByRun": "50398752748-1",
+    "fingerprint": "a7d3822588ec333b40b469c5d10f97735505b0f28967dbac99732ef50a470121"
+  },
+  "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
+      "link": "https://www.washingtoninformer.com/dc-sues-trump-potomac-projects/",
+      "pubDate": "2026-12-18T20:54:00.000Z",
+      "source": "Washington Informer"
+    },
     {
       "title": "D.C. Attorney General Sues to Block Vote On Trump Construction Projects",
       "link": "https://www.washingtonsun.com/metro/dc-attorney-general-brian-schwalb-sues-block-vote-trump-construction-projects-east-potomac",
@@ -89,12 +105,6 @@
       "link": "https://washingtoncitypaper.com/article/797458/trump-wants-to-buy-red-cross-building-congress-passes-bill-that-would-fast-track-projects-and-skip-preservation-review-pushed-out-doj-lawyers-are-applying-to-work-for-the-incoming-congress-and-more/",
       "pubDate": "2026-12-02T17:04:00.000Z",
       "source": "Washington City Paper"
-    },
-    {
-      "title": "Trump’s  Immigration Restrictions Threaten a Source of D.C.’s Growth",
-      "link": "https://www.washingtoninformer.com/trump-immigration-slows-us-population/",
-      "pubDate": "2026-12-01T23:05:00.000Z",
-      "source": "Washington Informer"
     }
   ],
   "newsletters": [
@@ -117,10 +127,10 @@
       "source": "League of Women Voters DC"
     }
   ],
-  "summaryWithheldRuns": 1,
-  "summaryWithheldScan": "50300122795",
+  "summaryWithheldRuns": 0,
+  "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 46
+    "items": 47
   }
 }

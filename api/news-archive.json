@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T12:59:47.774Z",
-  "runId": "50300122795-1",
+  "updatedAt": "2026-12-18T22:10:44.279Z",
+  "runId": "50398752748-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -378,6 +378,14 @@
       "pubDate": "2026-12-15T10:01:00.000Z",
       "firstSeen": "2026-12-16T02:28:00.413Z",
       "confirmedAt": "2026-12-17T00:18:26.449Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc-attorney-general-brian-schwalb-sues-block-vote-trump-construction-projects-east-potomac",
+      "title": "D.C. Attorney General Sues to Block Vote On Trump Construction Projects",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-18T01:54:57.000Z",
+      "firstSeen": "2026-12-18T12:58:52.218Z",
+      "confirmedAt": "2026-12-18T22:09:49.769Z"
     }
   ],
   "pending": [
@@ -518,12 +526,12 @@
       "firstSeen": "2026-12-17T22:13:59.493Z"
     },
     {
-      "link": "https://www.washingtonsun.com/metro/dc-attorney-general-brian-schwalb-sues-block-vote-trump-construction-projects-east-potomac",
-      "title": "D.C. Attorney General Sues to Block Vote On Trump Construction Projects",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-18T01:54:57.000Z",
+      "link": "https://www.washingtoninformer.com/dc-sues-trump-potomac-projects/",
+      "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-18T20:54:00.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-18T12:58:52.218Z"
+      "firstSeen": "2026-12-18T22:09:49.769Z"
     }
   ],
   "feedHealth": {
@@ -564,24 +572,24 @@
       "lastStatus": "ok"
     },
     "The GW Hatchet": {
-      "failingSince": "2026-12-18T12:58:52.218Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "NBC Washington": {
       "failingSince": null,
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-18T22:09:49.769Z",
+      "lastStatus": "not-a-feed"
     },
     "Howard University News Service": {
       "failingSince": null,
       "lastStatus": "ok"
     },
     "The Wash": {
-      "failingSince": "2026-12-18T12:58:52.218Z",
-      "lastStatus": "error-The operation was aborted due to timeout"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Hoya": {
       "failingSince": null,
@@ -596,8 +604,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": "2026-12-16T17:23:27.416Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     }
   }
 }
