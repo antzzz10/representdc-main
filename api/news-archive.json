@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:29:55.502Z",
-  "runId": "50487399668-1",
+  "updatedAt": "2026-12-19T21:29:16.118Z",
+  "runId": "50541893943-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -540,6 +540,14 @@
       "pubDate": "2026-12-18T23:59:13.000Z",
       "yes": 1,
       "firstSeen": "2026-12-19T12:28:52.814Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/democratic-governors-roll-back-national-guard-troops-dc",
+      "title": "Incoming Democratic Governors Roll Back National Guard Troop Assignments in D.C.",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-19T15:19:51.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-19T21:28:11.445Z"
     }
   ],
   "feedHealth": {
@@ -600,8 +608,8 @@
       "lastStatus": "ok"
     },
     "The Hoya": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-19T21:28:11.445Z",
+      "lastStatus": "http-403"
     },
     "ACLU DC": {
       "failingSince": null,
