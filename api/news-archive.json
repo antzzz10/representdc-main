@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T22:10:44.279Z",
-  "runId": "50398752748-1",
+  "updatedAt": "2026-12-19T12:29:55.502Z",
+  "runId": "50487399668-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -386,6 +386,14 @@
       "pubDate": "2026-12-18T01:54:57.000Z",
       "firstSeen": "2026-12-18T12:58:52.218Z",
       "confirmedAt": "2026-12-18T22:09:49.769Z"
+    },
+    {
+      "link": "https://www.washingtoninformer.com/dc-sues-trump-potomac-projects/",
+      "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-18T20:54:00.000Z",
+      "firstSeen": "2026-12-18T22:09:49.769Z",
+      "confirmedAt": "2026-12-19T12:28:52.814Z"
     }
   ],
   "pending": [
@@ -526,12 +534,12 @@
       "firstSeen": "2026-12-17T22:13:59.493Z"
     },
     {
-      "link": "https://www.washingtoninformer.com/dc-sues-trump-potomac-projects/",
-      "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
-      "source": "Washington Informer",
-      "pubDate": "2026-12-18T20:54:00.000Z",
+      "link": "https://www.washingtonsun.com/metro/dc/judge-doj-fast-tracked-trump-projects",
+      "title": "Judge Presses DOJ Over Fast-Tracked Approval for Trump’s D.C. Projects",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-18T23:59:13.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-18T22:09:49.769Z"
+      "firstSeen": "2026-12-19T12:28:52.814Z"
     }
   ],
   "feedHealth": {
@@ -580,8 +588,8 @@
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": "2026-12-18T22:09:49.769Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "Howard University News Service": {
       "failingSince": null,
@@ -604,8 +612,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-19T12:28:52.814Z",
+      "lastStatus": "http-403"
     }
   }
 }

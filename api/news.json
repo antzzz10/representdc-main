@@ -1,21 +1,27 @@
 {
-  "runId": "50398752748-1",
-  "lastUpdated": "2026-12-18T22:10:44.279Z",
-  "summary": "The D.C. Attorney General has sued to block a New Year's Eve vote on Trump administration waterfront projects, while a federal commission has recommended exempting some of those projects from normal approval requirements. Local officials have voiced concerns about the development plans, though one project in East Potomac Park has already been approved despite significant opposition. Without statehood, Congress reviews the District's laws and can vote to repeal them.",
+  "runId": "50487399668-1",
+  "lastUpdated": "2026-12-19T12:29:55.502Z",
+  "summary": "The District is contesting a series of Trump administration development projects, with the D.C. Attorney General suing to block votes on waterfront construction and a judge questioning expedited federal approvals. Meanwhile, a federal planning commission is moving to exempt one project from standard review requirements, and the Planning Commission is limiting public comment on the controversial proposals. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
-    "closerKey": "laws",
-    "closerSource": "https://code.dccouncil.gov/us/dc/council/code/sections/1-206.02"
+    "closerKey": "representation",
+    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
   },
   "summaryCheck": {
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-18T22:10:44.278Z",
-    "writtenByRun": "50398752748-1",
-    "fingerprint": "a7d3822588ec333b40b469c5d10f97735505b0f28967dbac99732ef50a470121"
+    "writtenAt": "2026-12-19T12:29:55.501Z",
+    "writtenByRun": "50487399668-1",
+    "fingerprint": "e3d57c82d2785ba1c5ebc1b790614b7bece37999d9c14acd2d731957a7ae16d5"
   },
   "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Judge Presses DOJ Over Fast-Tracked Approval for Trump’s D.C. Projects",
+      "link": "https://www.washingtonsun.com/metro/dc/judge-doj-fast-tracked-trump-projects",
+      "pubDate": "2026-12-18T23:59:13.000Z",
+      "source": "The Washington Sun"
+    },
     {
       "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
       "link": "https://www.washingtoninformer.com/dc-sues-trump-potomac-projects/",
@@ -99,12 +105,6 @@
       "link": "https://www.washingtonsun.com/metro/dc/capital-planning-east-potomac-park",
       "pubDate": "2026-12-04T00:58:22.000Z",
       "source": "The Washington Sun"
-    },
-    {
-      "title": "Trump Wants to Buy Red Cross Building, Congress Passes Bill That Would Fast-Track Projects and Skip Preservation Review, Pushed-Out DOJ Lawyers Are Applying to Work for the Incoming Congress, and More",
-      "link": "https://washingtoncitypaper.com/article/797458/trump-wants-to-buy-red-cross-building-congress-passes-bill-that-would-fast-track-projects-and-skip-preservation-review-pushed-out-doj-lawyers-are-applying-to-work-for-the-incoming-congress-and-more/",
-      "pubDate": "2026-12-02T17:04:00.000Z",
-      "source": "Washington City Paper"
     }
   ],
   "newsletters": [
@@ -131,6 +131,6 @@
   "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 47
+    "items": 48
   }
 }
