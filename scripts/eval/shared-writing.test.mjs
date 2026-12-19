@@ -69,6 +69,29 @@ test('a piece this site publishes has its text, a page title and no outside link
   }
 })
 
+// The links the author put in the piece, in order. Converting a Word file by hand keeps
+// the words and silently drops the links (2026-12-19: all five of these were lost), and
+// the original is a private file no test can read. So the list is written down here.
+const AUTHOR_LINKS = {
+  'if-you-lived-in-washington-dc': [
+    'https://eventsdc.com/dc-neighborhood-heritage-trails',
+    'https://www.nps.gov/nama/planyourvisit/titanic.htm',
+    'https://www.dc-now.org/post/non-d-c-residents-are-especially-needed-for-d-c-statehood',
+    'https://nebraskaexaminer.com/2023/05/30/nebraska-lawmakers-introduce-resolution-to-encourage-washington-d-c-statehood/',
+    'https://nebraskaexaminer.com/2023/05/30/nebraska-lawmakers-introduce-resolution-to-encourage-washington-d-c-statehood/',
+  ],
+}
+
+test("a piece this site publishes carries its author's links", () => {
+  for (const e of READING) {
+    // Every piece is listed, so a new one cannot go live before its links are counted.
+    assert.ok(Array.isArray(AUTHOR_LINKS[e.slug]), `${e.slug}: list its links in AUTHOR_LINKS`)
+    const body = readFileSync(join(ROOT, 'src/reading', `${e.slug}.md`), 'utf8')
+    const links = [...body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1])
+    assert.deepEqual(links, AUTHOR_LINKS[e.slug], `${e.slug}: links`)
+  }
+})
+
 // Reviewed by hand, like the list above: reorder only on Andria's say.
 test('the cards show our own pieces first, then the shared ones', () => {
   assert.deepEqual(ESSAY_CARDS.map((e) => e.slug), [

@@ -46,6 +46,10 @@ function headingText(children) {
 
 const markdownComponents = {
   h2: ({ children }) => <h2 id={slugify(headingText(children))}>{children}</h2>,
+  // An author's own links go to other sites: open them in a new tab, like every other
+  // outside link here (Cite). A link within this site stays in the same tab.
+  a: ({ href, children }) =>
+    /^https?:\/\//.test(href || '') ? <Cite href={href}>{children}</Cite> : <a href={href}>{children}</a>,
   table: ({ children }) => (
     <div className="article-table-wrap">
       <table>{children}</table>
