@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T21:29:16.118Z",
-  "runId": "50541893943-1",
+  "updatedAt": "2026-12-20T12:37:05.391Z",
+  "runId": "50625875147-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -394,6 +394,22 @@
       "pubDate": "2026-12-18T20:54:00.000Z",
       "firstSeen": "2026-12-18T22:09:49.769Z",
       "confirmedAt": "2026-12-19T12:28:52.814Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/judge-doj-fast-tracked-trump-projects",
+      "title": "Judge Presses DOJ Over Fast-Tracked Approval for Trump’s D.C. Projects",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-18T23:59:13.000Z",
+      "firstSeen": "2026-12-19T12:28:52.814Z",
+      "confirmedAt": "2026-12-20T12:35:43.433Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/democratic-governors-roll-back-national-guard-troops-dc",
+      "title": "Incoming Democratic Governors Roll Back National Guard Troop Assignments in D.C.",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-19T15:19:51.000Z",
+      "firstSeen": "2026-12-19T21:28:11.445Z",
+      "confirmedAt": "2026-12-20T12:35:43.433Z"
     }
   ],
   "pending": [
@@ -412,14 +428,6 @@
       "pubDate": "2026-11-23T13:30:59.000Z",
       "yes": 1,
       "firstSeen": "2026-11-25T02:34:48.662Z"
-    },
-    {
-      "link": "https://rollcall.com/2026/11/19/sweeping-permitting-overhaul-passes-senate-on-to-house",
-      "title": "Sweeping permitting overhaul passes Senate, on to House",
-      "source": "Roll Call",
-      "pubDate": "2026-11-19T22:27:55.000Z",
-      "yes": 1,
-      "firstSeen": "2026-11-28T01:29:33.103Z"
     },
     {
       "link": "https://www.nbcwashington.com/news/local/trump-and-bowser-reach-deal-on-childrens-national-hospital-walter-reed-site/4191689/",
@@ -534,20 +542,12 @@
       "firstSeen": "2026-12-17T22:13:59.493Z"
     },
     {
-      "link": "https://www.washingtonsun.com/metro/dc/judge-doj-fast-tracked-trump-projects",
-      "title": "Judge Presses DOJ Over Fast-Tracked Approval for Trump’s D.C. Projects",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-18T23:59:13.000Z",
+      "link": "https://gwhatchet.com/2026/12/16/national-guard-presence-dwindles-from-states-with-incoming-democratic-governors/",
+      "title": "National Guard presence dwindles from states with incoming Democratic governors",
+      "source": "The GW Hatchet",
+      "pubDate": "2026-12-16T20:02:44.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-19T12:28:52.814Z"
-    },
-    {
-      "link": "https://www.washingtonsun.com/metro/democratic-governors-roll-back-national-guard-troops-dc",
-      "title": "Incoming Democratic Governors Roll Back National Guard Troop Assignments in D.C.",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-19T15:19:51.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-19T21:28:11.445Z"
+      "firstSeen": "2026-12-20T12:35:43.433Z"
     }
   ],
   "feedHealth": {
@@ -608,8 +608,8 @@
       "lastStatus": "ok"
     },
     "The Hoya": {
-      "failingSince": "2026-12-19T21:28:11.445Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "ACLU DC": {
       "failingSince": null,
