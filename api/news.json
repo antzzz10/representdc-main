@@ -1,7 +1,7 @@
 {
-  "runId": "50625875147-1",
-  "lastUpdated": "2026-12-20T12:37:05.391Z",
-  "summary": "D.C. officials are suing to block votes on Trump administration construction projects, with disputes over approval processes and public comment procedures ongoing. Incoming Democratic governors are reducing National Guard troop assignments in the District. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "50684039201-1",
+  "lastUpdated": "2026-12-20T21:46:28.480Z",
+  "summary": "The District is contesting Trump administration development projects through litigation and regulatory processes while dealing with competing federal and local interests in planning decisions. Incoming Democratic governors have adjusted National Guard assignments in D.C., and Congress continues to affect District operations through budget review and other federal oversight mechanisms. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,9 +10,9 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-20T12:37:05.391Z",
-    "writtenByRun": "50625875147-1",
-    "fingerprint": "d1087f29ba01888a2969663f5607ea7423cb670af587f97f93d2636880bf6439"
+    "writtenAt": "2026-12-20T21:46:28.480Z",
+    "writtenByRun": "50684039201-1",
+    "fingerprint": "9d18a9e18d412de1ee5679024ca016d9180bd54963e3d14ff9d67e0bc951bea9"
   },
   "summaryDecision": "judge-pass",
   "articles": [
@@ -39,12 +39,6 @@
       "link": "https://www.washingtonsun.com/metro/dc-attorney-general-brian-schwalb-sues-block-vote-trump-construction-projects-east-potomac",
       "pubDate": "2026-12-18T01:54:57.000Z",
       "source": "The Washington Sun"
-    },
-    {
-      "title": "National Guard presence dwindles from states with incoming Democratic governors",
-      "link": "https://gwhatchet.com/2026/12/16/national-guard-presence-dwindles-from-states-with-incoming-democratic-governors/",
-      "pubDate": "2026-12-16T20:02:44.000Z",
-      "source": "The GW Hatchet"
     },
     {
       "title": "NCPC to recommend exempting Trump's promenade from approval requirements",
@@ -105,9 +99,21 @@
       "link": "https://www.washingtonsun.com/metro/dc/bowser-dc-federal-education-scholarship-tax-credit",
       "pubDate": "2026-12-04T22:13:58.000Z",
       "source": "The Washington Sun"
+    },
+    {
+      "title": "Bowser Keeps Children’s National Hospital in D.C. With a Federal Land Deal",
+      "link": "https://www.washingtonsun.com/metro/dc/childrens-national-hospital-dc-water-reed",
+      "pubDate": "2026-12-04T21:37:44.000Z",
+      "source": "The Washington Sun"
     }
   ],
   "newsletters": [
+    {
+      "title": "Full Rights Update (12/18/26): Congress Continues to (Unsuccessfully) Interfere in D.C. Laws, National Guard Presence Decreasing, and Wishing You All a Happy Holiday Season",
+      "link": "https://lwvdc.substack.com/p/full-rights-update-121826-congress",
+      "pubDate": "2026-12-18T22:13:06.000Z",
+      "source": "League of Women Voters DC"
+    },
     {
       "title": "Full Rights Update (12/11/26): National Guard Update, Take Action, ACLU-DC Raises Concerns About Bill, and the Holiday Spirit is Strong in D.C.",
       "link": "https://lwvdc.substack.com/p/full-rights-update-121126-national",
