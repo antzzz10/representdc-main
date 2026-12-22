@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T15:46:05.472Z",
-  "runId": "50837420865-1",
+  "updatedAt": "2026-12-22T00:48:38.775Z",
+  "runId": "50938294124-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -410,6 +410,14 @@
       "pubDate": "2026-12-19T15:19:51.000Z",
       "firstSeen": "2026-12-19T21:28:11.445Z",
       "confirmedAt": "2026-12-20T12:35:43.433Z"
+    },
+    {
+      "link": "https://wamu.org/story/26/12/20/4-million-americans-have-no-vote-in-congress-who-represents-them/",
+      "title": "4 million Americans have no vote in Congress. Who represents them?",
+      "source": "WAMU",
+      "pubDate": "2026-12-20T18:16:35.000Z",
+      "firstSeen": "2026-12-21T15:45:01.685Z",
+      "confirmedAt": "2026-12-22T00:47:04.215Z"
     }
   ],
   "pending": [
@@ -550,12 +558,12 @@
       "firstSeen": "2026-12-20T12:35:43.433Z"
     },
     {
-      "link": "https://wamu.org/story/26/12/20/4-million-americans-have-no-vote-in-congress-who-represents-them/",
-      "title": "4 million Americans have no vote in Congress. Who represents them?",
-      "source": "WAMU",
-      "pubDate": "2026-12-20T18:16:35.000Z",
+      "link": "https://51st.news/opinion-mayor-bowser-dc-trump-federal-scholarship-tax-credit/",
+      "title": "Opting into Trump’s education program is bad for D.C.’s students",
+      "source": "The 51st",
+      "pubDate": "2026-12-10T20:10:28.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-21T15:45:01.685Z"
+      "firstSeen": "2026-12-22T00:47:04.215Z"
     }
   ],
   "feedHealth": {
