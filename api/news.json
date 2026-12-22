@@ -1,10 +1,20 @@
 {
-  "runId": "50938294124-1",
-  "lastUpdated": "2026-12-22T00:48:38.775Z",
-  "summary": null,
-  "summarySource": null,
-  "summaryCheck": null,
-  "summaryDecision": "judge-flag",
+  "runId": "51080310070-1",
+  "lastUpdated": "2026-12-22T14:21:01.806Z",
+  "summary": "The D.C. Attorney General has sued to block votes on Trump construction projects, while Democratic governors have rolled back National Guard troop assignments in the District. A headline notes that 4 million Americans have no vote in Congress. D.C. officials and the Trump administration remain in tension over development projects and federal oversight. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "summarySource": {
+    "closerKey": "representation",
+    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
+  },
+  "summaryCheck": {
+    "judge": "pass",
+    "judgeVersion": "2026-09-12.1",
+    "promptVersion": "2026-12-05.1",
+    "writtenAt": "2026-12-22T14:21:01.806Z",
+    "writtenByRun": "51080310070-1",
+    "fingerprint": "dd52a93ef66abdf6cf77536fde93a6380e35a47d665f4919a4ee513dd9718233"
+  },
+  "summaryDecision": "judge-pass",
   "articles": [
     {
       "title": "4 million Americans have no vote in Congress. Who represents them?",
@@ -23,6 +33,12 @@
       "link": "https://www.washingtonsun.com/metro/dc/judge-doj-fast-tracked-trump-projects",
       "pubDate": "2026-12-18T23:59:13.000Z",
       "source": "The Washington Sun"
+    },
+    {
+      "title": "Wes Moore Is Latest Democratic Governor To Opt Out of Federal Education Tax Credit",
+      "link": "https://www.twstar.com/p/wes-moore-is-latest-democratic-governor",
+      "pubDate": "2026-12-18T21:49:00.000Z",
+      "source": "The Washington Star"
     },
     {
       "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
@@ -89,12 +105,6 @@
       "link": "https://www.washingtonsun.com/metro/trump-administration-settlements-dc-projects",
       "pubDate": "2026-12-07T19:54:42.000Z",
       "source": "The Washington Sun"
-    },
-    {
-      "title": "Trump's East Potomac Park golf course plan approved despite overwhelming opposition",
-      "link": "https://www.nbcwashington.com/news/local/trumps-east-potomac-park-golf-course-plan-approved-despite-overwhelming-opposition/4191405/",
-      "pubDate": "2026-12-05T11:35:56.000Z",
-      "source": "NBC Washington"
     }
   ],
   "newsletters": [
@@ -117,10 +127,10 @@
       "source": "League of Women Voters DC"
     }
   ],
-  "summaryWithheldRuns": 1,
-  "summaryWithheldScan": "50938294124",
+  "summaryWithheldRuns": 0,
+  "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 51
+    "items": 52
   }
 }
