@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T14:21:01.806Z",
-  "runId": "51080310070-1",
+  "updatedAt": "2026-12-22T23:18:12.772Z",
+  "runId": "51195681506-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -564,6 +564,30 @@
       "pubDate": "2026-12-18T21:49:00.000Z",
       "yes": 1,
       "firstSeen": "2026-12-22T14:19:38.045Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/whitehouse/trump-defends-sale-of-dc-red-cross-headquarters-criticism-democrats",
+      "title": "Trump Defends the Sale of D.C.'s Red Cross HQ After Wave of Criticism",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-22T18:38:18.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-22T23:16:59.623Z"
+    },
+    {
+      "link": "https://thehill.com/homenews/administration/6296224-live-updates-trump-eisenkot-dc-red-cross/",
+      "title": "Live updates: Administration's Red Cross building sale sparks protest; Trump, Eisenkot to meet",
+      "source": "The Hill (House)",
+      "pubDate": "2026-12-22T17:55:40.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-22T23:16:59.623Z"
+    },
+    {
+      "link": "https://thehill.com/homenews/administration/6296472-american-red-cross-donald-trump-library-sale-democrat-reaction/",
+      "title": "Democrats rip reported Red Cross headquarters sale plan to Trump library foundation",
+      "source": "The Hill (House)",
+      "pubDate": "2026-12-22T13:35:58.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-22T23:16:59.623Z"
     }
   ],
   "feedHealth": {
@@ -608,16 +632,16 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
+      "failingSince": "2026-12-22T23:16:59.623Z",
+      "lastStatus": "error-The operation was aborted due to timeout"
+    },
+    "HillRag": {
       "failingSince": null,
       "lastStatus": "ok"
     },
-    "HillRag": {
-      "failingSince": "2026-12-20T21:45:27.826Z",
-      "lastStatus": "not-a-feed"
-    },
     "Howard University News Service": {
-      "failingSince": "2026-12-20T21:45:27.826Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Wash": {
       "failingSince": null,
@@ -636,8 +660,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-22T23:16:59.623Z",
+      "lastStatus": "http-403"
     }
   }
 }

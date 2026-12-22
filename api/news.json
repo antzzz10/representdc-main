@@ -1,7 +1,7 @@
 {
-  "runId": "51080310070-1",
-  "lastUpdated": "2026-12-22T14:21:01.806Z",
-  "summary": "The D.C. Attorney General has sued to block votes on Trump construction projects, while Democratic governors have rolled back National Guard troop assignments in the District. A headline notes that 4 million Americans have no vote in Congress. D.C. officials and the Trump administration remain in tension over development projects and federal oversight. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "51195681506-1",
+  "lastUpdated": "2026-12-22T23:18:12.772Z",
+  "summary": "The District faces competing pressures over development and representation. A planned sale of D.C.'s Red Cross headquarters to a Trump library foundation has drawn criticism from Democrats and sparked protests, while separate legal challenges contest fast-tracked approvals for Trump construction projects in the District. Meanwhile, advocates note that D.C. residents lack voting representation in Congress, and incoming Democratic governors have moved to reassert control over National Guard troop assignments in the capital. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,12 +10,30 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-22T14:21:01.806Z",
-    "writtenByRun": "51080310070-1",
-    "fingerprint": "dd52a93ef66abdf6cf77536fde93a6380e35a47d665f4919a4ee513dd9718233"
+    "writtenAt": "2026-12-22T23:18:12.772Z",
+    "writtenByRun": "51195681506-1",
+    "fingerprint": "7f8db5947526a7eb5f7d9bf38c35c224c4edf91535380cae4ce3815433f47f63"
   },
   "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Trump Defends the Sale of D.C.'s Red Cross HQ After Wave of Criticism",
+      "link": "https://www.washingtonsun.com/whitehouse/trump-defends-sale-of-dc-red-cross-headquarters-criticism-democrats",
+      "pubDate": "2026-12-22T18:38:18.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Live updates: Administration's Red Cross building sale sparks protest; Trump, Eisenkot to meet",
+      "link": "https://thehill.com/homenews/administration/6296224-live-updates-trump-eisenkot-dc-red-cross/",
+      "pubDate": "2026-12-22T17:55:40.000Z",
+      "source": "The Hill (House)"
+    },
+    {
+      "title": "Democrats rip reported Red Cross headquarters sale plan to Trump library foundation",
+      "link": "https://thehill.com/homenews/administration/6296472-american-red-cross-donald-trump-library-sale-democrat-reaction/",
+      "pubDate": "2026-12-22T13:35:58.000Z",
+      "source": "The Hill (House)"
+    },
     {
       "title": "4 million Americans have no vote in Congress. Who represents them?",
       "link": "https://wamu.org/story/26/12/20/4-million-americans-have-no-vote-in-congress-who-represents-them/",
@@ -33,12 +51,6 @@
       "link": "https://www.washingtonsun.com/metro/dc/judge-doj-fast-tracked-trump-projects",
       "pubDate": "2026-12-18T23:59:13.000Z",
       "source": "The Washington Sun"
-    },
-    {
-      "title": "Wes Moore Is Latest Democratic Governor To Opt Out of Federal Education Tax Credit",
-      "link": "https://www.twstar.com/p/wes-moore-is-latest-democratic-governor",
-      "pubDate": "2026-12-18T21:49:00.000Z",
-      "source": "The Washington Star"
     },
     {
       "title": "D.C. Sues to Block Trump’s New Year’s Eve Vote on Waterfront Projects",
@@ -93,18 +105,6 @@
       "link": "https://51st.news/opinion-mayor-bowser-dc-trump-federal-scholarship-tax-credit/",
       "pubDate": "2026-12-10T20:10:28.000Z",
       "source": "The 51st"
-    },
-    {
-      "title": "House Passes Funding Bill, But Shutdown Threat Remains for D.C.",
-      "link": "https://www.washingtoninformer.com/house-votes-government-funding-extension/",
-      "pubDate": "2026-12-09T23:19:00.000Z",
-      "source": "Washington Informer"
-    },
-    {
-      "title": "Trump Administration Is Using Settlements to Fund D.C. Makeover",
-      "link": "https://www.washingtonsun.com/metro/trump-administration-settlements-dc-projects",
-      "pubDate": "2026-12-07T19:54:42.000Z",
-      "source": "The Washington Sun"
     }
   ],
   "newsletters": [
