@@ -1,21 +1,27 @@
 {
-  "runId": "51195681506-1",
-  "lastUpdated": "2026-12-22T23:18:12.772Z",
-  "summary": "The District faces competing pressures over development and representation. A planned sale of D.C.'s Red Cross headquarters to a Trump library foundation has drawn criticism from Democrats and sparked protests, while separate legal challenges contest fast-tracked approvals for Trump construction projects in the District. Meanwhile, advocates note that D.C. residents lack voting representation in Congress, and incoming Democratic governors have moved to reassert control over National Guard troop assignments in the capital. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "51350115082-1",
+  "lastUpdated": "2026-12-23T14:00:39.355Z",
+  "summary": "A proposed sale of the Red Cross headquarters to a Trump-affiliated foundation is drawing criticism from Democrats and legal questions, with the Red Cross stating there is no mechanism for such a sale. Meanwhile, D.C. officials are suing to block votes on Trump construction projects, and a judge is pressing the Justice Department over expedited approvals for Trump developments in the District. Without statehood, Congress reviews the District's laws and can vote to repeal them.",
   "summarySource": {
-    "closerKey": "representation",
-    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
+    "closerKey": "laws",
+    "closerSource": "https://code.dccouncil.gov/us/dc/council/code/sections/1-206.02"
   },
   "summaryCheck": {
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-22T23:18:12.772Z",
-    "writtenByRun": "51195681506-1",
-    "fingerprint": "7f8db5947526a7eb5f7d9bf38c35c224c4edf91535380cae4ce3815433f47f63"
+    "writtenAt": "2026-12-23T14:00:39.355Z",
+    "writtenByRun": "51350115082-1",
+    "fingerprint": "5a173f22ec26dd1c754d85dc10d7fced46798855e95754c63bc88acb2d566431"
   },
   "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "House Democrat: Trump 'got caught' on Red Cross headquarters deal",
+      "link": "https://thehill.com/homenews/house/6298864-house-democrat-jared-moskowitz-donald-trump-red-cross-headquarters-sale/",
+      "pubDate": "2026-12-23T12:54:05.000Z",
+      "source": "The Hill (House)"
+    },
     {
       "title": "Trump Defends the Sale of D.C.'s Red Cross HQ After Wave of Criticism",
       "link": "https://www.washingtonsun.com/whitehouse/trump-defends-sale-of-dc-red-cross-headquarters-criticism-democrats",
@@ -29,10 +35,22 @@
       "source": "The Hill (House)"
     },
     {
+      "title": "Red Cross says there is ‘no mechanism’ to sell its D.C. HQ to Trump’s foundation",
+      "link": "https://wamu.org/story/26/12/22/red-cross-says-there-is-no-mechanism-to-sell-its-d-c-hq-to-trumps-foundation/",
+      "pubDate": "2026-12-22T16:27:34.000Z",
+      "source": "WAMU"
+    },
+    {
       "title": "Democrats rip reported Red Cross headquarters sale plan to Trump library foundation",
       "link": "https://thehill.com/homenews/administration/6296472-american-red-cross-donald-trump-library-sale-democrat-reaction/",
       "pubDate": "2026-12-22T13:35:58.000Z",
       "source": "The Hill (House)"
+    },
+    {
+      "title": "Trump Administration Agrees to Sell Red Cross Headquarters to Trump’s Library: Report",
+      "link": "https://www.washingtonsun.com/whitehouse/trump-administration-red-cross-headquarters-sale-report",
+      "pubDate": "2026-12-22T00:29:48.000Z",
+      "source": "The Washington Sun"
     },
     {
       "title": "4 million Americans have no vote in Congress. Who represents them?",
@@ -87,24 +105,6 @@
       "link": "https://www.washingtonsun.com/metro/dc/planning-commission-limit-public-comment-trump-projects",
       "pubDate": "2026-12-14T16:50:52.000Z",
       "source": "The Washington Sun"
-    },
-    {
-      "title": "Georgetown Students Fight for Their Right to Local Representation",
-      "link": "https://www.washingtonsun.com/metro/dc/georgetown-students-anc-election-dc",
-      "pubDate": "2026-12-14T10:10:00.000Z",
-      "source": "The Washington Sun"
-    },
-    {
-      "title": "Ticket Resellers Hit Setback in Effort to Stop D.C. Law Capping Prices",
-      "link": "https://www.washingtonsun.com/metro/dc/resale-act-ticket-resellers-jan-1",
-      "pubDate": "2026-12-13T18:37:10.000Z",
-      "source": "The Washington Sun"
-    },
-    {
-      "title": "Opting into Trump’s education program is bad for D.C.’s students",
-      "link": "https://51st.news/opinion-mayor-bowser-dc-trump-federal-scholarship-tax-credit/",
-      "pubDate": "2026-12-10T20:10:28.000Z",
-      "source": "The 51st"
     }
   ],
   "newsletters": [
@@ -131,6 +131,6 @@
   "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 52
+    "items": 55
   }
 }

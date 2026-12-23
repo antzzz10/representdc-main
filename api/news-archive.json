@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T23:18:12.772Z",
-  "runId": "51195681506-1",
+  "updatedAt": "2026-12-23T14:00:39.355Z",
+  "runId": "51350115082-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -426,17 +426,33 @@
       "pubDate": "2026-12-10T20:10:28.000Z",
       "firstSeen": "2026-12-22T00:47:04.215Z",
       "confirmedAt": "2026-12-22T14:19:38.045Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/whitehouse/trump-defends-sale-of-dc-red-cross-headquarters-criticism-democrats",
+      "title": "Trump Defends the Sale of D.C.'s Red Cross HQ After Wave of Criticism",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-22T18:38:18.000Z",
+      "firstSeen": "2026-12-22T23:16:59.623Z",
+      "confirmedAt": "2026-12-23T13:59:42.359Z"
+    },
+    {
+      "link": "https://thehill.com/homenews/administration/6296224-live-updates-trump-eisenkot-dc-red-cross/",
+      "title": "Live updates: Administration's Red Cross building sale sparks protest; Trump, Eisenkot to meet",
+      "source": "The Hill (House)",
+      "pubDate": "2026-12-22T17:55:40.000Z",
+      "firstSeen": "2026-12-22T23:16:59.623Z",
+      "confirmedAt": "2026-12-23T13:59:42.359Z"
+    },
+    {
+      "link": "https://thehill.com/homenews/administration/6296472-american-red-cross-donald-trump-library-sale-democrat-reaction/",
+      "title": "Democrats rip reported Red Cross headquarters sale plan to Trump library foundation",
+      "source": "The Hill (House)",
+      "pubDate": "2026-12-22T13:35:58.000Z",
+      "firstSeen": "2026-12-22T23:16:59.623Z",
+      "confirmedAt": "2026-12-23T13:59:42.359Z"
     }
   ],
   "pending": [
-    {
-      "link": "https://wamu.org/story/26/11/23/if-you-can-keep-it-congressional-oversight-part-2/",
-      "title": "If You Can Keep It: Congressional oversight, part 2",
-      "source": "WAMU",
-      "pubDate": "2026-11-23T13:30:59.000Z",
-      "yes": 1,
-      "firstSeen": "2026-11-25T02:34:48.662Z"
-    },
     {
       "link": "https://www.nbcwashington.com/news/local/trump-and-bowser-reach-deal-on-childrens-national-hospital-walter-reed-site/4191689/",
       "title": "Children's National Hospital to relocate after deal between White House and Bowser",
@@ -566,28 +582,28 @@
       "firstSeen": "2026-12-22T14:19:38.045Z"
     },
     {
-      "link": "https://www.washingtonsun.com/whitehouse/trump-defends-sale-of-dc-red-cross-headquarters-criticism-democrats",
-      "title": "Trump Defends the Sale of D.C.'s Red Cross HQ After Wave of Criticism",
+      "link": "https://www.washingtonsun.com/whitehouse/trump-administration-red-cross-headquarters-sale-report",
+      "title": "Trump Administration Agrees to Sell Red Cross Headquarters to Trump’s Library: Report",
       "source": "The Washington Sun",
-      "pubDate": "2026-12-22T18:38:18.000Z",
+      "pubDate": "2026-12-22T00:29:48.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-22T23:16:59.623Z"
+      "firstSeen": "2026-12-23T13:59:42.359Z"
     },
     {
-      "link": "https://thehill.com/homenews/administration/6296224-live-updates-trump-eisenkot-dc-red-cross/",
-      "title": "Live updates: Administration's Red Cross building sale sparks protest; Trump, Eisenkot to meet",
+      "link": "https://thehill.com/homenews/house/6298864-house-democrat-jared-moskowitz-donald-trump-red-cross-headquarters-sale/",
+      "title": "House Democrat: Trump 'got caught' on Red Cross headquarters deal",
       "source": "The Hill (House)",
-      "pubDate": "2026-12-22T17:55:40.000Z",
+      "pubDate": "2026-12-23T12:54:05.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-22T23:16:59.623Z"
+      "firstSeen": "2026-12-23T13:59:42.359Z"
     },
     {
-      "link": "https://thehill.com/homenews/administration/6296472-american-red-cross-donald-trump-library-sale-democrat-reaction/",
-      "title": "Democrats rip reported Red Cross headquarters sale plan to Trump library foundation",
-      "source": "The Hill (House)",
-      "pubDate": "2026-12-22T13:35:58.000Z",
+      "link": "https://wamu.org/story/26/12/22/red-cross-says-there-is-no-mechanism-to-sell-its-d-c-hq-to-trumps-foundation/",
+      "title": "Red Cross says there is ‘no mechanism’ to sell its D.C. HQ to Trump’s foundation",
+      "source": "WAMU",
+      "pubDate": "2026-12-22T16:27:34.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-22T23:16:59.623Z"
+      "firstSeen": "2026-12-23T13:59:42.359Z"
     }
   ],
   "feedHealth": {
@@ -632,8 +648,8 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
-      "failingSince": "2026-12-22T23:16:59.623Z",
-      "lastStatus": "error-The operation was aborted due to timeout"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "HillRag": {
       "failingSince": null,
