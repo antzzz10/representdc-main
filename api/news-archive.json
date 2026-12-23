@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:00:39.355Z",
-  "runId": "51350115082-1",
+  "updatedAt": "2026-12-23T23:13:35.271Z",
+  "runId": "51460951972-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -604,6 +604,14 @@
       "pubDate": "2026-12-22T16:27:34.000Z",
       "yes": 1,
       "firstSeen": "2026-12-23T13:59:42.359Z"
+    },
+    {
+      "link": "https://www.washingtoninformer.com/national-guard-withdrawing-dc/",
+      "title": "D.C. Seeks Help from Democratic Governors to Send Trump’s Troops Home",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-23T16:15:00.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-23T23:12:34.278Z"
     }
   ],
   "feedHealth": {
@@ -648,8 +656,8 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-23T23:12:34.278Z",
+      "lastStatus": "error-The operation was aborted due to timeout"
     },
     "HillRag": {
       "failingSince": null,
