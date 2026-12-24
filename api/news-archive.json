@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T23:13:35.271Z",
-  "runId": "51460951972-1",
+  "updatedAt": "2026-12-24T14:04:13.973Z",
+  "runId": "51600423168-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -450,6 +450,14 @@
       "pubDate": "2026-12-22T13:35:58.000Z",
       "firstSeen": "2026-12-22T23:16:59.623Z",
       "confirmedAt": "2026-12-23T13:59:42.359Z"
+    },
+    {
+      "link": "https://www.washingtoninformer.com/national-guard-withdrawing-dc/",
+      "title": "D.C. Seeks Help from Democratic Governors to Send Trump’s Troops Home",
+      "source": "Washington Informer",
+      "pubDate": "2026-12-23T16:15:00.000Z",
+      "firstSeen": "2026-12-23T23:12:34.278Z",
+      "confirmedAt": "2026-12-24T14:03:06.623Z"
     }
   ],
   "pending": [
@@ -606,12 +614,12 @@
       "firstSeen": "2026-12-23T13:59:42.359Z"
     },
     {
-      "link": "https://www.washingtoninformer.com/national-guard-withdrawing-dc/",
-      "title": "D.C. Seeks Help from Democratic Governors to Send Trump’s Troops Home",
+      "link": "https://www.washingtoninformer.com/medicaid-work-requirement-changes/",
+      "title": "Federal Changes Ahead and How They Affect D.C. Residents",
       "source": "Washington Informer",
-      "pubDate": "2026-12-23T16:15:00.000Z",
+      "pubDate": "2026-12-22T06:00:00.000Z",
       "yes": 1,
-      "firstSeen": "2026-12-23T23:12:34.278Z"
+      "firstSeen": "2026-12-24T14:03:06.623Z"
     }
   ],
   "feedHealth": {
@@ -656,8 +664,8 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
-      "failingSince": "2026-12-23T23:12:34.278Z",
-      "lastStatus": "error-The operation was aborted due to timeout"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "HillRag": {
       "failingSince": null,
