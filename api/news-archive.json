@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T14:04:13.973Z",
-  "runId": "51600423168-1",
+  "updatedAt": "2026-12-24T23:05:19.839Z",
+  "runId": "51683059382-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -668,12 +668,12 @@
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-24T23:03:56.145Z",
+      "lastStatus": "not-a-feed"
     },
     "Howard University News Service": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-24T23:03:56.145Z",
+      "lastStatus": "not-a-feed"
     },
     "The Wash": {
       "failingSince": null,
@@ -692,8 +692,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": "2026-12-22T23:16:59.623Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     }
   }
 }

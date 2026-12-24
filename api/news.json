@@ -1,7 +1,7 @@
 {
-  "runId": "51600423168-1",
-  "lastUpdated": "2026-12-24T14:04:13.973Z",
-  "summary": "D.C. officials are challenging Trump administration projects on multiple fronts, suing to block votes on waterfront construction and seeking judicial review of fast-tracked approvals, while also appealing to Democratic governors over National Guard deployments in the District. The Red Cross headquarters sale to a Trump library foundation has drawn criticism from Democrats and sparked protests. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "51683059382-1",
+  "lastUpdated": "2026-12-24T23:05:19.839Z",
+  "summary": "The D.C. Attorney General has sued to block votes on Trump construction projects, while incoming Democratic governors are rolling back National Guard troop assignments in the District. The administration is advancing a sale of D.C.'s Red Cross headquarters and fast-tracked approvals for other development projects, drawing criticism from Democrats and legal challenges from local officials. Georgetown students and commentators are raising questions about representation in the District. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,9 +10,9 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-24T14:04:13.973Z",
-    "writtenByRun": "51600423168-1",
-    "fingerprint": "efde5ac3b4dd743658cc56d3d7f87ba2bba7fb4a317df6e107b723a4f21f8f5e"
+    "writtenAt": "2026-12-24T23:05:19.838Z",
+    "writtenByRun": "51683059382-1",
+    "fingerprint": "e482141c02bc91463d2d9abe73c54df1b9b20fda61743c4c30d3b2dc874f06fd"
   },
   "summaryDecision": "judge-pass",
   "articles": [
@@ -39,12 +39,6 @@
       "link": "https://thehill.com/homenews/administration/6296472-american-red-cross-donald-trump-library-sale-democrat-reaction/",
       "pubDate": "2026-12-22T13:35:58.000Z",
       "source": "The Hill (House)"
-    },
-    {
-      "title": "Federal Changes Ahead and How They Affect D.C. Residents",
-      "link": "https://www.washingtoninformer.com/medicaid-work-requirement-changes/",
-      "pubDate": "2026-12-22T06:00:00.000Z",
-      "source": "Washington Informer"
     },
     {
       "title": "4 million Americans have no vote in Congress. Who represents them?",
@@ -104,6 +98,12 @@
       "title": "Georgetown Students Fight for Their Right to Local Representation",
       "link": "https://www.washingtonsun.com/metro/dc/georgetown-students-anc-election-dc",
       "pubDate": "2026-12-14T10:10:00.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Ticket Resellers Hit Setback in Effort to Stop D.C. Law Capping Prices",
+      "link": "https://www.washingtonsun.com/metro/dc/resale-act-ticket-resellers-jan-1",
+      "pubDate": "2026-12-13T18:37:10.000Z",
       "source": "The Washington Sun"
     }
   ],
