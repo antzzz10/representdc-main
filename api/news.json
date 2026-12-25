@@ -1,6 +1,6 @@
 {
-  "runId": "51683059382-1",
-  "lastUpdated": "2026-12-24T23:05:19.839Z",
+  "runId": "51796171103-1",
+  "lastUpdated": "2026-12-25T14:00:58.323Z",
   "summary": "The D.C. Attorney General has sued to block votes on Trump construction projects, while incoming Democratic governors are rolling back National Guard troop assignments in the District. The administration is advancing a sale of D.C.'s Red Cross headquarters and fast-tracked approvals for other development projects, drawing criticism from Democrats and legal challenges from local officials. Georgetown students and commentators are raising questions about representation in the District. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
@@ -14,7 +14,7 @@
     "writtenByRun": "51683059382-1",
     "fingerprint": "e482141c02bc91463d2d9abe73c54df1b9b20fda61743c4c30d3b2dc874f06fd"
   },
-  "summaryDecision": "judge-pass",
+  "summaryDecision": "judge-pass-kept",
   "articles": [
     {
       "title": "D.C. Seeks Help from Democratic Governors to Send Trump’s Troops Home",
