@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T13:36:49.119Z",
-  "runId": "52116520017-1",
+  "updatedAt": "2026-12-27T22:27:51.296Z",
+  "runId": "52181054829-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -680,8 +680,8 @@
       "lastStatus": "ok"
     },
     "The Hoya": {
-      "failingSince": "2026-12-27T13:36:06.373Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "ACLU DC": {
       "failingSince": null,
