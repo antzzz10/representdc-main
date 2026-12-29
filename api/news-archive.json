@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T16:56:01.883Z",
-  "runId": "52341773626-1",
+  "updatedAt": "2026-12-29T01:59:20.883Z",
+  "runId": "52429338504-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -660,28 +660,28 @@
       "lastStatus": "ok"
     },
     "The GW Hatchet": {
-      "failingSince": "2026-12-28T16:55:54.983Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "NBC Washington": {
       "failingSince": null,
       "lastStatus": "ok"
     },
     "HillRag": {
-      "failingSince": "2026-12-26T22:01:17.355Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "Howard University News Service": {
-      "failingSince": "2026-12-28T16:55:54.983Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Wash": {
       "failingSince": null,
       "lastStatus": "ok"
     },
     "The Hoya": {
-      "failingSince": "2026-12-28T16:55:54.983Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "ACLU DC": {
       "failingSince": null,
@@ -692,8 +692,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-29T01:58:42.870Z",
+      "lastStatus": "http-403"
     }
   }
 }
