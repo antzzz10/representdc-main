@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T15:13:09.274Z",
-  "runId": "52549464655-1",
+  "updatedAt": "2026-12-29T23:47:03.221Z",
+  "runId": "52639504211-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -620,6 +620,14 @@
       "pubDate": "2026-12-22T06:00:00.000Z",
       "yes": 1,
       "firstSeen": "2026-12-24T14:03:06.623Z"
+    },
+    {
+      "link": "https://wamu.org/story/26/12/28/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war/",
+      "title": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
+      "source": "WAMU",
+      "pubDate": "2026-12-29T03:18:46.000Z",
+      "yes": 1,
+      "firstSeen": "2026-12-29T23:45:43.247Z"
     }
   ],
   "feedHealth": {

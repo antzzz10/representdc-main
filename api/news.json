@@ -1,7 +1,7 @@
 {
-  "runId": "52549464655-1",
-  "lastUpdated": "2026-12-29T15:13:09.274Z",
-  "summary": "The D.C. Attorney General has sued to block votes on Trump construction projects, while incoming Democratic governors are rolling back National Guard troop assignments in the District. The administration is advancing a sale of D.C.'s Red Cross headquarters and fast-tracked approvals for other development projects, drawing criticism from Democrats and legal challenges from local officials. Georgetown students and commentators are raising questions about representation in the District. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "52639504211-1",
+  "lastUpdated": "2026-12-29T23:47:03.221Z",
+  "summary": "D.C. officials are contesting Trump administration projects in the District, including the sale of the Red Cross headquarters and fast-tracked waterfront development, while Democratic governors have moved to roll back National Guard troop assignments in D.C. Meanwhile, advocates highlight that D.C. residents lack voting representation in Congress. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,12 +10,18 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-24T23:05:19.838Z",
-    "writtenByRun": "51683059382-1",
-    "fingerprint": "e482141c02bc91463d2d9abe73c54df1b9b20fda61743c4c30d3b2dc874f06fd"
+    "writtenAt": "2026-12-29T23:47:03.221Z",
+    "writtenByRun": "52639504211-1",
+    "fingerprint": "16a50923dc4ccab5a394552b8200950371835567be9a62c24b7ae30f24b5fe55"
   },
-  "summaryDecision": "judge-pass-kept",
+  "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
+      "link": "https://wamu.org/story/26/12/28/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war/",
+      "pubDate": "2026-12-29T03:18:46.000Z",
+      "source": "WAMU"
+    },
     {
       "title": "D.C. Seeks Help from Democratic Governors to Send Trump’s Troops Home",
       "link": "https://www.washingtoninformer.com/national-guard-withdrawing-dc/",
@@ -98,12 +104,6 @@
       "title": "Georgetown Students Fight for Their Right to Local Representation",
       "link": "https://www.washingtonsun.com/metro/dc/georgetown-students-anc-election-dc",
       "pubDate": "2026-12-14T10:10:00.000Z",
-      "source": "The Washington Sun"
-    },
-    {
-      "title": "Ticket Resellers Hit Setback in Effort to Stop D.C. Law Capping Prices",
-      "link": "https://www.washingtonsun.com/metro/dc/resale-act-ticket-resellers-jan-1",
-      "pubDate": "2026-12-13T18:37:10.000Z",
       "source": "The Washington Sun"
     }
   ],
