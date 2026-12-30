@@ -1,7 +1,7 @@
 {
-  "runId": "52639504211-1",
-  "lastUpdated": "2026-12-29T23:47:03.221Z",
-  "summary": "D.C. officials are contesting Trump administration projects in the District, including the sale of the Red Cross headquarters and fast-tracked waterfront development, while Democratic governors have moved to roll back National Guard troop assignments in D.C. Meanwhile, advocates highlight that D.C. residents lack voting representation in Congress. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "52770392489-1",
+  "lastUpdated": "2026-12-30T14:31:19.392Z",
+  "summary": "D.C. residents and officials are contesting multiple Trump administration projects and decisions affecting the District, including a proposed Red Cross headquarters sale and waterfront construction plans, while advocates highlight that D.C. residents lack voting representation in Congress. Democratic governors are also responding to troop deployments in the District. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,18 +10,12 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2026-12-29T23:47:03.221Z",
-    "writtenByRun": "52639504211-1",
-    "fingerprint": "16a50923dc4ccab5a394552b8200950371835567be9a62c24b7ae30f24b5fe55"
+    "writtenAt": "2026-12-30T14:31:19.392Z",
+    "writtenByRun": "52770392489-1",
+    "fingerprint": "e18d015aaeb673e0dfda00a41f8a7b7c9f3355eb18f0f4fc5c420b18e301a20e"
   },
   "summaryDecision": "judge-pass",
   "articles": [
-    {
-      "title": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
-      "link": "https://wamu.org/story/26/12/28/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war/",
-      "pubDate": "2026-12-29T03:18:46.000Z",
-      "source": "WAMU"
-    },
     {
       "title": "D.C. Seeks Help from Democratic Governors to Send Trump’s Troops Home",
       "link": "https://www.washingtoninformer.com/national-guard-withdrawing-dc/",
@@ -104,6 +98,12 @@
       "title": "Georgetown Students Fight for Their Right to Local Representation",
       "link": "https://www.washingtonsun.com/metro/dc/georgetown-students-anc-election-dc",
       "pubDate": "2026-12-14T10:10:00.000Z",
+      "source": "The Washington Sun"
+    },
+    {
+      "title": "Ticket Resellers Hit Setback in Effort to Stop D.C. Law Capping Prices",
+      "link": "https://www.washingtonsun.com/metro/dc/resale-act-ticket-resellers-jan-1",
+      "pubDate": "2026-12-13T18:37:10.000Z",
       "source": "The Washington Sun"
     }
   ],
