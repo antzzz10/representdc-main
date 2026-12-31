@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T14:42:56.819Z",
-  "runId": "52983875524-1",
+  "updatedAt": "2026-12-31T23:43:21.349Z",
+  "runId": "53057050333-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -502,14 +502,6 @@
       "firstSeen": "2026-12-08T18:44:36.736Z"
     },
     {
-      "link": "https://www.twstar.com/p/trump-offers-rare-praise-for-schumer",
-      "title": "Trump Offers Rare Praise for Schumer After He Routs Van Hollen in Leadership Challenge",
-      "source": "The Washington Star",
-      "pubDate": "2026-12-01T20:37:15.000Z",
-      "yes": 1,
-      "firstSeen": "2026-12-08T18:44:36.736Z"
-    },
-    {
       "link": "https://thehill.com/homenews/senate/6265171-murkowski-trump-tiktok-settlement-funds/",
       "title": "Murkowski: 'Wrong' for Trump administration to use TikTok settlement money to fund DC projects",
       "source": "The Hill (Senate)",
@@ -668,8 +660,8 @@
       "lastStatus": "ok"
     },
     "The GW Hatchet": {
-      "failingSince": "2026-12-31T14:42:41.387Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "NBC Washington": {
       "failingSince": null,
@@ -688,8 +680,8 @@
       "lastStatus": "ok"
     },
     "The Hoya": {
-      "failingSince": "2026-12-31T14:42:41.387Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "ACLU DC": {
       "failingSince": null,
