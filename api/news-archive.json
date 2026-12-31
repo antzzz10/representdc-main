@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T23:45:55.463Z",
-  "runId": "52864524137-1",
+  "updatedAt": "2026-12-31T14:42:56.819Z",
+  "runId": "52983875524-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -668,8 +668,8 @@
       "lastStatus": "ok"
     },
     "The GW Hatchet": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-31T14:42:41.387Z",
+      "lastStatus": "http-403"
     },
     "NBC Washington": {
       "failingSince": null,
@@ -688,8 +688,8 @@
       "lastStatus": "ok"
     },
     "The Hoya": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2026-12-31T14:42:41.387Z",
+      "lastStatus": "http-403"
     },
     "ACLU DC": {
       "failingSince": null,
