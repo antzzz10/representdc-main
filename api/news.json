@@ -1,7 +1,7 @@
 {
-  "runId": "53156333495-1",
-  "lastUpdated": "2027-01-01T15:09:25.993Z",
-  "summary": "A federal planning panel has approved Trump administration projects in D.C., including a golf course, though legal challenges remain. Incoming Democratic governors have adjusted National Guard troop assignments in the District, and D.C. officials have contested the administration's sale of the Red Cross headquarters and sought to block votes on waterfront construction projects. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
+  "runId": "53218757008-1",
+  "lastUpdated": "2027-01-01T23:51:24.848Z",
+  "summary": "A federal planning panel has approved Trump administration development projects in D.C., though legal challenges are pending. D.C. officials have sued to block votes on some projects, while a judge has pressed the Justice Department over expedited approvals. Meanwhile, incoming Democratic governors have reassigned National Guard troops previously stationed in the District, and controversy continues over the administration's plans for the Red Cross headquarters building. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
   "summarySource": {
     "closerKey": "representation",
     "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
@@ -10,12 +10,18 @@
     "judge": "pass",
     "judgeVersion": "2026-09-12.1",
     "promptVersion": "2026-12-05.1",
-    "writtenAt": "2027-01-01T15:09:25.993Z",
-    "writtenByRun": "53156333495-1",
-    "fingerprint": "f1847242fb576ab8ac0b99d06376f3060cfc278038699a6589925283d041db1c"
+    "writtenAt": "2027-01-01T23:51:24.847Z",
+    "writtenByRun": "53218757008-1",
+    "fingerprint": "b519067c4e6a60fb7d7ae614257e640c9549e978c29ca2bb68363ea72f07262f"
   },
   "summaryDecision": "judge-pass",
   "articles": [
+    {
+      "title": "Capital Planning Board Rushes to Advance Trump’s Projects Before the New Congress",
+      "link": "https://www.washingtonsun.com/metro/national-capital-planning-commission-advances-trump-projects",
+      "pubDate": "2027-01-01T16:08:19.000Z",
+      "source": "The Washington Sun"
+    },
     {
       "title": "Federal planning panel approves Trump’s D.C. golf course plans, but legal hurdles remain",
       "link": "https://wamu.org/story/26/12/31/federal-planning-panel-approves-trumps-d-c-golf-course-plans-but-legal-hurdles-remain/",
@@ -23,21 +29,9 @@
       "source": "WAMU"
     },
     {
-      "title": "Trump Signs Aviation Safety Bill Championed by Families of DCA Crash Victims",
-      "link": "https://www.washingtonsun.com/whitehouse/trump-aviation-bill-rotor-act-dca",
-      "pubDate": "2026-12-31T19:27:51.000Z",
-      "source": "The Washington Sun"
-    },
-    {
-      "title": "Planning commission approves Trump's D.C. golf course project",
-      "link": "https://www.nbcwashington.com/news/national-international/trumps-dc-golf-course-project-approved-planning-commission/4201782/",
-      "pubDate": "2026-12-31T18:46:47.000Z",
-      "source": "NBC Washington"
-    },
-    {
-      "title": "Federal Planning Commission Can Vote on Trump Projects, Judge Rules",
-      "link": "https://www.washingtonsun.com/metro/dc/federal-planning-commission-meeting-ruling",
-      "pubDate": "2026-12-30T22:05:22.000Z",
+      "title": "After Phone Call With Trump, Lewis George Says She Won’t Bargain on Ending Police-ICE Cooperation",
+      "link": "https://www.washingtonsun.com/metro/dc/trump-lewis-george-phone-call-police-ice-cooperation",
+      "pubDate": "2026-12-31T20:14:27.000Z",
       "source": "The Washington Sun"
     },
     {
@@ -105,6 +99,12 @@
       "link": "https://www.washingtonsun.com/us-news/trump-lake-ontario-renamed-lake-america",
       "pubDate": "2026-12-15T10:01:00.000Z",
       "source": "The Washington Sun"
+    },
+    {
+      "title": "PARKER: Congress Took on Data Center Costs. What About Past-Due Electric Bills?",
+      "link": "https://www.washingtoninformer.com/data-centers-electricity-cost-protections/",
+      "pubDate": "2026-12-15T05:00:00.000Z",
+      "source": "Washington Informer"
     }
   ],
   "newsletters": [
@@ -131,6 +131,6 @@
   "summaryWithheldScan": null,
   "archive": {
     "initialized": true,
-    "items": 56
+    "items": 57
   }
 }

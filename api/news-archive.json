@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T15:09:25.993Z",
-  "runId": "53156333495-1",
+  "updatedAt": "2027-01-01T23:51:24.848Z",
+  "runId": "53218757008-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -458,6 +458,14 @@
       "pubDate": "2026-12-23T16:15:00.000Z",
       "firstSeen": "2026-12-23T23:12:34.278Z",
       "confirmedAt": "2026-12-24T14:03:06.623Z"
+    },
+    {
+      "link": "https://wamu.org/story/26/12/31/federal-planning-panel-approves-trumps-d-c-golf-course-plans-but-legal-hurdles-remain/",
+      "title": "Federal planning panel approves Trump’s D.C. golf course plans, but legal hurdles remain",
+      "source": "WAMU",
+      "pubDate": "2027-01-01T01:40:08.000Z",
+      "firstSeen": "2027-01-01T15:08:02.555Z",
+      "confirmedAt": "2027-01-01T23:50:14.269Z"
     }
   ],
   "pending": [
@@ -638,20 +646,28 @@
       "firstSeen": "2027-01-01T15:08:02.555Z"
     },
     {
-      "link": "https://wamu.org/story/26/12/31/federal-planning-panel-approves-trumps-d-c-golf-course-plans-but-legal-hurdles-remain/",
-      "title": "Federal planning panel approves Trump’s D.C. golf course plans, but legal hurdles remain",
-      "source": "WAMU",
-      "pubDate": "2027-01-01T01:40:08.000Z",
-      "yes": 1,
-      "firstSeen": "2027-01-01T15:08:02.555Z"
-    },
-    {
       "link": "https://www.nbcwashington.com/news/national-international/trumps-dc-golf-course-project-approved-planning-commission/4201782/",
       "title": "Planning commission approves Trump's D.C. golf course project",
       "source": "NBC Washington",
       "pubDate": "2026-12-31T18:46:47.000Z",
       "yes": 1,
       "firstSeen": "2027-01-01T15:08:02.555Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/trump-lewis-george-phone-call-police-ice-cooperation",
+      "title": "After Phone Call With Trump, Lewis George Says She Won’t Bargain on Ending Police-ICE Cooperation",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-31T20:14:27.000Z",
+      "yes": 1,
+      "firstSeen": "2027-01-01T23:50:14.269Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/national-capital-planning-commission-advances-trump-projects",
+      "title": "Capital Planning Board Rushes to Advance Trump’s Projects Before the New Congress",
+      "source": "The Washington Sun",
+      "pubDate": "2027-01-01T16:08:19.000Z",
+      "yes": 1,
+      "firstSeen": "2027-01-01T23:50:14.269Z"
     }
   ],
   "feedHealth": {
@@ -696,16 +712,16 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2027-01-01T23:50:14.269Z",
+      "lastStatus": "error-The operation was aborted due to timeout"
     },
     "HillRag": {
       "failingSince": null,
       "lastStatus": "ok"
     },
     "Howard University News Service": {
-      "failingSince": "2027-01-01T15:08:02.555Z",
-      "lastStatus": "not-a-feed"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "The Wash": {
       "failingSince": null,
@@ -724,8 +740,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2027-01-01T23:50:14.269Z",
+      "lastStatus": "http-403"
     }
   }
 }
