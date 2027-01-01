@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T23:43:21.349Z",
-  "runId": "53057050333-1",
+  "updatedAt": "2027-01-01T15:09:25.993Z",
+  "runId": "53156333495-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -620,6 +620,38 @@
       "pubDate": "2026-12-29T03:18:46.000Z",
       "yes": 1,
       "firstSeen": "2026-12-29T23:45:43.247Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/federal-planning-commission-meeting-ruling",
+      "title": "Federal Planning Commission Can Vote on Trump Projects, Judge Rules",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-30T22:05:22.000Z",
+      "yes": 1,
+      "firstSeen": "2027-01-01T15:08:02.555Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/whitehouse/trump-aviation-bill-rotor-act-dca",
+      "title": "Trump Signs Aviation Safety Bill Championed by Families of DCA Crash Victims",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-31T19:27:51.000Z",
+      "yes": 1,
+      "firstSeen": "2027-01-01T15:08:02.555Z"
+    },
+    {
+      "link": "https://wamu.org/story/26/12/31/federal-planning-panel-approves-trumps-d-c-golf-course-plans-but-legal-hurdles-remain/",
+      "title": "Federal planning panel approves Trump’s D.C. golf course plans, but legal hurdles remain",
+      "source": "WAMU",
+      "pubDate": "2027-01-01T01:40:08.000Z",
+      "yes": 1,
+      "firstSeen": "2027-01-01T15:08:02.555Z"
+    },
+    {
+      "link": "https://www.nbcwashington.com/news/national-international/trumps-dc-golf-course-project-approved-planning-commission/4201782/",
+      "title": "Planning commission approves Trump's D.C. golf course project",
+      "source": "NBC Washington",
+      "pubDate": "2026-12-31T18:46:47.000Z",
+      "yes": 1,
+      "firstSeen": "2027-01-01T15:08:02.555Z"
     }
   ],
   "feedHealth": {
@@ -672,8 +704,8 @@
       "lastStatus": "ok"
     },
     "Howard University News Service": {
-      "failingSince": null,
-      "lastStatus": "ok"
+      "failingSince": "2027-01-01T15:08:02.555Z",
+      "lastStatus": "not-a-feed"
     },
     "The Wash": {
       "failingSince": null,
@@ -692,8 +724,8 @@
       "lastStatus": "ok"
     },
     "newsletter:League of Women Voters DC": {
-      "failingSince": "2026-12-29T01:58:42.870Z",
-      "lastStatus": "http-403"
+      "failingSince": null,
+      "lastStatus": "ok"
     }
   }
 }
