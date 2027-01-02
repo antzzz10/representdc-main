@@ -1,27 +1,11 @@
 {
-  "runId": "53218757008-1",
-  "lastUpdated": "2027-01-01T23:51:24.848Z",
-  "summary": "A federal planning panel has approved Trump administration development projects in D.C., though legal challenges are pending. D.C. officials have sued to block votes on some projects, while a judge has pressed the Justice Department over expedited approvals. Meanwhile, incoming Democratic governors have reassigned National Guard troops previously stationed in the District, and controversy continues over the administration's plans for the Red Cross headquarters building. Without statehood, D.C. residents have no senators, and their one delegate to the House cannot vote on the House floor.",
-  "summarySource": {
-    "closerKey": "representation",
-    "closerSource": "https://www.everycrsreport.com/reports/IF11443.html"
-  },
-  "summaryCheck": {
-    "judge": "pass",
-    "judgeVersion": "2026-09-12.1",
-    "promptVersion": "2026-12-05.1",
-    "writtenAt": "2027-01-01T23:51:24.847Z",
-    "writtenByRun": "53218757008-1",
-    "fingerprint": "b519067c4e6a60fb7d7ae614257e640c9549e978c29ca2bb68363ea72f07262f"
-  },
-  "summaryDecision": "judge-pass",
+  "runId": "53306597403-1",
+  "lastUpdated": "2027-01-02T13:54:42.034Z",
+  "summary": null,
+  "summarySource": null,
+  "summaryCheck": null,
+  "summaryDecision": "judge-flag",
   "articles": [
-    {
-      "title": "Capital Planning Board Rushes to Advance Trump’s Projects Before the New Congress",
-      "link": "https://www.washingtonsun.com/metro/national-capital-planning-commission-advances-trump-projects",
-      "pubDate": "2027-01-01T16:08:19.000Z",
-      "source": "The Washington Sun"
-    },
     {
       "title": "Federal planning panel approves Trump’s D.C. golf course plans, but legal hurdles remain",
       "link": "https://wamu.org/story/26/12/31/federal-planning-panel-approves-trumps-d-c-golf-course-plans-but-legal-hurdles-remain/",
@@ -105,6 +89,12 @@
       "link": "https://www.washingtoninformer.com/data-centers-electricity-cost-protections/",
       "pubDate": "2026-12-15T05:00:00.000Z",
       "source": "Washington Informer"
+    },
+    {
+      "title": "Planning Commission Will Limit Public Comment on Controversial Trump Projects",
+      "link": "https://www.washingtonsun.com/metro/dc/planning-commission-limit-public-comment-trump-projects",
+      "pubDate": "2026-12-14T16:50:52.000Z",
+      "source": "The Washington Sun"
     }
   ],
   "newsletters": [
@@ -127,10 +117,10 @@
       "source": "League of Women Voters DC"
     }
   ],
-  "summaryWithheldRuns": 0,
-  "summaryWithheldScan": null,
+  "summaryWithheldRuns": 1,
+  "summaryWithheldScan": "53306597403",
   "archive": {
     "initialized": true,
-    "items": 57
+    "items": 58
   }
 }

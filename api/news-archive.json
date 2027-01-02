@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T23:51:24.848Z",
-  "runId": "53218757008-1",
+  "updatedAt": "2027-01-02T13:54:42.034Z",
+  "runId": "53306597403-1",
   "items": [
     {
       "link": "https://www.washingtoninformer.com/democrats-congress-dc-statehood/",
@@ -466,6 +466,14 @@
       "pubDate": "2027-01-01T01:40:08.000Z",
       "firstSeen": "2027-01-01T15:08:02.555Z",
       "confirmedAt": "2027-01-01T23:50:14.269Z"
+    },
+    {
+      "link": "https://www.washingtonsun.com/metro/dc/trump-lewis-george-phone-call-police-ice-cooperation",
+      "title": "After Phone Call With Trump, Lewis George Says She Won’t Bargain on Ending Police-ICE Cooperation",
+      "source": "The Washington Sun",
+      "pubDate": "2026-12-31T20:14:27.000Z",
+      "firstSeen": "2027-01-01T23:50:14.269Z",
+      "confirmedAt": "2027-01-02T13:53:23.827Z"
     }
   ],
   "pending": [
@@ -654,14 +662,6 @@
       "firstSeen": "2027-01-01T15:08:02.555Z"
     },
     {
-      "link": "https://www.washingtonsun.com/metro/dc/trump-lewis-george-phone-call-police-ice-cooperation",
-      "title": "After Phone Call With Trump, Lewis George Says She Won’t Bargain on Ending Police-ICE Cooperation",
-      "source": "The Washington Sun",
-      "pubDate": "2026-12-31T20:14:27.000Z",
-      "yes": 1,
-      "firstSeen": "2027-01-01T23:50:14.269Z"
-    },
-    {
       "link": "https://www.washingtonsun.com/metro/national-capital-planning-commission-advances-trump-projects",
       "title": "Capital Planning Board Rushes to Advance Trump’s Projects Before the New Congress",
       "source": "The Washington Sun",
@@ -712,8 +712,8 @@
       "lastStatus": "ok"
     },
     "NBC Washington": {
-      "failingSince": "2027-01-01T23:50:14.269Z",
-      "lastStatus": "error-The operation was aborted due to timeout"
+      "failingSince": null,
+      "lastStatus": "ok"
     },
     "HillRag": {
       "failingSince": null,
